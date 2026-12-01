@@ -1,7 +1,7 @@
 /* Diario dell'Armadio — funziona anche senza internet e si aggiorna quando lo decidi tu.
    La pagina viene sempre presa dalla copia salvata ("armadio-app"); l'app controlla se su internet c'è una
    versione nuova e, quando premi "Aggiorna ora" in Impostazioni, la scarica e la mette al posto di quella salvata. */
-const SW_VERSION = 'armadio-sw-4';
+const SW_VERSION = 'armadio-sw-5';
 const APP = 'armadio-app';           // pagina, nome, icone (la versione in uso)
 const RUNTIME = 'armadio-risorse';   // caratteri, motore e modello del ritaglio
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
@@ -40,7 +40,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const same = url.origin === location.origin;
   // la pagina: sempre la copia salvata (così si aggiorna solo quando lo scegli); se non c'è, da internet
-  if (req.mode === 'navigate' || (same && /\/(index\.html)?$/.test(url.pathname) && !url.search)) {
+  // (le altre pagine del sito, come privacy.html, si aprono normalmente)
+  if (same && /\/(index\.html)?$/.test(url.pathname) && (req.mode === 'navigate' || !url.search)) {
     e.respondWith(caches.open(APP).then(c => c.match('./index.html')).then(hit => hit || fetch(req).then(r => { const cp = r.clone(); caches.open(APP).then(c => { c.put('./index.html', cp.clone()); c.put('./', cp); }); return r; })));
     return;
   }
