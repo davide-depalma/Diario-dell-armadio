@@ -710,6 +710,27 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .swbtn.on{box-shadow:0 0 0 2px var(--accent)}
 @media (max-width:820px){ .tryon{grid-template-columns:minmax(0,1fr)} }
 
+/* ---------- Schermata di caricamento ---------- */
+.loader{position:fixed;inset:0;z-index:280;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in srgb,var(--paper) 93%,transparent);-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);opacity:0;visibility:hidden;transition:opacity var(--t-slow) var(--ease),visibility 0s linear var(--t-slow)}
+.loader.show{opacity:1;visibility:visible;transition:opacity var(--t-slow) var(--ease),visibility 0s}
+.loader-card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:360px;transform:translateY(6px) scale(.98);transition:transform var(--t-slow) var(--ease)}
+.loader.show .loader-card{transform:none}
+.loader-logo{position:relative;width:96px;height:96px;perspective:420px;margin-bottom:4px}
+.loader-flip{width:100%;height:100%;color:var(--ink);--logo-acc:var(--accent2);transform-style:preserve-3d;animation:ld-flip 3s cubic-bezier(.6,0,.25,1) infinite;transform-origin:50% 45%}
+.loader-flip svg{width:100%;height:100%;display:block;backface-visibility:visible}
+.loader-flip svg path[stroke="var(--paper)"]{stroke:transparent}
+@keyframes ld-flip{0%{transform:rotateY(0)}38%{transform:rotateY(180deg)}50%{transform:rotateY(180deg)}88%{transform:rotateY(0deg)}100%{transform:rotateY(0deg)}}
+.loader-shadow{position:absolute;left:22%;right:22%;bottom:4px;height:6px;border-radius:50%;background:rgba(23,23,23,.14);filter:blur(2px);animation:ld-shadow 3s cubic-bezier(.6,0,.25,1) infinite}
+@keyframes ld-shadow{0%,100%{transform:scaleX(1)}19%{transform:scaleX(.35)}38%,50%{transform:scaleX(1)}69%{transform:scaleX(.35)}88%{transform:scaleX(1)}}
+.loader-txt{margin:0;font-family:var(--display);font-size:22px;line-height:1.25;color:var(--ink);min-height:2.5em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+[data-g="uomo"] .loader-txt{font-size:23px;font-weight:500}
+.loader-txt.in{animation:ld-txt .45s var(--ease)}
+@keyframes ld-txt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.loader-bar{width:220px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.loader-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .3s var(--ease)}
+.loader-sub{margin:-4px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+html.loading,html.loading body{overflow:hidden}
+@media (prefers-reduced-motion: reduce){ .loader-flip{animation:ld-pulse 1.6s ease-in-out infinite !important} .loader-shadow{animation:none !important} @keyframes ld-pulse{50%{opacity:.45}} }
 /* ---------- Avviso a scomparsa ---------- */
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:#171717;color:#fff;border:1px solid rgba(255,255,255,.1);padding:12px 18px 12px 14px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:opacity var(--t) var(--ease),transform var(--t) var(--ease);z-index:300;max-width:min(92vw,520px);text-align:left;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;line-height:1.35}
 #toast::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -860,9 +881,10 @@ input[type=range]{accent-color:var(--accent);width:100%}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.2.1';
+const APP_VERSION='4.3';
 const APP_DATE='27 novembre 2026';
 const CHANGELOG=[
+  ['4.3','Nuova schermata di caricamento: il logo si capovolge avanti e indietro con frasi a tema, sempre diverse (“Sto ritagliando il capo giusto per te…”, “Sto pensando all\'outfit migliore per te…”). Compare durante il ritaglio delle foto, le proposte di Vestimi, il look da provare, backup e ripristino, l\'accesso e la sincronizzazione, gli aggiornamenti e l\'apertura dell\'app. Il ritaglio ora lavora in background: l\'app non si blocca più mentre ritaglia'],
   ['4.2.1','Il ritaglio preciso trova il suo modello anche se i file sono stati caricati nella cartella principale del sito'],
   ['4.2','Ritaglio automatico più preciso: quando il capo non è chiaro (foto fatte dall\'alto, capo di lato, sul letto, poco contrasto) l\'app riprova girando la foto e tiene il risultato più sicuro. Esempio: il maglione steso sul letto ora viene ritagliato con entrambe le maniche'],
   ['4.1.1','Aggiunta l\'informativa sulla privacy (link nella schermata di accesso e in Impostazioni → Account), richiesta da Google per aprire l\'accesso a tutti'],
@@ -1586,10 +1608,11 @@ const UPD={ reg:null, avail:null, checking:false, last:0, err:'',
   async apply(){
     const sw=navigator.serviceWorker && navigator.serviceWorker.controller;
     const btn=$('#upd-go'); if(btn){ btn.disabled=true; btn.textContent='Aggiorno…'; }
+    Loader.show('update');
     if(!sw){ location.reload(); return; }
     const res=await new Promise(res=>{ const ch=new MessageChannel(); const t=setTimeout(()=>res({ok:false,error:'timeout'}),20000); ch.port1.onmessage=e=>{ clearTimeout(t); res(e.data); }; sw.postMessage({type:'aggiorna'},[ch.port2]); });
     if(res && res.ok){ lsSet('armadio-updated-from',APP_VERSION); location.reload(); }
-    else { toast('Aggiornamento non riuscito: controlla la connessione e riprova.'); if(btn){ btn.disabled=false; btn.textContent='Aggiorna ora'; } }
+    else { Loader.hide(); toast('Aggiornamento non riuscito: controlla la connessione e riprova.'); if(btn){ btn.disabled=false; btn.textContent='Aggiorna ora'; } }
   },
   paint(){
     document.body.classList.toggle('has-update', !!this.avail);
@@ -1690,6 +1713,76 @@ function openMenu(anchor, items, title){
 function closeMenu(){ if(openMenu._el){ openMenu._el.forEach(n=>n.remove()); openMenu._el=null; } }
 window.addEventListener('resize', ()=>closeMenu());
 
+/* ================= SCHERMATA DI CARICAMENTO =================
+   Logo che si capovolge avanti e indietro + frasi a tema, sempre diverse:
+   per ogni tipo di attesa le frasi escono in ordine casuale e non si ripetono finché non le hai viste tutte. */
+const LOADER_PHRASES = {
+  cut:['Sto ritagliando il capo giusto per te…','Forbici digitali al lavoro…','Separo il tessuto dallo sfondo, con cura…','Seguo ogni cucitura, filo per filo…','Tolgo lo sfondo, lascio solo lo stile…','Rifinisco i bordi come in sartoria…','Il tuo capo si prepara per il catalogo…','Stiro le pieghe digitali…','Un taglio pulito, da vero atelier…','Metto in posa il tuo capo…','Prendo le misure al contorno…','Il sarto digitale è concentrato…','Liscio i bordi, niente aloni…','Isolo il protagonista della foto…','Ancora un attimo: lo preparo per il tuo armadio…'],
+  cutFirst:['Preparo le forbici digitali: solo la prima volta…','Porto l\'atelier del ritaglio sul tuo dispositivo…','Affilo le forbici: dalla prossima volta sarà più veloce…','Il sarto digitale sta arrivando da te…','Un\'attesa sola, poi il ritaglio funziona anche offline…','Sistemo il banco da lavoro del ritaglio…'],
+  retry:['Il capo è un po\' timido: lo giro e riprovo…','Cambio angolazione per vederlo meglio…','Lo guardo da un altro lato…','Ruoto la foto: così si fa riconoscere meglio…','Secondo sguardo, più attento…','Giro il capo come su un manichino…','Lo metto dritto, come in vetrina…','Un giro di 90 gradi e ci siamo…','Cerco il suo lato migliore…','Lo raddrizzo sulla gruccia…','Questa volta lo guardo in piedi…','Ogni capo ha il suo verso giusto…','Ancora un giro: voglio entrambe le maniche…','Controllo che non manchi nemmeno un polsino…'],
+  general:['Un attimo di pazienza, ne vale la pena…','Lavoro di fino, come in sartoria…','Metto ordine tra le grucce…','Piego, sistemo, rifinisco…','Il tuo armadio è in buone mani…','Quasi pronto…','Ultimi ritocchi…','Tengo tutto al suo posto…','Un dettaglio alla volta…','Lo stile non ha fretta…'],
+  outfit:['Sto pensando all\'outfit migliore per te…','Abbino colori e stagioni…','Cerco l\'accoppiata perfetta nel tuo armadio…','Consulto lo stilista…','Provo combinazioni davanti allo specchio…','Bilancio toni, volumi e occasioni…','Rispolvero i capi dimenticati…','Un tocco di colore o tutto neutro? Ci penso io…','Scelgo le scarpe giuste…','Compongo il look di oggi…','Metto insieme stile e comodità…','Sfoglio il tuo armadio, capo per capo…','Cerco l\'abbinamento che non ti aspetti…'],
+  board:['Preparo il tuo look…','Metto in fila i capi…','Allestisco la vetrina…','Sistemo i capi sul tavolo dello stylist…','Stendo il look come in un catalogo…'],
+  sync:['Porto qui il tuo armadio…','Sincronizzo i tuoi capi…','Recupero le foto dal tuo Drive…','Riordino gli scaffali…','Appendo i capi uno per uno…','Quasi tutto al suo posto…','Allineo telefono e computer…'],
+  backup:['Impacchetto il tuo armadio…','Piego i capi nella valigia del backup…','Metto tutto al sicuro…','Conto capi, outfit e foto…','Chiudo la valigia con cura…'],
+  import:['Disfo la valigia del backup…','Rimetto ogni capo al suo posto…','Riappendo i tuoi outfit…','Ripristino il tuo armadio…','Risistemo le grucce…'],
+  start:['Apro le ante del tuo armadio…','Accendo le luci del guardaroba…','Spolvero gli scaffali…','Preparo il tuo armadio…','Apro il tuo diario di stile…'],
+  login:['Ti porto da Google per l\'accesso…','Apro la porta del tuo account…','Un attimo, ti accompagno all\'accesso…'],
+  update:['Installo la nuova versione…','Rinnovo la vetrina…','Cambio l\'allestimento…','Arrivano le novità di stagione…'],
+};
+const Loader = {
+  el:null, rotT:null, delayT:null, ctx:'', shownAt:0, active:false, queues:{}, onCancel:null,
+  /* prossima frase: mescolate una volta, poi in coda senza ripetizioni (anche tra un caricamento e l'altro) */
+  next(ctx){
+    const pool=LOADER_PHRASES[ctx]||LOADER_PHRASES.cut; let q=this.queues[ctx];
+    if(!q){ try{ q=JSON.parse(lsGet('armadio-ld-'+ctx)||'null'); }catch(e){ q=null; } if(!Array.isArray(q)||q.some(i=>!(i<pool.length))) q=[]; }
+    if(!q.length){ const last=this.lastIdx&&this.lastIdx[ctx]; q=pool.map((_,i)=>i); for(let i=q.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [q[i],q[j]]=[q[j],q[i]]; } if(q.length>1 && q[0]===last) q.push(q.shift()); }
+    const idx=q.shift(); this.queues[ctx]=q; lsSet('armadio-ld-'+ctx, JSON.stringify(q)); (this.lastIdx||(this.lastIdx={}))[ctx]=idx;
+    return pool[idx];
+  },
+  build(){
+    if(this.el) return this.el;
+    const logo=(document.querySelector('.logo-mark svg')||{}).outerHTML||'';
+    const el=document.createElement('div'); el.className='loader'; el.setAttribute('role','status'); el.setAttribute('aria-live','polite');
+    el.innerHTML=`<div class="loader-card"><div class="loader-logo" aria-hidden="true"><div class="loader-flip">${logo}</div><span class="loader-shadow"></span></div>
+      <p class="loader-txt"></p><div class="loader-bar hidden"><i></i></div><p class="loader-sub hidden"></p><button class="btn sm ghost loader-cancel hidden" type="button">Interrompi</button></div>`;
+    el.querySelector('.loader-cancel').onclick=()=>{ const f=this.onCancel; this.onCancel=null; if(f) f(); };
+    document.body.appendChild(el); this.el=el; return el;
+  },
+  FALLBACK:{retry:'cut', cutFirst:'cut', cut:'general', outfit:'general', board:'general', sync:'general', backup:'general', import:'general', start:'general', login:'general', update:'general'},
+  /* frase mai vista durante questa attesa: se il gruppo è finito passo a uno affine */
+  fresh(ctx){
+    const seen=this.seen||(this.seen=new Set()); let c=ctx, guard=0;
+    while(c && guard<6){ const pool=LOADER_PHRASES[c]||[]; for(let k=0;k<pool.length;k++){ const t=this.next(c); if(!seen.has(t)){ seen.add(t); return t; } } c=this.FALLBACK[c]; guard++; }
+    seen.clear(); const t=this.next(ctx); seen.add(t); return t;
+  },
+  say(text){ const t=this.el&&this.el.querySelector('.loader-txt'); if(!t) return; t.classList.remove('in'); void t.offsetWidth; t.textContent=text; t.classList.add('in'); },
+  /* ctx: tipo di attesa · opts.delay: compare solo se dura di più · opts.onCancel: mostra "Interrompi" */
+  show(ctx, opts={}){
+    this.ctx=ctx; this.active=true; this.onCancel=opts.onCancel||null;
+    clearTimeout(this.delayT);
+    const open=()=>{ if(!this.active) return; const el=this.build();
+      el.querySelector('.loader-cancel').classList.toggle('hidden', !this.onCancel);
+      if(!el.classList.contains('show')){ this.shownAt=Date.now(); this.seen=new Set(); el.classList.add('show'); document.documentElement.classList.add('loading'); }
+      this.say(this.fresh(this.ctx));
+      clearInterval(this.rotT); this.rotT=setInterval(()=>this.say(this.fresh(this.ctx)), 3000); };
+    if(opts.delay) this.delayT=setTimeout(open, opts.delay); else open();
+  },
+  /* cambia tipo di attesa senza chiudere (es. "riprovo girando la foto") */
+  set(ctx){ if(!this.active || this.ctx===ctx) return; this.ctx=ctx; if(this.el && this.el.classList.contains('show')){ this.say(this.fresh(ctx)); clearInterval(this.rotT); this.rotT=setInterval(()=>this.say(this.fresh(this.ctx)), 3000); } },
+  progress(p, sub){ const el=this.el; if(!el) return; const b=el.querySelector('.loader-bar'); b.classList.toggle('hidden', p==null); if(p!=null) b.firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%';
+    const s=el.querySelector('.loader-sub'); s.classList.toggle('hidden', !sub); if(sub) s.textContent=sub; },
+  /* chiude (resta visibile almeno un attimo, così non lampeggia) */
+  hide(){
+    this.active=false; clearTimeout(this.delayT); const el=this.el; if(!el || !el.classList.contains('show')) return Promise.resolve();
+    const wait=Math.max(0, 650-(Date.now()-this.shownAt));
+    return new Promise(res=>setTimeout(()=>{ if(this.active){ res(); return; } clearInterval(this.rotT); el.classList.remove('show'); document.documentElement.classList.remove('loading'); this.progress(null,''); this.onCancel=null; res(); }, wait));
+  },
+  /* esegue fn mostrando la schermata (minimo ~0,65 s) */
+  async run(ctx, fn, opts){ this.show(ctx, opts); await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30))); try{ return await fn(); } finally{ await this.hide(); } }
+};
+const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+
 /* Invio in un solo passaggio (telefono): menu Condividi con foto + testo insieme */
 function canShareFiles(){
   if(devKind()==='desktop' || !navigator.share || !navigator.canShare) return false;
@@ -1771,14 +1864,18 @@ const AI = {
         if(this.hosted()){ try{ await this.loadScript(new URL('ort/ort.wasm.min.js', location.href).href); this.note('motore: caricato dal sito'); }catch(e){ this.note('motore dal sito: NO'); } }
         if(!window.ort){ try{ await this.loadScript(this.ORT_CDN+'ort.wasm.min.js'); this.note('motore: caricato dal CDN'); }catch(e){ this.note('motore dal CDN: NO'); throw new Error('motore AI non caricabile'); } }
       }
-      ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false;
+      ort.env.wasm.numThreads = 1;
+      // il modello lavora in un "worker" separato: l'app resta fluida e l'animazione di caricamento non si blocca
+      ort.env.wasm.proxy = this.hosted() && !!window.Worker;
       this.note('WebAssembly: '+(typeof WebAssembly==='object'?'sì':'NO'));
       const all = await this.modelBytes(onProgress); this.note('modello: '+Math.round(all.byteLength/1048576)+' MB');
       const paths = this.hosted() ? [new URL('ort/', location.href).href, this.ORT_CDN] : [this.ORT_CDN];
       let lastErr;
       for(const p of paths){
-        try{ ort.env.wasm.wasmPaths = p; this.session = await ort.InferenceSession.create(all, {executionProviders:['wasm'], graphOptimizationLevel:'all'}); this.note('sessione pronta ('+p.slice(0,60)+')'); return this.session; }
-        catch(e){ lastErr=e; this.note('sessione con '+p.slice(0,60)+': '+String(e&&e.message||e).slice(0,160)); }
+        for(const proxy of (ort.env.wasm.proxy ? [true,false] : [false])){
+          try{ ort.env.wasm.proxy = proxy; ort.env.wasm.wasmPaths = p; this.session = await ort.InferenceSession.create(all, {executionProviders:['wasm'], graphOptimizationLevel:'all'}); this.note('sessione pronta ('+p.slice(0,60)+(proxy?', in background':'')+')'); return this.session; }
+          catch(e){ lastErr=e; this.note('sessione con '+p.slice(0,60)+(proxy?' (background)':'')+': '+String(e&&e.message||e).slice(0,160)); }
+        }
       }
       throw lastErr;
     })();
@@ -1823,7 +1920,7 @@ const AI = {
     let best = await this.infer(src, 0); this.note('ritaglio: incertezza '+best.unc.toFixed(3));
     for(const rot of [90, 270]){
       if(best.unc <= 0.10) break;
-      try{ this.stage && this.stage(rot===90?'Il capo non è ben chiaro: riprovo girando la foto…':'Ultimo tentativo con la foto girata dall\'altra parte…'); }catch(e){}
+      try{ Loader.set('retry'); this.stage && this.stage(rot===90?'Il capo non è ben chiaro: riprovo girando la foto…':'Ultimo tentativo con la foto girata dall\'altra parte…'); }catch(e){}
       const r = await this.infer(src, rot); this.note('ritaglio ruotato '+rot+'°: incertezza '+r.unc.toFixed(3));
       if(r.unc < best.unc*0.8) best = r;
     }
@@ -2031,6 +2128,7 @@ async function cutout(base, method, tol, onProgress){
   if(method==='ai'){
     try{
       const m = await AI.mask(base, onProgress);
+      await nextFrame();
       const r = refineMatte(m, base);
       if(r.alpha) return {alpha:r.alpha, rgb:r.rgb, note: r.removed ? `Ritaglio preciso fatto: ho tolto ${r.removed} ${r.removed===1?'oggetto estraneo':'oggetti estranei'}.` : 'Ritaglio preciso fatto.'};
       return {alpha:null, note:'Non ho trovato un capo nella foto: la tengo intera.'};
@@ -2242,7 +2340,7 @@ const GSYNC = {
     const p=new URLSearchParams({client_id:id, redirect_uri:this.redirectUri(), response_type:'token', scope:this.scope, include_granted_scopes:'true', state:st});
     const pr=this.profile();
     if(silent){ p.set('prompt','none'); lsSet('armadio-gsilent', String(Date.now())); }
-    else p.set('prompt','select_account');
+    else { p.set('prompt','select_account'); try{ Loader.show('login'); }catch(e){} }
     if(pr && pr.email) p.set('login_hint', pr.email);
     location.assign(this.authUrl+'?'+p.toString());
   },
@@ -2349,6 +2447,7 @@ const GSYNC = {
     if(!navigator.onLine){ this.status='offline'; this.paint(); return; }
     if(this.busy){ this.dirty=true; return; }
     clearTimeout(this.timer); this.busy=true; this.dirty=false; this.status='busy'; this.progress=''; this.paint();
+    const showLd=this.fresh && !document.querySelector('.entry'); if(showLd) Loader.show('sync');
     let applied=0;
     try{
       if(this.fresh || !this.profile().email){ await this.loadProfile(); }
@@ -2393,7 +2492,7 @@ const GSYNC = {
       const idx=this.localIndex(); let n=0;
       { const want=new Set(); for(const k of toApply){ const key=KIND[k.split('/')[0]]; for(const f of this.IMG_FIELDS[key]||[]){ const ref=merged[k][f]; if(ref && ref.h && !idx[ref.h] && imgMap[ref.h]) want.add(ref.h); } }
         const q=[...want], tot=q.length; let got=0;
-        const dlw=async()=>{ while(q.length){ const h=q.shift(); try{ idx[h]=await blobToDataURL(await this.download(imgMap[h].id)); }catch(e){ if(e.code==='auth') throw e; } got++; this.progress='Scarico foto '+got+'/'+tot; this.paint(); } };
+        const dlw=async()=>{ while(q.length){ const h=q.shift(); try{ idx[h]=await blobToDataURL(await this.download(imgMap[h].id)); }catch(e){ if(e.code==='auth') throw e; } got++; this.progress='Scarico foto '+got+'/'+tot; this.paint(); if(showLd) Loader.progress(got/tot, 'Foto '+got+' di '+tot); } };
         await Promise.all([dlw(),dlw(),dlw(),dlw()]); }
       for(const k of toApply){
         const [kind,id]=k.split('/'); const key=KIND[kind]; if(!key) continue;
@@ -2418,7 +2517,7 @@ const GSYNC = {
       const need=new Set(); for(const k of Object.keys(merged)){ const key=KIND[k.split('/')[0]]; for(const f of this.IMG_FIELDS[key]||[]){ const ref=merged[k][f]; if(ref && ref.h) need.add(ref.h); } }
       const idx2=this.localIndex(); const up=[...need].filter(h=>!imgMap[h] && idx2[h]);
       let done=0;
-      const worker=async()=>{ while(up.length){ const h=up.shift(); const blob=await (await fetch(idx2[h])).blob(); const id=await this.create('img-'+h, blob); imgMap[h]={id, name:'img-'+h, size:blob.size}; done++; this.progress='Invio foto '+done+'/'+(done+up.length); this.paint(); } };
+      const worker=async()=>{ while(up.length){ const h=up.shift(); const blob=await (await fetch(idx2[h])).blob(); const id=await this.create('img-'+h, blob); imgMap[h]={id, name:'img-'+h, size:blob.size}; done++; this.progress='Invio foto '+done+'/'+(done+up.length); this.paint(); if(showLd) Loader.progress(done/(done+up.length), 'Foto inviate: '+done+' di '+(done+up.length)); } };
       await Promise.all([worker(), worker(), worker()]);
       /* 5 · salvo l'elenco aggiornato (solo se è cambiato) */
       const payload={app:'diario-armadio', v:1, records:merged, dead, settings:{v:sv, t:stt}};
@@ -2438,6 +2537,7 @@ const GSYNC = {
       if(e.code==='auth' && document.visibilityState==='visible' && !document.querySelector('.modal, .entry')) { this.busy=false; if(this.renewIfNeeded()) return; }
     }finally{
       this.busy=false; this.last=Date.now(); this.progress=''; this.paint();
+      if(showLd) Loader.hide();
       if(!this.firstDone){ this.firstDone=true; const w=this.waiters; this.waiters=[]; w.forEach(f=>{ try{ f(); }catch(e){} }); }
       if(this.dirty && this.status==='ok') this.touch();
       else if(this.endAfterSync && this.status==='ok'){ this.endAfterSync=false; this.endSession(); }
@@ -2865,8 +2965,11 @@ function openItemForm(id, file, preset){
     ed.base = drawScaled(workSrc(), 1200, 0, 720); ed.alpha=null; ed.rgb=null;
     if(ed.method==='ai') busy(true, AI.session ? 'Ritaglio preciso in corso…' : 'Preparo il ritaglio preciso…');
     AI.stage = t=>{ if(tk===ed.token) busy(true, t); };
-    const r = await cutout(ed.base, ed.method, ed.tol, p=>{ if(tk===ed.token) busy(true, `Scarico il modello di ritaglio (solo la prima volta): ${Math.round(p*100)}%`); });
-    AI.stage = null;
+    Loader.show(AI.session || ed.method!=='ai' ? 'cut' : 'cutFirst', {delay: ed.method==='ai'?0:350});
+    await nextFrame();
+    let r;
+    try{ r = await cutout(ed.base, ed.method, ed.tol, p=>{ if(tk===ed.token){ busy(true, `Scarico il modello di ritaglio (solo la prima volta): ${Math.round(p*100)}%`); Loader.progress(p, 'Scarico il modello: '+Math.round(p*100)+'%'); if(p>=1){ Loader.progress(null,''); Loader.set('cut'); } } }); }
+    finally{ AI.stage = null; await Loader.hide(); }
     if(tk!==ed.token) return;
     busy(false); ed.alpha=r.alpha; ed.rgb=r.rgb||null; msg.textContent=r.note + (r.alpha?' Se resta qualcosa di troppo usa “Ritocca a mano”.':'');
     finish();
@@ -2944,13 +3047,17 @@ async function batchRecut(onlyIds){
     <p class="small muted" style="margin:12px 0 0">Se un capo è fotografato addosso a una persona, dopo il ritaglio usa “Ritocca a mano” nella sua scheda per togliere mani, gambe o scarpe.</p>
     <div class="modal-foot"><button class="btn" id="bc-stop">Interrompi</button></div>`,{onClose:()=>{ stop=true; }});
   $('#bc-stop',m).onclick=()=>{ stop=true; closeModal(m); };
+  Loader.show(AI.session?'cut':'cutFirst', {onCancel:()=>{ stop=true; closeModal(m); }});
+  try{
   for(const it of list){
     if(stop) break;
     $('#bc-t',m).textContent=`Ritaglio ${done+1} di ${list.length}: ${it.name}`;
+    Loader.set('cut'); Loader.progress(done/list.length, `Foto ${done+1} di ${list.length} · ${it.name}`);
     try{
       const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=imgSrc(it.imgOrig||it.img); });
       const base=drawScaled(img,1200,0,720);
-      const mk=await AI.mask(base, p=>{ $('#bc-t',m).textContent=`Scarico il modello di ritaglio (solo la prima volta): ${Math.round(p*100)}%`; });
+      const mk=await AI.mask(base, p=>{ $('#bc-t',m).textContent=`Scarico il modello di ritaglio (solo la prima volta): ${Math.round(p*100)}%`; Loader.progress(p, 'Scarico il modello: '+Math.round(p*100)+'%'); });
+      await nextFrame();
       const r=refineMatte(mk, base);
       if(!r.alpha){ fail++; }
       else {
@@ -2961,11 +3068,12 @@ async function batchRecut(onlyIds){
       }
     }catch(e){
       console.warn(e);
-      if(!AI.session){ $('#bc-t',m).textContent='Il ritaglio preciso non è disponibile qui (serve internet la prima volta). Riprova più tardi o ritaglia le foto una alla volta dalla scheda del capo.'; $('#bc-stop',m).textContent='Chiudi'; render(); return; }
+      if(!AI.session){ $('#bc-t',m).textContent='Il ritaglio preciso non è partito (non riesco a scaricare il suo modello). Dettagli in Impostazioni → Ritaglio preciso.'; $('#bc-stop',m).textContent='Chiudi'; await Loader.hide(); render(); return; }
       fail++;
     }
-    done++; $('#bc-p',m).style.width=Math.round(done/list.length*100)+'%';
+    done++; $('#bc-p',m).style.width=Math.round(done/list.length*100)+'%'; Loader.progress(done/list.length, `Foto ${Math.min(done+1,list.length)} di ${list.length}`);
   }
+  } finally { await Loader.hide(); }
   render();
   if(onlyIds && !stop){ closeModal(m); return; }
   if(!stop){ $('#bc-t',m).textContent=`Fatto: ${ok} ${ok===1?'foto ritagliata':'foto ritagliate'}${fail?`, ${fail} non riuscit${fail===1?'a':'e'}`:''}.`; $('#bc-stop',m).textContent='Chiudi'; }
@@ -3519,16 +3627,16 @@ function bindAvail(v){
   mountPicker(el, sel, upd, {only:i=>(i.status||'attivo')==='attivo'});
   $('#av-all',v).onclick=()=>{ act.forEach(i=>sel.add(i.id)); el._redraw(); upd(); };
   $('#av-none',v).onclick=()=>{ sel.clear(); el._redraw(); upd(); };
-  $('#av-go',v).onclick=()=>{ S.settings.unavail=act.filter(i=>!sel.has(i.id)).map(i=>i.id); Store.saveSettings(); const d=UI.dress; d.availOk=true; d.page=0; d.slots={}; d.locks={}; d.mixSeen={}; if(d.mode==='caso') d.pending=true; render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  $('#av-go',v).onclick=()=>{ Loader.run('outfit', async()=>{ S.settings.unavail=act.filter(i=>!sel.has(i.id)).map(i=>i.id); Store.saveSettings(); const d=UI.dress; d.availOk=true; d.page=0; d.slots={}; d.locks={}; d.mixSeen={}; if(d.mode==='caso') d.pending=true; render(); window.scrollTo({top:0,behavior:'smooth'}); }); };
 }
 function bindVestimi(v){
   const d=UI.dress; const mode=d.mode||'stilista';
   if($('#av-pick',v)){ bindAvail(v); return; }
   if($('#dm-avail',v)) $('#dm-avail',v).onclick=()=>{ d.availOk=false; render(); };
   const modeEl=$('#dm-mode',v); if(!modeEl) return;
-  modeEl.onclick=e=>{ const c=e.target.closest('.chip'); if(!c) return; d.mode=c.dataset.m; if(d.mode==='caso' && !Object.keys(d.slots).length) d.pending=true; render(); };
+  modeEl.onclick=e=>{ const c=e.target.closest('.chip'); if(!c) return; d.mode=c.dataset.m; if(d.mode==='caso' && !Object.keys(d.slots).length) d.pending=true; Loader.run('outfit', async()=>render()); };
   bindChips(v);
-  const refresh=()=>{ d.page=0; if(mode==='caso') generateDress(); render(); };
+  const refresh=()=>{ d.page=0; Loader.run('outfit', async()=>{ if(mode==='caso') generateDress(); render(); }); };
   $('[data-chips="season"]',v).addEventListener('chipchange',()=>{ const sv=chipVals(v,'season')[0]; if(sv){ d.season=sv; if(mode==='caso'){ d.slots={}; d.locks={}; } refresh(); } });
   $('#dm-occ',v).onchange=e=>{ d.occasion=e.target.value; refresh(); };
   $('#dm-prio',v).onchange=e=>{ d.prio=e.target.value; d.forgotten=d.prio==='poco'; refresh(); };
@@ -3537,7 +3645,7 @@ function bindVestimi(v){
   if(mode==='stilista'){
     $('#dm-style',v).onchange=e=>{ d.style=e.target.value; refresh(); };
     $('#dm-date',v).onchange=e=>{ d.planDate=e.target.value; };
-    if($('#dm-more',v)) $('#dm-more',v).onclick=()=>{ d.page=(d.page||0)+1; render(); window.scrollTo({top:$('#view').offsetTop-60,behavior:'smooth'}); };
+    if($('#dm-more',v)) $('#dm-more',v).onclick=()=>{ Loader.run('outfit', async()=>{ d.page=(d.page||0)+1; render(); window.scrollTo({top:$('#view').offsetTop-60,behavior:'smooth'}); }); };
     $$('[data-unlock]',v).forEach(b=>b.onclick=()=>{ delete d.locks[b.dataset.unlock]; d.page=0; render(); });
     $$('[data-iid-open]',v).forEach(a=>a.onclick=e=>{ e.preventDefault(); openItem(a.dataset.iidOpen); });
     $$('[data-sugview]',v).forEach(b=>b.onclick=()=>{ const g=d._sugs[+b.dataset.sugview]; openOutfitPreview(g); });
@@ -3550,7 +3658,7 @@ function bindVestimi(v){
     });
     return;
   }
-  $('#dm-shuffle',v).onclick=()=>{ generateDress(); render(); };
+  $('#dm-shuffle',v).onclick=()=>{ Loader.run('outfit', async()=>{ generateDress(); render(); }); };
 
   $$('.slot [data-do]',v).forEach(b=>b.onclick=()=>{ const s=b.dataset.slot, a=b.dataset.do;
     if(a==='lock') d.locks[s]=!d.locks[s];
@@ -3770,7 +3878,8 @@ function conformLayer(it, M, p, L){
   return {url:c.toDataURL('image/png'), cv:c, x:L.cx-outW/S/2, w:outW/S};
 }
 /* Provalo addosso: l'outfit con i capi separati, e la foto realistica fatta con Gemini o ChatGPT */
-async function openTryOn(ids, title, ctx={}){
+async function openTryOn(ids, title, ctx={}){ Loader.show('board',{delay:150}); try{ return await openTryOnInner(ids, title, ctx); } finally{ Loader.hide(); } }
+async function openTryOnInner(ids, title, ctx={}){
   const items=sortByCat(ids).map(i=>S.items[i]).filter(Boolean);
   if(!items.length){ toast('Questo outfit non ha capi.'); return; }
   const st={ shape: G()==='uomo'?'uomo': G()==='donna'?'donna':'neutro', build:lsGet('armadio-build')||'media', src:{}, tuck:{}, hidden:new Set() };
@@ -4088,7 +4197,7 @@ function openWishForm(id){
   bindChips(m);
   $('#w-pick',m).onclick=()=>$('#w-file',m).click();
   const wload=async f=>{ try{ const img=await loadImageFile(f); const base=drawScaled(img,1200,0,720); const pb=$('#w-pb',m); pb.innerHTML='<div class="busy"><span class="spin"></span><span>Ritaglio in corso…</span></div>';
-      const r=await cutout(base, lsGet('armadio-cut')||'ai', 42); const c=composeCut(base,r.alpha,r.rgb); blob=await exportItemImage(c,!!r.alpha); pb.innerHTML=''; pb.appendChild(c); }catch(err){ toast('Non riesco ad aprire questa foto.'); } };
+      const r=await Loader.run(AI.session?'cut':'cutFirst', ()=>cutout(base, lsGet('armadio-cut')||'ai', 42, p=>Loader.progress(p,'Scarico il modello: '+Math.round(p*100)+'%'))); const c=composeCut(base,r.alpha,r.rgb); blob=await exportItemImage(c,!!r.alpha); pb.innerHTML=''; pb.appendChild(c); }catch(err){ toast('Non riesco ad aprire questa foto.'); } };
   $('#w-file',m).onchange=e=>{ const f=e.target.files[0]; if(f) wload(f); };
   m.parentElement._onPaste = f => wload(f);
   $('#w-paste',m).onclick=()=>pasteButton(wload);
@@ -4141,7 +4250,7 @@ function bindImpostazioni(v){
   const at=$('#ai-test',v); if(at) at.onclick=async()=>{ const lg=$('#ai-log',v); at.disabled=true; at.textContent='Verifica in corso… (la prima volta scarica il modello)'; lg.style.display='';
     const tick=setInterval(()=>{ lg.textContent=AI.log.join('\n'); },500);
     AI.note('— inizio verifica · '+location.protocol+'//'+location.host);
-    const ok=await aiSelfTest(); clearInterval(tick); lg.textContent=AI.log.join('\n'); at.disabled=false; at.textContent='Verifica il ritaglio preciso'; toast(ok?'Il ritaglio preciso funziona':'Il ritaglio preciso non funziona qui: vedi i dettagli'); };
+    const ok=await Loader.run(AI.session?'cut':'cutFirst', ()=>aiSelfTest()); clearInterval(tick); lg.textContent=AI.log.join('\n'); at.disabled=false; at.textContent='Verifica il ritaglio preciso'; toast(ok?'Il ritaglio preciso funziona':'Il ritaglio preciso non funziona qui: vedi i dettagli'); };
   $('#set-cur',v).onchange=e=>{ S.settings.currency=e.target.value; if(!isDemo()) R.settings.currency=e.target.value; Store.saveSettings(); render(); toast('Valuta aggiornata'); };
   const tp=$('#set-theme',v); if(tp) tp.onclick=e=>{ const b=e.target.closest('[data-theme-v]'); if(!b) return; setTheme(b.dataset.themeV); render(); toast(b.dataset.themeV==='dark'?'Tema scuro attivo':b.dataset.themeV==='light'?'Tema chiaro attivo':'Il tema segue il dispositivo'); };
   $('#set-g',v).onclick=e=>{ const b=e.target.closest('[data-g]'); if(!b) return; setGender(b.dataset.g); toast('Stile aggiornato'); };
@@ -4150,12 +4259,13 @@ function bindImpostazioni(v){
   const refToData=async ref=>{ if(!ref) return ref; if(ref.d) return {d:ref.d}; if(ref.h) return null; const src=imgSrc(ref); if(!src) return null;
     try{ const r=await fetch(src); if(!r.ok) return null; return {d:await blobToDataURL(await r.blob())}; }catch(e){ return null; } };
   $('#set-exp',v).onclick=async()=>{
-    const btn=$('#set-exp',v); btn.disabled=true; const total=Object.values(R.items).length; btn.textContent='Preparo il backup…';
+    const btn=$('#set-exp',v); btn.disabled=true; const total=Object.values(R.items).length; btn.textContent='Preparo il backup…'; Loader.show('backup');
     const out={}; let done=0, lost=0;
     for(const key of ['items','outfits','logs','trips','wish']){ out[key]={};
       for(const [id,doc] of Object.entries(R[key]||{})){ const c=clone(doc);
         for(const f of IMG_FIELDS[key]){ if(c[f]){ const d=await refToData(c[f]); if(d) c[f]=d; else { lost++; delete c[f]; } } }
-        out[key][id]=c; if(key==='items'){ done++; btn.textContent=`Preparo il backup… ${done}/${total}`; } } }
+        out[key][id]=c; if(key==='items'){ done++; btn.textContent=`Preparo il backup… ${done}/${total}`; Loader.progress(total?done/total:1, `Capo ${done} di ${total}`); if(done%8===0) await nextFrame(); } } }
+    await Loader.hide();
     const data=JSON.stringify({app:'diario-armadio',version:2,exported:new Date().toISOString(),withPhotos:true,data:Object.assign(out,{settings:R.settings})});
     btn.disabled=false; btn.textContent='Esporta backup';
     const name='armadio-backup-'+todayStr()+'.json';
@@ -4166,16 +4276,16 @@ function bindImpostazioni(v){
   $('#set-file',v).onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
     try{ const j=JSON.parse(await f.text()); const d=j.data||j; let n=0, ph=0;
       if(isDemo()) exitDemo(true);
-      toast('Importo il backup…');
+      Loader.show('import'); await nextFrame();
       for(const [kind,key] of Object.entries(KIND)){ for(const doc of Object.values(d[key]||{})){ if(!(doc&&doc.id&&/^[A-Za-z0-9_\-.~:@+]+$/.test(doc.id))) continue;
         const c=clone(doc);
         for(const fld of (IMG_FIELDS[key]||[])){ const ref=c[fld]; if(!ref) continue;
           if(ref.d && ref.d.startsWith('data:image/')){ try{ const blob=await (await fetch(ref.d)).blob(); c[fld]=await Store.saveImage(blob); ph++; }catch(_){ } }
           else if(ref.a && !imgSrcOk(ref)) delete c[fld]; }
-        Store.put(kind,c); n++; } }
+        Store.put(kind,c); n++; if(n%10===0){ Loader.progress(null, n+' elementi ripristinati'); await nextFrame(); } } }
       if(d.settings){ R.settings=Object.assign({currency:'EUR'},R.settings,d.settings); S=R; Store.saveSettings(true); applyGender(); }
-      render(); toast(`${n} elementi importati${ph?`, ${ph} foto`:''}`);
-    }catch(err){ console.warn(err); toast('Il file non è un backup valido.'); } };
+      await Loader.hide(); render(); toast(`${n} elementi importati${ph?`, ${ph} foto`:''}`);
+    }catch(err){ console.warn(err); await Loader.hide(); toast('Il file non è un backup valido.'); } };
   function imgSrcOk(ref){ return Store.mode==='cloud' && !!ref.a; }
   $('#set-wipe',v).onclick=async()=>{ if(!await askConfirm('Cancellare davvero tutto? Non si può annullare.','Cancella tutto')) return;
     for(const [kind,key] of Object.entries(KIND)) for(const id of Object.keys(R[key])){ const doc=R[key][id]; if(doc.img) Store.dropImage(doc.img); if(doc.selfie) Store.dropImage(doc.selfie); Store.remove(kind,id); }
@@ -4295,6 +4405,7 @@ document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.
 $('#file-multi').addEventListener('change',e=>{ if(isDemo()) exitDemo(); startAddFromFiles(e.target.files); e.target.value=''; });
 
 /* ================= AVVIO ================= */
+Loader.show('start',{delay:400});
 (function stickyNav(){ const nav=$('nav.tabs'), mast=$('.mast'); if(!nav||!mast||!('IntersectionObserver' in window)) return;
   new IntersectionObserver(([en])=>nav.classList.toggle('stuck', !en.isIntersecting), {threshold:0}).observe(mast); })();
 (function masthead(){
@@ -4324,7 +4435,7 @@ Store.init().then(()=>{
   if(!R.settings.gender && saved){ R.settings.gender=saved; Store.saveSettings(true); }
   if(!hasReal() && lsGet('armadio-demo-off')!=='1') { D=buildDemo(); S=D; }
   else S=R;
-  BOOTED=true; $('#view').removeAttribute('aria-busy');
+  BOOTED=true; $('#view').removeAttribute('aria-busy'); Loader.hide();
   render();
   GSYNC.boot();
   const afterEntry=()=>GSYNC.afterFirst(()=>{ if(!G()) openGenderPicker(true); });
