@@ -860,9 +860,10 @@ input[type=range]{accent-color:var(--accent);width:100%}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.2';
+const APP_VERSION='4.2.1';
 const APP_DATE='27 novembre 2026';
 const CHANGELOG=[
+  ['4.2.1','Il ritaglio preciso trova il suo modello anche se i file sono stati caricati nella cartella principale del sito'],
   ['4.2','Ritaglio automatico più preciso: quando il capo non è chiaro (foto fatte dall\'alto, capo di lato, sul letto, poco contrasto) l\'app riprova girando la foto e tiene il risultato più sicuro. Esempio: il maglione steso sul letto ora viene ritagliato con entrambe le maniche'],
   ['4.1.1','Aggiunta l\'informativa sulla privacy (link nella schermata di accesso e in Impostazioni → Account), richiesta da Google per aprire l\'accesso a tutti'],
   ['4.1','Tema chiaro e scuro: in Impostazioni → Aspetto scegli Automatico (segue il telefono o il computer), Chiaro o Scuro. La scelta vale per questo dispositivo e si applica subito, senza lampi all\'apertura'],
@@ -1743,13 +1744,19 @@ const AI = {
   b64(str){ const bin=atob(str); const n=bin.length; const u=new Uint8Array(n); for(let i=0;i<n;i++) u[i]=bin.charCodeAt(i); return u.buffer; },
   async modelBytes(onProgress){
     if(this.hosted()){
-      try{
-        let done=0;
-        const parts=await Promise.all(Array.from({length:this.HOSTED_PARTS},(_,k)=>
-          fetch(new URL('models/isnet-m-'+(k+1)+'.json', location.href).href).then(r=>{ if(!r.ok) throw new Error('404'); return r.json(); })
-            .then(j=>{ const b=this.b64(j.data); done++; onProgress && onProgress(done/this.HOSTED_PARTS); return b; })));
-        this.note('modello: scaricato dal sito'); return this.concat(parts);
-      }catch(e){ this.note('modello dal sito: NO ('+String(e&&e.message||e).slice(0,80)+')'); console.warn('modello locale non disponibile, uso il CDN', e); }
+      // i pezzi del modello possono stare nella cartella "models" oppure direttamente accanto a index.html
+      for(const dir of ['models/','']){
+        try{
+          const first=await fetch(new URL(dir+'isnet-m-1.json', location.href).href, {method:'HEAD'}).catch(()=>null);
+          if(first && !first.ok) throw new Error('404');
+          let done=0;
+          const parts=await Promise.all(Array.from({length:this.HOSTED_PARTS},(_,k)=>
+            fetch(new URL(dir+'isnet-m-'+(k+1)+'.json', location.href).href).then(r=>{ if(!r.ok) throw new Error('404 pezzo '+(k+1)); return r.json(); })
+              .then(j=>{ const b=this.b64(j.data); done++; onProgress && onProgress(done/this.HOSTED_PARTS); return b; })));
+          this.note('modello: scaricato dal sito ('+(dir||'cartella principale')+')'); return this.concat(parts);
+        }catch(e){ this.note('modello dal sito '+(dir||'(cartella principale)')+': NO ('+String(e&&e.message||e).slice(0,80)+')'); }
+      }
+      console.warn('modello locale non disponibile, uso il CDN');
     }
     let done=0;
     try{ const bufs = await Promise.all(this.chunks.map(h=>this.fetchChunk(h).then(b=>{ done++; onProgress && onProgress(done/this.chunks.length); return b; })));
