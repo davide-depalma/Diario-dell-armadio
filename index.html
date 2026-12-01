@@ -860,9 +860,10 @@ input[type=range]{accent-color:var(--accent);width:100%}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.1.1';
+const APP_VERSION='4.2';
 const APP_DATE='27 novembre 2026';
 const CHANGELOG=[
+  ['4.2','Ritaglio automatico più preciso: quando il capo non è chiaro (foto fatte dall\'alto, capo di lato, sul letto, poco contrasto) l\'app riprova girando la foto e tiene il risultato più sicuro. Esempio: il maglione steso sul letto ora viene ritagliato con entrambe le maniche'],
   ['4.1.1','Aggiunta l\'informativa sulla privacy (link nella schermata di accesso e in Impostazioni → Account), richiesta da Google per aprire l\'accesso a tutti'],
   ['4.1','Tema chiaro e scuro: in Impostazioni → Aspetto scegli Automatico (segue il telefono o il computer), Chiaro o Scuro. La scelta vale per questo dispositivo e si applica subito, senza lampi all\'apertura'],
   ['4.0','Nuovo design completo, stile rivista di moda: palette crema, blu navy e terracotta in tutta l\'app; testata più compatta con barra delle sezioni fissa; pagina più larga che sfrutta tutto lo schermo (fino a 8 colonne). Armadio: panoramica con capi, valore, outfit e utilizzo calcolati sui tuoi dati, categorie con icone e numero di capi, ricerca con cancellazione rapida, filtri attivi con “Azzera filtri”, vista a griglia o a elenco, schede dei capi stile e-commerce con marca, colori, barra di utilizzo e azioni rapide (preferito, modifica, crea outfit, menu con tutte le azioni). “Cosa indosso oggi?” diventa l\'azione principale; barra di selezione rinnovata. Outfit in stile lookbook, Vestimi, Calendario, Statistiche, Valigie, Wishlist e Impostazioni ridisegnati; schermata di caricamento, animazioni leggere e tema scuro aggiornato'],
@@ -1777,11 +1778,12 @@ const AI = {
     this.loading.catch(()=>{ this.loading=null; });
     return this.loading;
   },
-  // restituisce la maschera (0..1) alla risoluzione di src
-  async mask(src, onProgress){
-    const s = await this.ensure(onProgress);
-    const N=1024; const c=document.createElement('canvas'); c.width=c.height=N;
-    const x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high'; x.drawImage(src,0,0,N,N);
+  // una passata del modello con la foto ruotata di rot gradi (0 / 90 / 270): maschera N×N normalizzata + quanto è incerta
+  async infer(src, rot){
+    const s=this.session; const N=1024; const c=document.createElement('canvas'); c.width=c.height=N;
+    const x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingQuality='high';
+    if(rot===90){ x.translate(N,0); x.rotate(Math.PI/2); } else if(rot===270){ x.translate(0,N); x.rotate(-Math.PI/2); }
+    x.drawImage(src,0,0,N,N);
     const d=x.getImageData(0,0,N,N).data; const f=new Float32Array(3*N*N); const P=N*N;
     // curva gamma: scurisce le alte luci, così i capi chiari su sfondi chiari restano separati (e il modello è più stabile)
     if(!this.lut){ this.lut=new Float32Array(256); for(let v=0;v<256;v++) this.lut[v]=(255*Math.pow(v/255,2.2)-128)/256; }
@@ -1789,14 +1791,37 @@ const AI = {
     for(let i=0,p=0;i<P;i++,p+=4){ f[i]=L[d[p]]; f[i+P]=L[d[p+1]]; f[i+2*P]=L[d[p+2]]; }
     const out = await s.run({input:new ort.Tensor('float32',f,[1,3,N,N])}, ['output']);
     const m = out.output.data; let mn=Infinity, mx=-Infinity; for(let i=0;i<P;i++){ const v=m[i]; if(v<mn) mn=v; if(v>mx) mx=v; }
-    const rng = (mx-mn)||1;
-    const mc=document.createElement('canvas'); mc.width=mc.height=N; const mctx=mc.getContext('2d'); const md=mctx.createImageData(N,N);
-    for(let i=0;i<P;i++){ md.data[i*4+3]=Math.round((m[i]-mn)/rng*255); }
+    const rng=(mx-mn)||1; const r=new Float32Array(P); let fg=0, band=0;
+    for(let i=0;i<P;i++){ const v=(m[i]-mn)/rng; r[i]=v; if(v>0.5) fg++; if(v>0.15&&v<0.85) band++; }
+    return {m:r, rot, unc: band/(fg+1)};
+  },
+  // riporta la maschera N×N alla risoluzione e all'orientamento della foto
+  resample(res, w, h){
+    const N=1024, P=N*N; const mc=document.createElement('canvas'); mc.width=mc.height=N; const mctx=mc.getContext('2d'); const md=mctx.createImageData(N,N);
+    for(let i=0;i<P;i++){ md.data[i*4+3]=Math.round(res.m[i]*255); }
     mctx.putImageData(md,0,0);
-    const w=src.width, h=src.height; const sc=document.createElement('canvas'); sc.width=w; sc.height=h;
-    const sx=sc.getContext('2d',{willReadFrequently:true}); sx.imageSmoothingEnabled=true; sx.imageSmoothingQuality='high'; sx.drawImage(mc,0,0,w,h);
-    const a=sx.getImageData(0,0,w,h).data; const res=new Float32Array(w*h); for(let i=0;i<w*h;i++) res[i]=a[i*4+3]/255;
-    return res;
+    const sc=document.createElement('canvas'); sc.width=w; sc.height=h;
+    const sx=sc.getContext('2d',{willReadFrequently:true}); sx.imageSmoothingEnabled=true; sx.imageSmoothingQuality='high';
+    if(res.rot===90){ sx.translate(0,h); sx.rotate(-Math.PI/2); sx.drawImage(mc,0,0,h,w); }
+    else if(res.rot===270){ sx.translate(w,0); sx.rotate(Math.PI/2); sx.drawImage(mc,0,0,h,w); }
+    else sx.drawImage(mc,0,0,w,h);
+    const a=sx.getImageData(0,0,w,h).data; const out=new Float32Array(w*h); for(let i=0;i<w*h;i++) out[i]=a[i*4+3]/255;
+    return out;
+  },
+  // restituisce la maschera (0..1) alla risoluzione di src.
+  // Se il modello è incerto (capi fotografati di lato, sul letto, poco contrasto) riprova con la foto ruotata:
+  // l'IS-Net riconosce molto meglio i capi "in piedi". Tiene la passata più sicura.
+  async mask(src, onProgress){
+    await this.ensure(onProgress);
+    let best = await this.infer(src, 0); this.note('ritaglio: incertezza '+best.unc.toFixed(3));
+    for(const rot of [90, 270]){
+      if(best.unc <= 0.10) break;
+      try{ this.stage && this.stage(rot===90?'Il capo non è ben chiaro: riprovo girando la foto…':'Ultimo tentativo con la foto girata dall\'altra parte…'); }catch(e){}
+      const r = await this.infer(src, rot); this.note('ritaglio ruotato '+rot+'°: incertezza '+r.unc.toFixed(3));
+      if(r.unc < best.unc*0.8) best = r;
+    }
+    this.lastRot = best.rot;
+    return this.resample(best, src.width, src.height);
   }
 };
 
@@ -2005,7 +2030,7 @@ async function cutout(base, method, tol, onProgress){
     }catch(e){
       console.warn('AI', e); AI.note('errore: '+String(e&&e.message||e).slice(0,160)); AI.lastError=String(e&&e.message||e);
       const m=floodMask(base, tol); const r=m?refineMatte(m,base,{thr:0.5}):{alpha:null};
-      return {alpha:r.alpha, rgb:r.rgb, note:'Il ritaglio preciso non è disponibile ora (serve internet la prima volta): ho usato quello rapido.'};
+      return {alpha:r.alpha, rgb:r.rgb, note:(String(e&&e.message||e).includes('modello')?'Il ritaglio preciso non è partito perché non riesco a scaricare il suo modello: ho usato quello rapido. Dettagli in Impostazioni → Ritaglio preciso.':'Il ritaglio preciso non è partito: ho usato quello rapido. Dettagli in Impostazioni → Ritaglio preciso.')};
     }
   }
   const m=floodMask(base, tol); const r=m?refineMatte(m,base,{thr:0.5}):{alpha:null};
@@ -2832,7 +2857,9 @@ function openItemForm(id, file, preset){
     const tk=++ed.token;
     ed.base = drawScaled(workSrc(), 1200, 0, 720); ed.alpha=null; ed.rgb=null;
     if(ed.method==='ai') busy(true, AI.session ? 'Ritaglio preciso in corso…' : 'Preparo il ritaglio preciso…');
+    AI.stage = t=>{ if(tk===ed.token) busy(true, t); };
     const r = await cutout(ed.base, ed.method, ed.tol, p=>{ if(tk===ed.token) busy(true, `Scarico il modello di ritaglio (solo la prima volta): ${Math.round(p*100)}%`); });
+    AI.stage = null;
     if(tk!==ed.token) return;
     busy(false); ed.alpha=r.alpha; ed.rgb=r.rgb||null; msg.textContent=r.note + (r.alpha?' Se resta qualcosa di troppo usa “Ritocca a mano”.':'');
     finish();
