@@ -52,7 +52,15 @@ a{color:var(--accent)}
   <h2>Servizi esterni</h2>
   <ul>
     <li><b>Caratteri tipografici</b> scaricati da Google Fonts e <b>modello di ritaglio delle foto</b> scaricato da una rete pubblica di distribuzione (jsDelivr): il ritaglio avviene sul tuo dispositivo, le foto non vengono inviate.</li>
+    <li><b>Modello di riconoscimento dei capi</b> (Marqo-FashionSigLIP, open source) scaricato una sola volta da Hugging Face: riconosce tipo, fantasia e materiale sul tuo dispositivo, le foto non vengono inviate.</li>
     <li><b>ChatGPT o Gemini</b>: solo se scegli tu “Foto realistica con l'AI” o “Rifalla con l'AI”, la foto e il testo vengono condivisi da te con l'app scelta, secondo le regole di quel servizio.</li>
+  </ul>
+
+  <h2 id="gemini">Analisi avanzata con Gemini (facoltativa)</h2>
+  <ul>
+    <li>È spenta finché non inserisci una tua chiave di Google AI Studio in <b>Impostazioni → Riconoscimento automatico</b>.</li>
+    <li>Quando la usi, la foto del capo (ritagliata, senza altri dati) viene inviata direttamente dal tuo dispositivo all'API Gemini di Google, che restituisce tipo, colori, materiale e gli altri dettagli. L'invio avviene con la tua chiave e secondo i <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">termini di Gemini API</a>: con il livello gratuito Google può usare i contenuti inviati per migliorare i propri servizi.</li>
+    <li>La chiave resta salvata solo sul dispositivo in cui la inserisci: non viene sincronizzata su Drive né inviata allo sviluppatore. Puoi toglierla in qualsiasi momento.</li>
   </ul>
 
   <h2>Come cancellare i tuoi dati</h2>
