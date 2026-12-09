@@ -911,6 +911,13 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 .cpick-img svg{width:auto;height:100%;max-height:120px}
 .cpick.big .cpick-img{aspect-ratio:16/10}.cpick.big .cpick-img svg{max-height:140px}
 .cpick-src{position:absolute;top:10px;left:10px}
+.cpick-img.photo{padding:0;background:#fff}
+.cpick-img img{width:100%;height:100%;object-fit:contain;display:block;animation:smartin var(--t-slow) var(--ease) both}
+.cpick-img.loading::after{content:'Creo la foto…';position:absolute;inset:auto 0 0 0;padding:6px;text-align:center;font-size:12px;font-weight:600;color:var(--ink);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 80%,transparent),transparent);background-size:200% 100%;animation:cpshim 1.2s linear infinite}
+@keyframes cpshim{from{background-position:200% 0}to{background-position:-200% 0}}
+.cp-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cp-sec-head .btn{margin-bottom:14px}.cp-sec-head .btn .ico{width:15px;height:15px;margin-right:5px}
+.cp-photo-hint{margin-bottom:14px}
 .cpick-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cpick h4{margin:0;font-size:16px}
 .cpick-num{margin:0;font-size:13px;color:var(--muted)}
@@ -953,9 +960,10 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.5';
+const APP_VERSION='4.5.1';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.5.1','Come completare il tuo armadio: pulsante “Crea le foto realistiche” che, con la tua chiave Gemini, crea una foto prodotto di ogni capo consigliato nel colore giusto (su sfondo bianco). Le foto restano salvate sul dispositivo e passano anche nella wishlist quando aggiungi il capo; senza Gemini restano i disegni'],
   ['4.5','Wishlist: nuova sezione “Come completare il tuo armadio”. Studia i tuoi capi (dando più peso a preferiti e capi usati spesso), ti mostra il tuo stile (colori, eleganza, vestibilità, fantasie) e propone i capi chiave che ti mancano: quanti outfit nuovi permettono, con quanti capi tuoi si abbinano e perché te li consiglia (stagioni scoperte, troppi capi sopra e pochi sotto, capi che oggi abbini poco). Li aggiungi alla wishlist con un tocco, li cerchi online o li nascondi. C\'è anche “Per ora non ti serve”, per non comprare doppioni, e il parere facoltativo di Gemini (solo l\'elenco dei capi, senza foto)'],
   ['4.4','Inserimento intelligente: nel modulo del capo c\'è il pulsante “Riconosci automaticamente”. Legge la foto e compila categoria, tipo, colore principale e secondari, fantasia, materiale, vestibilità, stagioni, eleganza, occasioni e, se si vede il logo, la marca; un\'anteprima mostra quanto è sicura di ogni dato e i campi compilati restano evidenziati finché non li controlli. Quello che non riconosce con sicurezza resta vuoto e puoi sempre compilare tutto a mano. Usa il modello moda open source Marqo-FashionSigLIP sul dispositivo (scaricato una volta, poi funziona offline) e, se vuoi, Gemini con la tua chiave (Impostazioni → Riconoscimento automatico). Nuovi campi Fantasia e Materiale'],
   ['4.3','Nuova schermata di caricamento: il logo si capovolge avanti e indietro con frasi a tema, sempre diverse (“Sto ritagliando il capo giusto per te…”, “Sto pensando all\'outfit migliore per te…”). Compare durante il ritaglio delle foto, le proposte di Vestimi, il look da provare, backup e ripristino, l\'accesso e la sincronizzazione, gli aggiornamenti e l\'apertura dell\'app. Il ritaglio ora lavora in background: l\'app non si blocca più mentre ritaglia'],
@@ -4846,7 +4854,7 @@ function cpPlan(){
 function cpCard(r, big){
   const g=G(); const q=encodeURIComponent(r.name+(g==='uomo'?' uomo':g==='donna'?' donna':''));
   return `<article class="cpick ${big?'big':''}" data-cp="${esc(r.key)}">
-    <div class="cpick-img">${silhouette(r.cand.cat, r.cand.colors[0])}${r.src==='gemini'?'<span class="pill cpick-src">Gemini</span>':''}</div>
+    <div class="cpick-img" data-cpimg="${esc(CPIMG.key(r.cand))}">${silhouette(r.cand.cat, r.cand.colors[0])}${r.src==='gemini'?'<span class="pill cpick-src">Gemini</span>':''}</div>
     <div class="cpick-body">
       <h4>${esc(r.name)}</h4>
       <p class="cpick-num num">${r.outfits?(r.outfits>99?'oltre <b>99</b> outfit nuovi':`<b>+${r.outfits}</b> ${r.outfits===1?'outfit nuovo':'outfit nuovi'}`):''}${r.outfits&&r.partners?' · ':''}${r.partners?`si abbina con <b>${r.partners}</b> ${r.partners===1?'capo tuo':'capi tuoi'}`:''}</p>
@@ -4854,6 +4862,87 @@ function cpCard(r, big){
       <div class="cpick-act"><button type="button" class="btn sm accent" data-cp-add="${esc(r.key)}">${ico('plus')}In wishlist</button><a class="btn sm" href="https://www.google.com/search?tbm=shop&q=${q}" target="_blank" rel="noopener">Cerca online ↗</a>${r.src==='gemini'?'':`<button type="button" class="btn sm ghost" data-cp-hide="${esc(r.key)}" title="Non mostrarmelo più">Non mi interessa</button>`}</div>
     </div></article>`;
 }
+
+/* ---------- Foto realistiche dei consigli (Gemini, con la tua chiave) ----------
+   Ogni foto viene creata una volta sola e resta salvata sul dispositivo: la volta dopo compare subito. */
+const CP_EN_TYPE = {'top/polo':'polo shirt','top/camicia':'button-up shirt','top/canotta':'tank top','top/blusa':"women's blouse",'top/body':'bodysuit','top/longsleeve':'long sleeve t-shirt','top/top':"women's top",'top/tshirt':'crew neck t-shirt',
+ 'maglieria/felpazip':'zip-up hoodie','maglieria/hoodie':'pullover hoodie','maglieria/felpa':'crewneck sweatshirt','maglieria/cardigan':'knit cardigan','maglieria/dolcevita':'turtleneck sweater','maglieria/gilet':'knitted sweater vest','maglieria/maglione':'knit sweater',
+ 'pantaloni/tuta':'jogger sweatpants','pantaloni/jeans':'jeans','pantaloni/cargo':'cargo pants','pantaloni/chino':'chino trousers','pantaloni/eleganti':'tailored dress trousers','pantaloni/lino':'linen trousers','pantaloni/shorts':'bermuda shorts','pantaloni/leggings':'leggings',
+ 'gonne/jeansgonna':'denim skirt','gonne/mini':'mini skirt','gonne/lunga':'maxi skirt','gonne/midi':'midi skirt','vestiti/completo':'two-piece suit','vestiti/tutaintera':'jumpsuit','vestiti/corto':'short dress','vestiti/lungo':'maxi dress','vestiti/midi':'midi dress',
+ 'capispalla/blazer':'blazer','capispalla/jeansgiacca':'denim jacket','capispalla/pelle':'leather biker jacket','capispalla/bomber':'bomber jacket','capispalla/piumino':'puffer down jacket','capispalla/parka':'parka','capispalla/smanicato':'padded vest','capispalla/trench':'trench coat','capispalla/cappotto':'wool overcoat','capispalla/impermeabile':'rain jacket','capispalla/giubbotto':'short zip jacket','capispalla/giacca':'jacket',
+ 'scarpe/sportive':'running sneakers','scarpe/sneakers':'leather sneakers','scarpe/mocassini':'leather loafers','scarpe/stivaletti':'chelsea ankle boots','scarpe/stivali':'tall boots','scarpe/tacchi':'high heel pumps','scarpe/ballerine':'ballet flats','scarpe/sandali':'sandals','scarpe/ciabatte':'slides','scarpe/eleganti':'oxford dress shoes',
+ 'borse/zaino':'backpack','borse/marsupio':'belt bag','borse/pochette':'clutch bag','borse/ventiquattrore':'leather briefcase','borse/shopper':'tote bag','borse/mano':'handbag','borse/tracolla':'crossbody bag',
+ 'accessori/cappellino':'baseball cap','accessori/berretto':'knit beanie','accessori/cappello':'fedora hat','accessori/sciarpa':'scarf','accessori/cintura':'leather belt','accessori/occhiali':'sunglasses','accessori/orologio':'wristwatch','accessori/gioielli':'minimal jewelry','accessori/cravatta':'necktie','accessori/guanti':'gloves','accessori/calze':'socks'};
+const CP_EN_COL = {nero:'black',antracite:'charcoal grey',grigio:'mid grey',grigiochiaro:'light grey',bianco:'white',panna:'cream',beige:'beige',tortora:'taupe',cachi:'khaki',cammello:'camel',marrone:'brown',cioccolato:'dark chocolate brown',navy:'navy blue',denim:'mid-wash blue denim',denimchiaro:'light-wash blue denim',blu:'royal blue',bluelettrico:'electric blue',azzurro:'light sky blue',petrolio:'petrol blue',turchese:'turquoise',verde:'green',bosco:'forest green',oliva:'olive green',salvia:'sage green',menta:'mint green',giallo:'yellow',senape:'mustard yellow',arancione:'orange',terracotta:'terracotta',corallo:'coral',rosso:'red',bordeaux:'burgundy',rosa:'pink',cipria:'powder pink',fucsia:'fuchsia',viola:'purple',lilla:'lilac',prugna:'plum',oro:'gold',argento:'silver'};
+const CPIMG = {
+  MODELS:['gemini-nano-banana-2.1','gemini-3.1-flash-image','gemini-3.1-flash-lite-image','gemini-2.5-flash-image'],
+  mem:{}, pending:new Set(), queue:[], busy:false, blocked:'',
+  key(c){ return [c.cat,c.type,(c.colors||[])[0]||'',c.fit||'',G()||'n'].join('-'); },
+  url(k){ return 'https://diario-armadio.app/foto-consigli/'+encodeURIComponent(k)+'.jpg'; },
+  async cache(){ try{ return window.caches ? await caches.open('armadio-risorse') : null; }catch(e){ return null; } },
+  async blobByKey(k){ const c=await this.cache(); if(!c) return null; const r=await c.match(this.url(k)); return r ? await r.blob() : null; },
+  blob(c){ return this.blobByKey(this.key(c)); },
+  async show(k, root){
+    let u=this.mem[k];
+    if(!u){ const b=await this.blobByKey(k); if(!b) return false; u=this.mem[k]=URL.createObjectURL(b); }
+    (root||document).querySelectorAll(`[data-cpimg="${CSS.escape(k)}"]`).forEach(el=>{ el.classList.remove('loading'); el.classList.add('photo'); const old=el.querySelector('svg,img,.cpimg-wait'); const img=document.createElement('img'); img.src=u; img.alt=''; img.decoding='async'; if(old) old.replaceWith(img); else el.prepend(img); });
+    return true;
+  },
+  // dopo ogni disegno della pagina: mette le foto già pronte
+  async fill(root){ const keys=[...new Set($$('[data-cpimg]',root).map(e=>e.dataset.cpimg))]; let missing=0;
+    for(const k of keys){ if(!(await this.show(k,root))) missing++; if(this.pending.has(k)) $$(`[data-cpimg="${CSS.escape(k)}"]`,root).forEach(el=>el.classList.add('loading')); }
+    const b=$('[data-cp-photos]',root); if(b) b.classList.toggle('hidden', !missing && !this.busy);
+  },
+  buttonHTML(){ return GEMINI.on() ? `<button type="button" class="btn sm" data-cp-photos ${this.busy?'disabled':''}>${ico('sparkles')}${this.busy?'Creo le foto…':'Crea le foto realistiche'}</button>` : `<span class="small muted cp-photo-hint">Foto realistiche: attiva Gemini in Impostazioni</span>`; },
+  prompt(c){
+    const t=CP_EN_TYPE[c.cat+'/'+c.type]||((CAT[c.cat]||{}).short||'garment'); const id=(c.colors||[])[0]; const col=CP_EN_COL[id] || (COL[id]?'colour '+COL[id].hex:'neutral');
+    const fit=c.fit?({baggy:'baggy loose',larghi:'wide leg',balloon:'balloon barrel leg',dritti:'straight leg',slim:'slim',skinny:'skinny',tapered:'tapered',oversize:'oversized',boxy:'boxy',comoda:'relaxed',aderente:'slim fit',crop:'cropped'}[c.fit]||'')+' ':'';
+    const who=G()==='uomo'?"men's ":G()==='donna'?"women's ":'';
+    const art=(c.cat==='scarpe'||c.cat==='pantaloni'||['guanti','calze','occhiali'].includes(c.type))?'one pair of':'one single';
+    return `Professional e-commerce product photo of ${art} ${col} ${fit}${who}${t}, shown alone as a flat lay or on an invisible ghost mannequin, centered, entire item visible, plain pure white background, soft even studio lighting, realistic fabric texture, no person, no text, no logo, no brand, no watermark. Square image.`;
+  },
+  async gen(c){
+    const pref=lsGet('armadio-gemini-imgmodel'); const models=[...new Set([pref,...this.MODELS].filter(Boolean))]; let last;
+    for(const m of models){
+      try{
+        const body=gc=>({contents:[{role:'user',parts:[{text:this.prompt(c)}]}], generationConfig:gc});
+        let j; try{ j=await GEMINI.req('models/'+m+':generateContent', body({responseModalities:['IMAGE'], imageConfig:{aspectRatio:'1:1'}}), 90000); }
+        catch(e){ if(e.status===400 && /imageConfig|aspect|Unknown name/i.test(e.message)) j=await GEMINI.req('models/'+m+':generateContent', body({responseModalities:['TEXT','IMAGE']}), 90000); else throw e; }
+        const part=((j.candidates||[])[0]?.content?.parts||[]).find(p=>(p.inlineData||p.inline_data));
+        if(!part) throw new Error('nessuna immagine nella risposta');
+        const d=part.inlineData||part.inline_data; lsSet('armadio-gemini-imgmodel',m);
+        const bin=atob(d.data); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+        return await this.shrink(new Blob([u],{type:d.mimeType||d.mime_type||'image/png'}));
+      }catch(e){ last=e; if(e.status===404 || (e.status===400 && /model|modalit/i.test(e.message))) continue; throw e; }
+    }
+    throw last||new Error('nessun modello per le immagini');
+  },
+  // riduco la foto (max 640 px, JPEG) per non occupare spazio
+  async shrink(b){ try{ const im=await createImageBitmap(b); const s=Math.min(1,640/Math.max(im.width,im.height)); const cv=document.createElement('canvas'); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height); return await canvasToBlob(cv,'image/jpeg',0.86) || b; }catch(e){ return b; } },
+  explain(e){ if(e&&e.status===429) return 'La tua chiave Gemini ha finito le immagini disponibili per ora (con il piano gratuito sono poche al giorno): riprova più tardi.';
+    if(e&&(e.status===403||(e.status===400&&/billing|paid|free tier|not available/i.test(e.message)))) return 'La tua chiave Gemini non permette di creare immagini (in alcuni paesi serve il piano a pagamento di Google AI Studio).';
+    return GEMINI.explain(e); },
+  async generateAll(root){
+    if(this.busy || !GEMINI.on()) return;
+    const seen=new Set(); const list=[];
+    for(const el of $$('[data-cpimg]',root)){ const k=el.dataset.cpimg; if(seen.has(k)) continue; seen.add(k); if(this.mem[k] || await this.blobByKey(k)) continue; const key=el.closest('[data-cp]').dataset.cp; const r=cpFind(key); if(r) list.push([k,r.cand]); }
+    if(!list.length){ toast('Le foto sono già pronte'); return; }
+    this.busy=true; list.forEach(([k])=>this.pending.add(k)); this.fill(root);
+    let ok=0, err=null;
+    for(const [k,c] of list){
+      $$(`[data-cpimg="${CSS.escape(k)}"]`).forEach(el=>el.classList.add('loading'));
+      try{ const b=await this.gen(c); const cache=await this.cache(); if(cache) await cache.put(this.url(k), new Response(b,{headers:{'content-type':b.type}})); else this.mem[k]=URL.createObjectURL(b); await this.show(k); ok++; }
+      catch(e){ err=e; console.warn(e); }
+      this.pending.delete(k); $$(`[data-cpimg="${CSS.escape(k)}"]`).forEach(el=>el.classList.remove('loading'));
+      if(err && (err.status===429||err.status===403||err.status===400)) break;
+    }
+    this.pending.clear(); this.busy=false;
+    const b=$('[data-cp-photos]'); if(b){ b.disabled=false; b.innerHTML=ico('sparkles')+'Crea le foto realistiche'; }
+    if(err) toast(this.explain(err)); else toast(ok===1?'Foto creata':`${ok} foto create`);
+    const r2=$('#cp-root'); if(r2) this.fill(r2);
+  }
+};
+
 let CP_LAST=null, CP_GEM=null;
 function viewCompleta(){
   const P=cpPlan(); CP_LAST=P; const T=P.taste;
@@ -4868,7 +4957,7 @@ function viewCompleta(){
         ${fits.length?`<div><span class="k">Vestibilità</span><b>${esc(fits.join(' · '))}</b></div>`:''}
         <div><span class="k">Fantasie</span><b>${T.patternShare<0.15?'Quasi tutto in tinta unita':T.patternShare<0.35?'Qualche fantasia':'Ami le fantasie'}</b></div></div>
       <p class="small muted" style="margin:0">Calcolato su ${P.items.length} capi, dando più peso ai preferiti, a quelli che usi spesso e a quelli che hai indossato di più.</p></section>
-    ${P.top.length?`<div class="cp-sec"><h3>Da comprare per primi</h3><p class="muted small">I capi che aggiungerebbero più outfit al tuo armadio, nei colori che si abbinano meglio a quello che hai.</p><div class="cp-grid">${P.top.map(r=>cpCard(r,true)).join('')}</div></div>`:`<div class="banner"><span>Il tuo armadio è già ben completo: non vedo capi chiave che ti mancano.</span></div>`}
+    ${P.top.length?`<div class="cp-sec"><div class="cp-sec-head"><div><h3>Da comprare per primi</h3><p class="muted small">I capi che aggiungerebbero più outfit al tuo armadio, nei colori che si abbinano meglio a quello che hai.</p></div>${CPIMG.buttonHTML()}</div><div class="cp-grid">${P.top.map(r=>cpCard(r,true)).join('')}</div></div>`:`<div class="banner"><span>Il tuo armadio è già ben completo: non vedo capi chiave che ti mancano.</span></div>`}
     ${P.more.length?`<div class="cp-sec"><h3>Altre idee</h3><div class="cp-grid">${P.more.map(r=>cpCard(r)).join('')}</div></div>`:''}
     ${P.occ.length?`<div class="cp-sec"><h3>Se ti serve qualcosa di elegante</h3><p class="muted small">Ora non hai capi da occasione: uno di questi ti salva matrimoni, colloqui e cene importanti.</p><div class="cp-grid">${P.occ.map(r=>cpCard(r)).join('')}</div></div>`:''}
     ${gem}
@@ -4881,6 +4970,8 @@ function cpAddToWish(key){
   const w={id:uid(), kind:'wish', name:r.name, cat:r.cand.cat, type:r.cand.type, fit:r.cand.fit||'', colors:r.cand.colors.slice(), brand:'', price:'', url:'', priority:2, notes:r.why.slice(0,2).join('. ')+(r.why.length?'.':''), img:null, created:Date.now(), cpKey:r.key};
   if(isDemo()) exitDemo(true);
   Store.put('wish',w); render(); toast(`“${r.name}” aggiunto alla wishlist`);
+  // se ho già la foto realistica la metto anche nel desiderio
+  CPIMG.blob(r.cand).then(async bl=>{ if(!bl) return; const x=S.wish[w.id]; if(!x||x.img) return; x.img=await Store.saveImage(bl); Store.put('wish',x); if(currentView()==='wishlist') render(); }).catch(()=>{});
 }
 function cpHide(key){ const h=new Set(R.settings.cpHidden||[]); h.add(key); R.settings.cpHidden=[...h]; if(S!==R) S.settings.cpHidden=R.settings.cpHidden; Store.saveSettings(true); render(); toast('Non te lo propongo più'); }
 function cpUnhide(){ R.settings.cpHidden=[]; if(S!==R) S.settings.cpHidden=[]; Store.saveSettings(true); render(); }
@@ -4917,10 +5008,12 @@ Allowed colours: ${Object.keys(COL).filter(c=>c!=='fantasia').join(', ')}`;
 }
 function bindCompleta(v){
   const root=$('#cp-root',v); if(!root) return;
+  CPIMG.fill(root);
   root.addEventListener('click', async e=>{
     const a=e.target.closest('[data-cp-add]'); if(a){ cpAddToWish(a.dataset.cpAdd); return; }
     const h=e.target.closest('[data-cp-hide]'); if(h){ cpHide(h.dataset.cpHide); return; }
     if(e.target.closest('[data-cp-unhide]')){ cpUnhide(); return; }
+    if(e.target.closest('[data-cp-photos]')){ CPIMG.generateAll(root); return; }
     const gb=e.target.closest('[data-cp-gem]'); if(gb){ gb.disabled=true;
       try{ CP_GEM=await Loader.run('advice', ()=>cpAskGemini()); if(!CP_GEM.recs.length) toast('Gemini non ha proposto capi nuovi validi: riprova più tardi.'); render(); }
       catch(err){ console.warn(err); gb.disabled=false; toast(GEMINI.explain(err)); } }
