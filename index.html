@@ -888,6 +888,41 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 .set-status{font-size:13px}.set-status.ok{color:color-mix(in srgb,#2f8a4d 85%,var(--ink))}.set-status.err{color:var(--danger,#b3261e)}
 @media (max-width:720px){.smart{padding:12px}.smart-list .k{flex-basis:76px}}
 @media (prefers-reduced-motion:reduce){.smart-list li{animation:none}}
+/* ---- Come completare il tuo armadio ---- */
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.wtabs button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:14px;padding:10px 4px 12px;margin-right:16px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;transition:color var(--t-fast),border-color var(--t-fast)}
+.wtabs button .ico{width:17px;height:17px;color:var(--accent2)}
+.wtabs button .num{font-size:12px;background:var(--well);border-radius:var(--pill);padding:1px 8px;color:var(--muted)}
+.wtabs button:hover{color:var(--ink)}
+.wtabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.cp-taste{gap:12px}
+.cp-taste-row{display:flex;flex-wrap:wrap;gap:14px 36px}
+.cp-taste-row>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cp-taste-row .k{font-size:12px;color:var(--muted)}
+.cp-taste-row b{font-size:15px}
+.chip.static{cursor:default}
+.cp-sec{margin-top:30px}
+.cp-sec h3{margin:0 0 4px}
+.cp-sec>p{margin:0 0 14px}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cpick{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;transition:box-shadow var(--t),transform var(--t)}
+.cpick:hover{box-shadow:var(--shadow-md,0 6px 20px rgba(0,0,0,.08))}
+.cpick-img{position:relative;background:var(--photo);aspect-ratio:16/9;display:grid;place-items:center;padding:18px}
+.cpick-img svg{width:auto;height:100%;max-height:120px}
+.cpick.big .cpick-img{aspect-ratio:16/10}.cpick.big .cpick-img svg{max-height:140px}
+.cpick-src{position:absolute;top:10px;left:10px}
+.cpick-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cpick h4{margin:0;font-size:16px}
+.cpick-num{margin:0;font-size:13px;color:var(--muted)}
+.cpick-num b{color:var(--ink)}
+.cpick-why{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.cpick-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.cpick-act .ico{width:15px;height:15px;margin-right:4px}
+.cp-gem{margin-top:30px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cp-gem .cp-sec{margin-top:0;width:100%}
+.cp-gem>.btn .ico{width:16px;height:16px;margin-right:6px}
+.cp-enough{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+@media (max-width:720px){.cp-grid{grid-template-columns:1fr}.wtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px}.wtabs::-webkit-scrollbar{display:none}.wtabs button{margin-right:12px;font-size:13px;white-space:nowrap;flex:none}.cpick-img,.cpick.big .cpick-img{aspect-ratio:2/1}}
 </style>
 </head>
 <body>
@@ -918,9 +953,10 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.4';
+const APP_VERSION='4.5';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.5','Wishlist: nuova sezione “Come completare il tuo armadio”. Studia i tuoi capi (dando più peso a preferiti e capi usati spesso), ti mostra il tuo stile (colori, eleganza, vestibilità, fantasie) e propone i capi chiave che ti mancano: quanti outfit nuovi permettono, con quanti capi tuoi si abbinano e perché te li consiglia (stagioni scoperte, troppi capi sopra e pochi sotto, capi che oggi abbini poco). Li aggiungi alla wishlist con un tocco, li cerchi online o li nascondi. C\'è anche “Per ora non ti serve”, per non comprare doppioni, e il parere facoltativo di Gemini (solo l\'elenco dei capi, senza foto)'],
   ['4.4','Inserimento intelligente: nel modulo del capo c\'è il pulsante “Riconosci automaticamente”. Legge la foto e compila categoria, tipo, colore principale e secondari, fantasia, materiale, vestibilità, stagioni, eleganza, occasioni e, se si vede il logo, la marca; un\'anteprima mostra quanto è sicura di ogni dato e i campi compilati restano evidenziati finché non li controlli. Quello che non riconosce con sicurezza resta vuoto e puoi sempre compilare tutto a mano. Usa il modello moda open source Marqo-FashionSigLIP sul dispositivo (scaricato una volta, poi funziona offline) e, se vuoi, Gemini con la tua chiave (Impostazioni → Riconoscimento automatico). Nuovi campi Fantasia e Materiale'],
   ['4.3','Nuova schermata di caricamento: il logo si capovolge avanti e indietro con frasi a tema, sempre diverse (“Sto ritagliando il capo giusto per te…”, “Sto pensando all\'outfit migliore per te…”). Compare durante il ritaglio delle foto, le proposte di Vestimi, il look da provare, backup e ripristino, l\'accesso e la sincronizzazione, gli aggiornamenti e l\'apertura dell\'app. Il ritaglio ora lavora in background: l\'app non si blocca più mentre ritaglia'],
   ['4.2.1','Il ritaglio preciso trova il suo modello anche se i file sono stati caricati nella cartella principale del sito'],
@@ -1768,6 +1804,7 @@ const LOADER_PHRASES = {
   login:['Ti porto da Google per l\'accesso…','Apro la porta del tuo account…','Un attimo, ti accompagno all\'accesso…'],
   smart:['Riconosco il capo…','Guardo colori e tessuto…','Cerco la fantasia giusta…','Studio il taglio, cucitura per cucitura…','Distinguo il cotone dal lino…','Capisco se è da giorno o da sera…','Cerco un logo, se si vede…','Do un nome a ogni colore…','Valuto in che stagione indossarlo…','Confronto con migliaia di capi…','Lo guardo con l\'occhio di uno stilista…','Leggo i dettagli: colletto, tasche, bottoni…'],
   smartFirst:['Scarico il modello moda: solo la prima volta…','Porto un esperto di moda sul tuo dispositivo…','Imparo a riconoscere migliaia di capi…','Preparo l\'occhio dello stilista: dalla prossima volta è subito pronto…','Ultimi ritocchi al riconoscimento…','Ancora un attimo: poi funziona anche offline…'],
+  advice:['Studio il tuo armadio, capo per capo…','Cerco i pezzi che mancano…','Conto quanti outfit nascono da ogni capo…','Chiedo un parere a Gemini…','Ripasso i tuoi colori preferiti…','Penso a cosa ti serve per la prossima stagione…','Separo i desideri dalle vere necessità…'],
   gemini:['Chiedo un secondo parere a Gemini…','Gemini sta guardando il capo…','Un consulto rapido con Gemini…','Confronto il mio parere con quello di Gemini…','Gemini legge i dettagli più piccoli…'],
   update:['Installo la nuova versione…','Rinnovo la vetrina…','Cambio l\'allestimento…','Arrivano le novità di stagione…'],
 };
@@ -1790,7 +1827,7 @@ const Loader = {
     el.querySelector('.loader-cancel').onclick=()=>{ const f=this.onCancel; this.onCancel=null; if(f) f(); };
     document.body.appendChild(el); this.el=el; return el;
   },
-  FALLBACK:{retry:'cut', cutFirst:'cut', cut:'general', outfit:'general', board:'general', sync:'general', backup:'general', import:'general', start:'general', login:'general', update:'general', smartFirst:'smart', smart:'general', gemini:'smart'},
+  FALLBACK:{retry:'cut', cutFirst:'cut', cut:'general', outfit:'general', board:'general', sync:'general', backup:'general', import:'general', start:'general', login:'general', update:'general', smartFirst:'smart', smart:'general', gemini:'smart', advice:'general'},
   /* frase mai vista durante questa attesa: se il gruppo è finito passo a uno affine */
   fresh(ctx){
     const seen=this.seen||(this.seen=new Set()); let c=ctx, guard=0;
@@ -4621,6 +4658,277 @@ function openAIHelper(items, st, ctx){
 </script>
 <script>
 "use strict";
+/* ================= COME COMPLETARE IL TUO ARMADIO =================
+   Studia i capi che hai (dando più peso a preferiti, capi usati spesso e indossati di recente), ricava i tuoi gusti
+   e propone i pochi capi che aggiungerebbero più outfit. Ogni numero è calcolato sui tuoi dati: niente è inventato. */
+
+/* Capi "chiave": [chiave, categoria, tipo, colori possibili (in ordine di preferenza), per chi ('' tutti, 'd' donna, 'u' uomo), gruppo] */
+const CP_CATALOG = [
+  ['tsh','top','tshirt',['bianco','nero','grigio','navy','panna'],'','base'],
+  ['cam','top','camicia',['bianco','azzurro','denimchiaro','panna'],'','base'],
+  ['pol','top','polo',['navy','bianco','verde'],'u','base'],
+  ['lsl','top','longsleeve',['bianco','nero','grigio'],'','base'],
+  ['blu','top','blusa',['bianco','panna','cipria'],'d','base'],
+  ['mgl','maglieria','maglione',['navy','grigio','beige','panna','cammello'],'','base'],
+  ['crd','maglieria','cardigan',['beige','navy','grigio'],'','base'],
+  ['hod','maglieria','hoodie',['grigio','nero','navy'],'','base'],
+  ['dlc','maglieria','dolcevita',['nero','panna','cammello'],'','base'],
+  ['jns','pantaloni','jeans',['denim','denimchiaro','nero'],'','base'],
+  ['chn','pantaloni','chino',['beige','navy','oliva','cachi'],'','base'],
+  ['elg','pantaloni','eleganti',['grigio','nero','navy'],'','occasione'],
+  ['lin','pantaloni','lino',['beige','bianco'],'','stagione'],
+  ['sho','pantaloni','shorts',['beige','denim','navy'],'','stagione'],
+  ['gmi','gonne','midi',['nero','beige'],'d','base'],
+  ['vmi','vestiti','midi',['nero','navy','beige'],'d','occasione'],
+  ['gjn','capispalla','jeansgiacca',['denim','denimchiaro'],'','base'],
+  ['bmb','capispalla','bomber',['oliva','nero','navy'],'','base'],
+  ['trc','capispalla','trench',['beige','cammello'],'','stagione'],
+  ['cpt','capispalla','cappotto',['cammello','grigio','navy','nero'],'','stagione'],
+  ['pmn','capispalla','piumino',['nero','navy','oliva'],'','stagione'],
+  ['blz','capispalla','blazer',['navy','grigio','nero','beige'],'','occasione'],
+  ['snk','scarpe','sneakers',['bianco','nero'],'','base'],
+  ['stv','scarpe','stivaletti',['marrone','nero'],'','base'],
+  ['moc','scarpe','mocassini',['marrone','nero'],'','occasione'],
+  ['eleS','scarpe','eleganti',['nero','marrone'],'u','occasione'],
+  ['bal','scarpe','ballerine',['nero','beige'],'d','base'],
+  ['san','scarpe','sandali',['marrone','nero','beige'],'','stagione'],
+  ['trk','borse','tracolla',['nero','marrone','cammello'],'','base'],
+  ['zai','borse','zaino',['nero','navy'],'','base'],
+  ['cin','accessori','cintura',['marrone','nero'],'','base'],
+  ['sci','accessori','sciarpa',['grigio','cammello','bordeaux'],'','stagione'],
+  ['ber','accessori','berretto',['nero','grigio','navy'],'','stagione'],
+];
+const CP_SLOT = {top:'sopra', maglieria:'sopra', pantaloni:'sotto', gonne:'sotto', vestiti:'vestito', capispalla:'giacca', scarpe:'scarpe', borse:'extra', accessori:'extra'};
+const CP_TARGET = {primavera:{sopra:5,sotto:3,scarpe:2,giacca:1}, estate:{sopra:5,sotto:3,scarpe:2}, autunno:{sopra:5,sotto:3,scarpe:2,giacca:1}, inverno:{sopra:5,sotto:3,scarpe:2,giacca:1}};
+const CP_SLOT_LABEL = {sopra:['capo da mettere sopra','capi da mettere sopra'], sotto:['pantalone o gonna','pantaloni o gonne'], scarpe:['paio di scarpe','paia di scarpe'], giacca:['capospalla','capispalla']};
+const CP_ROLES = {
+  scarpe:{casual:['sneakers','sportive'], stivali:['stivaletti','stivali'], eleganti:['mocassini','eleganti','tacchi','ballerine'], estive:['sandali','ciabatte']},
+  capispalla:{leggera:['jeansgiacca','bomber','giubbotto','giacca','pelle','smanicato'], pesante:['cappotto','piumino','parka'], elegante:['blazer'], pioggia:['trench','impermeabile']},
+  sopra:{base:['tshirt','canotta','longsleeve','polo','top','body'], camicia:['camicia','blusa'], maglia:['maglione','cardigan','dolcevita','gilet'], felpa:['hoodie','felpa','felpazip']},
+  sotto:{jeans:['jeans','jeansgonna'], tela:['chino','lino','cargo'], eleganti:['eleganti','midi','lunga','mini'], comodi:['tuta','leggings','shorts']},
+};
+const CP_ROLE_LABEL = {'scarpe/stivali':'stivali o stivaletti','scarpe/eleganti':'scarpe eleganti','scarpe/estive':'sandali','scarpe/casual':'sneakers','capispalla/leggera':'giacche leggere','capispalla/pesante':'capispalla pesanti','capispalla/elegante':'blazer','capispalla/pioggia':'trench o impermeabili','sopra/base':'t-shirt o polo','sopra/camicia':'camicie','sopra/maglia':'maglioni o cardigan','sopra/felpa':'felpe','sotto/jeans':'jeans','sotto/tela':'pantaloni in tela (chino, lino)','sotto/eleganti':'pantaloni eleganti','sotto/comodi':'pantaloni comodi'};
+const CP_GROUP_LABEL = {scarpe:'Tra le tue scarpe', capispalla:'Tra i tuoi capispalla', sopra:'Tra i capi che metti sopra', sotto:'Tra i tuoi pantaloni'};
+function cpRole(cat, type){ const g=CP_ROLES[cat] ? cat : (CP_SLOT[cat]==='sopra'?'sopra':CP_SLOT[cat]==='sotto'?'sotto':null); if(!g) return null; for(const [r,list] of Object.entries(CP_ROLES[g])) if(list.includes(type)) return g+'/'+r; return null; }
+const CP_WARM = ['maglione','cardigan','hoodie','dolcevita','felpa','felpazip','cappotto','piumino','parka'];
+
+const cpFam = c => COLOR_FAMILY[c]||c;
+function cpSeasonNext(){ const s=currentSeason(); const order=['inverno','primavera','estate','autunno']; return [s, order[(order.indexOf(s)+1)%4]]; }
+/* due capi stanno bene insieme? stagione in comune, eleganza vicina, colori che si accordano, non due fantasie */
+function cpPairOK(a, b){
+  const sa=seasonsOf(a), sb=seasonsOf(b); if(!sa.some(s=>sb.includes(s))) return false;
+  if(Math.abs(formality(a)-formality(b))>1.5) return false;
+  if(isPatterned(a) && isPatterned(b)) return false;
+  const ca=mainC(a), cb=mainC(b); if(!ca||!cb) return true;
+  const ka=COL[ca], kb=COL[cb]; if(!ka||!kb) return true;
+  if(ka.neutral || kb.neutral || ca==='fantasia' || cb==='fantasia') return true;
+  const fa=cpFam(ca), fb=cpFam(cb); if(fa===fb) return true;
+  return pairIn(GOOD_PAIRS,fa,fb) || pairIn(GOOD_ACCENTS,fa,fb) || pairIn(GOOD_PAIRS,ca,cb) || pairIn(GOOD_ACCENTS,ca,cb);
+}
+/* quanti outfit nuovi (sopra + sotto + scarpe, o vestito + scarpe) diventano possibili con questo capo */
+function cpOutfits(c, by){
+  const ok=list=>list.filter(x=>cpPairOK(c,x));
+  const T=ok(by.sopra), B=ok(by.sotto), Sh=ok(by.scarpe);
+  let n=0; const slot=CP_SLOT[c.cat];
+  if(slot==='sopra'){ for(const b of B){ const sh=Sh.filter(s=>cpPairOK(b,s)).length; n+=Math.max(sh, by.scarpe.length?0:1); } }
+  else if(slot==='sotto'){ for(const t of T){ const sh=Sh.filter(s=>cpPairOK(t,s)).length; n+=Math.max(sh, by.scarpe.length?0:1); } }
+  else if(slot==='scarpe'){ for(const t of T) for(const b of B) if(cpPairOK(t,b)) n++; n+=ok(by.vestito).length; }
+  else if(slot==='giacca'){ for(const t of T) for(const b of B) if(cpPairOK(t,b)) n++; n+=ok(by.vestito).length; }
+  else if(slot==='vestito'){ n=Math.max(Sh.length, by.scarpe.length?0:1); }
+  const partners=new Set([...T,...B,...Sh, ...(slot==='extra'||slot==='giacca'||slot==='scarpe'?ok(by.vestito):[])]);
+  if(slot==='extra') for(const x of ok([...by.sopra,...by.sotto,...by.vestito,...by.giacca])) partners.add(x);
+  return {outfits:n, partners:partners.size, partnerItems:[...partners]};
+}
+
+/* ---------- I tuoi gusti ---------- */
+function cpWeights(items){
+  const W=wearIndex(); const w={};
+  for(const it of items){ const u=usoOf(it); w[it.id]=1 + (it.fav?1:0) + (u==='spesso'?1:u==='mai'?-0.5:0) + Math.min(2,((W[it.id]||{}).count||0)*0.25); }
+  return w;
+}
+function cpTaste(items){
+  const w=cpWeights(items); const tot=items.reduce((s,i)=>s+w[i.id],0)||1;
+  const fam={}; for(const it of items){ const c=mainC(it); if(!c||c==='fantasia') continue; const f=cpFam(c); fam[f]=(fam[f]||0)+w[it.id]; }
+  const palette=Object.entries(fam).sort((a,b)=>b[1]-a[1]).map(([f,v])=>[f,Math.round(v/tot*100)]).filter(x=>x[1]>=6).slice(0,5);
+  const form=items.length ? items.reduce((s,i)=>s+formality(i)*w[i.id],0)/tot : null;
+  const fitPref=cat=>{ const c={}; let n=0; for(const it of items.filter(i=>cat.includes(i.cat))){ const f=fitOf(it); if(!f) continue; c[f]=(c[f]||0)+w[it.id]; n++; } const best=Object.entries(c).sort((a,b)=>b[1]-a[1])[0]; return n>=3&&best&&best[1]/Object.values(c).reduce((a,b)=>a+b,0)>=0.5 ? best[0] : ''; };
+  const patterned=items.filter(isPatterned).length;
+  return {palette, form, fitBottom:fitPref(['pantaloni']), fitTop:fitPref(['top','maglieria']), patternShare:items.length?patterned/items.length:0, n:items.length};
+}
+function cpFormLabel(f){ return f==null?'':f<0.8?'Sportivo':f<1.6?'Casual':f<2.4?'Smart casual':'Elegante'; }
+
+/* ---------- Il piano: cosa manca, cosa comprare, cosa no ---------- */
+function cpPlan(){
+  const items=activeItems(); const g=G();
+  const by={sopra:[],sotto:[],scarpe:[],giacca:[],vestito:[],extra:[]};
+  for(const it of items){ const s=CP_SLOT[it.cat]; if(s) by[s].push(it); }
+  const taste=cpTaste(items);
+  const hidden=new Set((S.settings&&S.settings.cpHidden)||[]);
+  const wishKeys=new Set(Object.values(S.wish).map(w=>w.cpKey).filter(Boolean));
+  const wishTypes=new Set(Object.values(S.wish).map(w=>w.cat+'/'+(w.type||detectType(w))));
+  const [sNow,sNext]=cpSeasonNext();
+  // capi che oggi abbini con pochissimi altri (tra quelli che ti piacciono)
+  const partnersOf=it=>{ const s=CP_SLOT[it.cat]; const comp=s==='sopra'?by.sotto:s==='sotto'?by.sopra:s==='scarpe'?[...by.sopra,...by.sotto]:[]; return comp.filter(x=>cpPairOK(it,x)).length; };
+  const orphans=items.filter(it=>['sopra','sotto','scarpe'].includes(CP_SLOT[it.cat]) && (it.fav||usoOf(it)!=='mai') && partnersOf(it)<=1 && by.sopra.length+by.sotto.length>=4);
+  // copertura delle stagioni
+  const gaps={};
+  for(const s of ALL4){ for(const [slot,min] of Object.entries(CP_TARGET[s])){ let have=by[slot].filter(i=>seasonsOf(i).includes(s));
+      if(slot==='giacca' && (s==='inverno')) have=have.filter(i=>['cappotto','piumino','parka','giubbotto'].includes(typeOf(i)) || ['imbottito','lana'].includes(i.material));
+      if(have.length<min) gaps[s+'/'+slot]={season:s, slot, have:have.length, min}; } }
+  const nTop=by.sopra.length, nBot=by.sotto.length+by.vestito.length;
+  const typeCount={}; for(const it of items){ const k=it.cat+'/'+typeOf(it); typeCount[k]=(typeCount[k]||0)+1; }
+  const roleCount={}; for(const it of items){ const r=cpRole(it.cat,typeOf(it)); if(r) roleCount[r]=(roleCount[r]||0)+1; }
+  // capi senza scarpe adatte (es. pantaloni eleganti con sole sneakers)
+  const shoeless=[...by.sotto,...by.vestito].filter(it=>by.scarpe.length && !by.scarpe.some(sh=>cpPairOK(it,sh)) && usoOf(it)!=='mai');
+  const recs=[];
+  for(const [key,cat,type,cols,who,group] of CP_CATALOG){
+    if(who==='d' && g==='uomo') continue; if(who==='u' && g==='donna') continue;
+    if((cat==='gonne'||cat==='vestiti') && g==='uomo') continue;
+    if(hidden.has(key)) continue;
+    const have=typeCount[cat+'/'+type]||0; if(have>=3) continue;
+    // colore: quello che si abbina con più capi tuoi, tra quelli che non hai già in quel tipo
+    let best=null;
+    for(const c of cols){
+      if(items.some(i=>i.cat===cat && typeOf(i)===type && (i.colors||[]).some(x=>cpFam(x)===cpFam(c)))) continue;
+      const cand={cat,type,colors:[c],name:'',fit:''};
+      if(cat==='pantaloni' && taste.fitBottom && fitsFor('pantaloni').some(f=>f[0]===taste.fitBottom) && !['eleganti','shorts'].includes(type)) cand.fit=taste.fitBottom;
+      if((cat==='top'||cat==='maglieria') && taste.fitTop && ['tshirt','maglione','hoodie','longsleeve'].includes(type)) cand.fit=taste.fitTop;
+      const r=cpOutfits(cand,by); const pal=taste.palette.findIndex(p=>p[0]===cpFam(c));
+      const sc=r.outfits + r.partners*0.5 + (pal>=0?(5-pal):0) + (cols.length-cols.indexOf(c))*0.2;
+      if(!best||sc>best.sc) best={cand,r,sc,pal};
+    }
+    if(!best) continue;
+    const c=best.cand; const ss=seasonsOf(c); const why=[]; let score=0;
+    // 1 · stagioni scoperte
+    const slot=CP_SLOT[cat]; let gapHit=null;
+    for(const s of ss){ const gp=gaps[s+'/'+slot]; if(gp && (slot!=='giacca' || s!=='inverno' || CP_WARM.includes(type))){ if(!gapHit || (gp.season===sNow||gp.season===sNext)) gapHit=gp; } }
+    if(gapHit){ score+=3+(gapHit.season===sNow||gapHit.season===sNext?1:0); const L=CP_SLOT_LABEL[slot]; why.push(gapHit.have===0 ? `Per ${gapHit.season==='estate'?"l'estate":"l'"+gapHit.season} non hai nessun ${L[0]}` : `Per ${gapHit.season==='estate'?"l'estate":"l'"+gapHit.season} hai solo ${gapHit.have} ${gapHit.have===1?L[0]:L[1]}`);
+      if(gapHit.season==='inverno' && slot==='giacca') why[why.length-1]=gapHit.have===0?'Per l\'inverno non hai un capospalla pesante':`Per l'inverno hai solo ${gapHit.have} capospalla pesante`; }
+    // 2 · equilibrio sopra / sotto / scarpe
+    if(slot==='sotto' && nTop>=6 && nTop>=nBot*2.5){ score+=2; why.push(`Hai ${nTop} capi da mettere sopra e solo ${nBot} ${nBot===1?'pantalone o gonna':'pantaloni o gonne'}`); }
+    if(slot==='sopra' && nBot>=4 && nBot>=nTop*1.6){ score+=2; why.push(`Hai ${nBot} pantaloni o gonne e solo ${nTop} capi da mettere sopra`); }
+    if(slot==='scarpe' && by.scarpe.length<2 && items.length>=6){ score+=2; why.push(by.scarpe.length?'Hai un solo paio di scarpe':'Non hai ancora scarpe nell\'armadio'); }
+    // 3 · ruoli scoperti (es. niente stivali, niente capispalla pesante) o già pieni
+    const role=cpRole(cat,type); const rc=role?(roleCount[role]||0):0; const gname=role&&CP_GROUP_LABEL[role.split('/')[0]];
+    if(role && items.length>=8){ if(rc===0){ score+=2.5; why.unshift(`${gname} non ci sono ${CP_ROLE_LABEL[role]}`); } else if(rc>=3){ score-=1.8; } }
+    // 4 · quanti outfit in più
+    const R=best.r; score+=Math.min(Math.log2(1+R.outfits),7)*0.55 + Math.min(R.partners,15)*0.06;
+    if(slot==='scarpe' && shoeless.length){ const fix=shoeless.filter(x=>cpPairOK(c,x)); if(fix.length){ score+=1.5+Math.min(fix.length,3)*0.3; why.unshift(fix.length===1?`Le tue scarpe non vanno con “${fix[0].name}”: queste sì`:`Le tue scarpe non vanno con ${fix.length} capi (es. “${fix[0].name}”): queste sì`); } }
+    // 5 · gusti
+    if(best.pal>=0 && best.pal<3){ score+=0.8; why.push(`Nei toni che indossi di più (${taste.palette.slice(0,3).map(p=>lowerLabel(p[0])).join(', ')})`); }
+    const fd = taste.form==null ? 0 : Math.abs(formality(c)-taste.form);
+    if(group!=='occasione'){ if(fd>1.4) score-=1.5; else if(fd<0.7) score+=0.6; }
+    if(c.fit) why.push(`Vestibilità ${fitLabel(c).toLowerCase()}, come quella che preferisci`);
+    // 6 · capi che oggi abbini poco
+    const helps=orphans.filter(o=>R.partnerItems.includes(o));
+    if(helps.length){ score+=1+Math.min(helps.length,3)*0.3; why.push(helps.length===1?`Ti aiuta ad abbinare “${helps[0].name}”, che oggi metti con pochi capi`:`Ti aiuta ad abbinare ${helps.length} capi che oggi metti con pochi altri`); }
+    // 7 · già simili / già in wishlist / di stagione
+    if(have) { score-=1.2*have; why.push(`Ne hai già ${have} di altri colori`); }
+    if(ss.includes(sNow)) score+=0.6; else if(ss.includes(sNext)) score+=0.3; else { score-=1.8; why.push(`Da tenere a mente per ${ss.includes('estate')?"l'estate":ss.map(x=>x==='estate'?"l'estate":"l'"+x).join(' e ')}`); }
+    if(group==='base' && !have) score+=0.8;
+    const inWish = wishKeys.has(key) || wishTypes.has(cat+'/'+type);
+    recs.push({key, cand:c, name:autoItemName(c), group, score, why, outfits:R.outfits, partners:R.partners, inWish, seasons:ss, fd});
+  }
+  const visible=recs.filter(r=>!r.inWish && (r.outfits>0 || r.why.length));
+  const occGap = !items.some(i=>formality(i)>=2.4);
+  const main=visible.filter(r=>r.group!=='occasione' || (!occGap && r.fd<1.2)).sort((a,b)=>b.score-a.score);
+  const occ=occGap ? visible.filter(r=>r.group==='occasione').sort((a,b)=>b.outfits-a.outfits).slice(0,2) : [];
+  // da non comprare: tipi di cui hai già tanto
+  const enough=Object.entries(typeCount).filter(([k,n])=>n>=4 && TYPE_MAP[k]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>({k,n,label:TYPE_MAP[k].label}));
+  const never=items.filter(i=>usoOf(i)==='mai').length;
+  // i primi tre: al massimo uno per tipo di capo (sopra, sotto, scarpe, capospalla…)
+  const top=[], used=new Set(); for(const r of main){ const sl=CP_SLOT[r.cand.cat]; if(used.has(sl)) continue; top.push(r); used.add(sl); if(top.length===3) break; }
+  const more=main.filter(r=>!top.includes(r)).slice(0,6);
+  return {items, taste, top, more, occ, enough, never, inWish:recs.filter(r=>r.inWish).length, hidden:hidden.size};
+}
+
+/* ---------- Vista ---------- */
+function cpCard(r, big){
+  const g=G(); const q=encodeURIComponent(r.name+(g==='uomo'?' uomo':g==='donna'?' donna':''));
+  return `<article class="cpick ${big?'big':''}" data-cp="${esc(r.key)}">
+    <div class="cpick-img">${silhouette(r.cand.cat, r.cand.colors[0])}${r.src==='gemini'?'<span class="pill cpick-src">Gemini</span>':''}</div>
+    <div class="cpick-body">
+      <h4>${esc(r.name)}</h4>
+      <p class="cpick-num num">${r.outfits?(r.outfits>99?'oltre <b>99</b> outfit nuovi':`<b>+${r.outfits}</b> ${r.outfits===1?'outfit nuovo':'outfit nuovi'}`):''}${r.outfits&&r.partners?' · ':''}${r.partners?`si abbina con <b>${r.partners}</b> ${r.partners===1?'capo tuo':'capi tuoi'}`:''}</p>
+      ${r.why.length?`<ul class="cpick-why">${r.why.slice(0,3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+      <div class="cpick-act"><button type="button" class="btn sm accent" data-cp-add="${esc(r.key)}">${ico('plus')}In wishlist</button><a class="btn sm" href="https://www.google.com/search?tbm=shop&q=${q}" target="_blank" rel="noopener">Cerca online ↗</a>${r.src==='gemini'?'':`<button type="button" class="btn sm ghost" data-cp-hide="${esc(r.key)}" title="Non mostrarmelo più">Non mi interessa</button>`}</div>
+    </div></article>`;
+}
+let CP_LAST=null, CP_GEM=null;
+function viewCompleta(){
+  const P=cpPlan(); CP_LAST=P; const T=P.taste;
+  if(P.items.length<5) return `<div class="empty"><h3>Aggiungi qualche capo in più</h3><p>Per capire i tuoi gusti e cosa ti manca mi servono almeno 5 capi nell'armadio (ora ne hai ${P.items.length}).</p><button class="btn accent" data-act="add-item">${ico('plus')}Aggiungi un capo</button></div>`;
+  const pal=T.palette.map(([f,p])=>`<span class="chip static">${colorSw(f)}${esc(COL[f]?COL[f].label:f)} <span class="muted num">${p}%</span></span>`).join('');
+  const fits=[T.fitBottom&&('pantaloni '+fitsFor('pantaloni').find(f=>f[0]===T.fitBottom)[1].toLowerCase()), T.fitTop&&('sopra '+fitsFor('top').find(f=>f[0]===T.fitTop)[1].toLowerCase())].filter(Boolean);
+  const gem = GEMINI.on() ? `<div class="cp-gem">${CP_GEM&&CP_GEM.recs.length?`<div class="cp-sec"><h3>Il parere di Gemini</h3><p class="muted small">Proposte di Gemini, verificate con i tuoi capi: i numeri li calcolo io.</p><div class="cp-grid">${CP_GEM.recs.map(r=>cpCard(r)).join('')}</div></div>`:''}<button type="button" class="btn" data-cp-gem>${ico('sparkles')}${CP_GEM?'Chiedi di nuovo a Gemini':'Chiedi un parere anche a Gemini'}</button><span class="small muted"> Invio a Google solo l'elenco dei capi (tipo, colore, stagione), senza foto.</span></div>` : `<p class="small muted">Con Gemini attivo (Impostazioni → Riconoscimento automatico) puoi chiedere anche il suo parere.</p>`;
+  return `<section class="panel cp-taste">
+      <div class="flabel">Il tuo stile</div>
+      <div class="cp-taste-row"><div><span class="k">Colori che indossi di più</span><div class="chips">${pal||'<span class="muted small">Non ancora chiari</span>'}</div></div>
+        <div><span class="k">Stile</span><b>${esc(cpFormLabel(T.form))}</b></div>
+        ${fits.length?`<div><span class="k">Vestibilità</span><b>${esc(fits.join(' · '))}</b></div>`:''}
+        <div><span class="k">Fantasie</span><b>${T.patternShare<0.15?'Quasi tutto in tinta unita':T.patternShare<0.35?'Qualche fantasia':'Ami le fantasie'}</b></div></div>
+      <p class="small muted" style="margin:0">Calcolato su ${P.items.length} capi, dando più peso ai preferiti, a quelli che usi spesso e a quelli che hai indossato di più.</p></section>
+    ${P.top.length?`<div class="cp-sec"><h3>Da comprare per primi</h3><p class="muted small">I capi che aggiungerebbero più outfit al tuo armadio, nei colori che si abbinano meglio a quello che hai.</p><div class="cp-grid">${P.top.map(r=>cpCard(r,true)).join('')}</div></div>`:`<div class="banner"><span>Il tuo armadio è già ben completo: non vedo capi chiave che ti mancano.</span></div>`}
+    ${P.more.length?`<div class="cp-sec"><h3>Altre idee</h3><div class="cp-grid">${P.more.map(r=>cpCard(r)).join('')}</div></div>`:''}
+    ${P.occ.length?`<div class="cp-sec"><h3>Se ti serve qualcosa di elegante</h3><p class="muted small">Ora non hai capi da occasione: uno di questi ti salva matrimoni, colloqui e cene importanti.</p><div class="cp-grid">${P.occ.map(r=>cpCard(r)).join('')}</div></div>`:''}
+    ${gem}
+    ${P.enough.length||P.never?`<div class="cp-sec"><h3>Per ora non ti serve</h3><ul class="cp-enough">${P.enough.map(e=>`<li><b class="num">${e.n}</b> ${esc(e.n===1?e.label.toLowerCase():e.label.toLowerCase())}: ne hai già abbastanza, aspetta prima di comprarne altri.</li>`).join('')}${P.never?`<li><b class="num">${P.never}</b> ${P.never===1?'capo che non metti mai':'capi che non metti mai'}: prima di comprare, prova ad abbinarli con Vestimi.</li>`:''}</ul></div>`:''}
+    ${P.hidden?`<p class="small muted">Hai nascosto ${P.hidden} ${P.hidden===1?'consiglio':'consigli'}. <button type="button" class="linkbtn" data-cp-unhide>Mostrali di nuovo</button></p>`:''}`;
+}
+function cpFind(key){ const all=[...(CP_LAST?[...CP_LAST.top,...CP_LAST.more,...CP_LAST.occ]:[]), ...(CP_GEM?CP_GEM.recs:[])]; return all.find(r=>r.key===key); }
+function cpAddToWish(key){
+  const r=cpFind(key); if(!r) return;
+  const w={id:uid(), kind:'wish', name:r.name, cat:r.cand.cat, type:r.cand.type, fit:r.cand.fit||'', colors:r.cand.colors.slice(), brand:'', price:'', url:'', priority:2, notes:r.why.slice(0,2).join('. ')+(r.why.length?'.':''), img:null, created:Date.now(), cpKey:r.key};
+  if(isDemo()) exitDemo(true);
+  Store.put('wish',w); render(); toast(`“${r.name}” aggiunto alla wishlist`);
+}
+function cpHide(key){ const h=new Set(R.settings.cpHidden||[]); h.add(key); R.settings.cpHidden=[...h]; if(S!==R) S.settings.cpHidden=R.settings.cpHidden; Store.saveSettings(true); render(); toast('Non te lo propongo più'); }
+function cpUnhide(){ R.settings.cpHidden=[]; if(S!==R) S.settings.cpHidden=[]; Store.saveSettings(true); render(); }
+
+/* ---------- Parere di Gemini (facoltativo): solo testo, niente foto ---------- */
+async function cpAskGemini(){
+  const items=activeItems(); const T=cpTaste(items);
+  const list=items.slice(0,150).map(i=>[CAT[i.cat]?i.cat:'', typeOf(i)||'', mainC(i)||'', fitOf(i)||'', seasonsOf(i).join('/'), usoOf(i), i.fav?'preferito':''].join(';')).join('\n');
+  const uomo=G()==='uomo';
+  const types=Object.entries(TYPES).filter(([c])=>!(uomo&&c==='gonne')).map(([c,l])=>c+': '+l.filter(t=>!(uomo&&t[2]==='d')).map(t=>t[0]).join(', ')).join('\n');
+  const prompt=`You are a personal stylist. Here is the wardrobe of a ${G()==='uomo'?'man':G()==='donna'?'woman':'person'} (one item per line: category;type;main colour;fit;seasons;how often worn;favourite):
+${list}
+Their taste: main colours ${T.palette.map(p=>p[0]+' '+p[1]+'%').join(', ')}; style ${cpFormLabel(T.form)}.
+Suggest the 4 purchases that would complete this wardrobe best (more outfits, missing basics, seasons not covered), matching their taste. Do not suggest items they already own in the same type and colour.
+Return ONLY JSON: {"suggestions":[{"category":"...","type":"...","color":"...","reason":"short reason in Italian, max 140 characters"}]}
+Allowed categories and types:
+${types}
+Allowed colours: ${Object.keys(COL).filter(c=>c!=='fantasia').join(', ')}`;
+  const body={contents:[{role:'user',parts:[{text:prompt}]}], generationConfig:{responseMimeType:'application/json'}};
+  let j; try{ j=await GEMINI.req('models/'+GEMINI.model()+':generateContent', body); }
+  catch(e){ if(e.status===404){ lsSet('armadio-gemini-model-auto',''); const m=await GEMINI.pickModel(); if(!m) throw e; j=await GEMINI.req('models/'+m+':generateContent', body); } else throw e; }
+  const txt=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+  let o; try{ o=JSON.parse(txt.replace(/^```(json)?|```$/g,'').trim()); }catch(e){ throw new Error('risposta non leggibile'); }
+  const by={sopra:[],sotto:[],scarpe:[],giacca:[],vestito:[],extra:[]}; for(const it of items){ const s=CP_SLOT[it.cat]; if(s) by[s].push(it); }
+  const recs=[];
+  for(const s of (o.suggestions||[]).slice(0,6)){
+    const cat=String(s.category||''), type=String(s.type||''), col=String(s.color||'');
+    if(!TYPE_MAP[cat+'/'+type] || !COL[col] || col==='fantasia') continue;
+    if(items.some(i=>i.cat===cat && typeOf(i)===type && (i.colors||[]).some(x=>cpFam(x)===cpFam(col)))) continue;
+    const cand={cat,type,colors:[col],name:'',fit:''}; const r=cpOutfits(cand,by);
+    recs.push({key:'gem_'+cat+'_'+type+'_'+col, src:'gemini', cand, name:autoItemName(cand), why:[String(s.reason||'').slice(0,160)].filter(Boolean), outfits:r.outfits, partners:r.partners, group:'gemini'});
+  }
+  return {recs};
+}
+function bindCompleta(v){
+  const root=$('#cp-root',v); if(!root) return;
+  root.addEventListener('click', async e=>{
+    const a=e.target.closest('[data-cp-add]'); if(a){ cpAddToWish(a.dataset.cpAdd); return; }
+    const h=e.target.closest('[data-cp-hide]'); if(h){ cpHide(h.dataset.cpHide); return; }
+    if(e.target.closest('[data-cp-unhide]')){ cpUnhide(); return; }
+    const gb=e.target.closest('[data-cp-gem]'); if(gb){ gb.disabled=true;
+      try{ CP_GEM=await Loader.run('advice', ()=>cpAskGemini()); if(!CP_GEM.recs.length) toast('Gemini non ha proposto capi nuovi validi: riprova più tardi.'); render(); }
+      catch(err){ console.warn(err); gb.disabled=false; toast(GEMINI.explain(err)); } }
+  });
+}
+</script>
+<script>
+"use strict";
 /* ================= VISTA: CALENDARIO ================= */
 function viewCalendario(){
   const t=todayStr(); if(!UI.calMonth) UI.calMonth=t.slice(0,7);
@@ -4783,14 +5091,22 @@ function wishCheck(w){
     partners=act.filter(i=>comp.includes(i.cat)).length; }
   return {same:same.length, sameCol:sameCol.length, partners};
 }
+function wishTab(){ return lsGet('armadio-wish-tab')==='completa' ? 'completa' : 'lista'; }
 function viewWishlist(){
   const list=Object.values(S.wish).sort((a,b)=>(b.priority||1)-(a.priority||1)||(b.created||0)-(a.created||0));
-  const head=`${demoBanner()}<div class="view-head"><div><h2>Wishlist</h2><p>Prima di comprare, controlla cosa hai già.</p></div><button class="btn accent" data-act="new-wish">${ico('plus')}Desiderio</button></div>`;
-  if(!list.length) return head+`<div class="empty"><h3>La lista è vuota</h3><p>Annota quello che ti piacerebbe comprare: ti dico quanti capi simili hai già e con quanti potresti abbinarlo.</p><button class="btn accent" data-act="new-wish">Aggiungi un desiderio</button></div>`;
+  const tab=wishTab();
+  const tabs=`<div class="wtabs" role="tablist" aria-label="Wishlist"><button type="button" role="tab" aria-selected="${tab==='lista'}" class="${tab==='lista'?'on':''}" data-wtab="lista">I miei desideri${list.length?` <span class="num">${list.length}</span>`:''}</button><button type="button" role="tab" aria-selected="${tab==='completa'}" class="${tab==='completa'?'on':''}" data-wtab="completa">${ico('sparkles')}Come completare il tuo armadio</button></div>`;
+  const head=`${demoBanner()}<div class="view-head"><div><h2>Wishlist</h2><p>${tab==='completa'?'Cosa ti manca davvero, in base ai capi che hai e a quello che ti piace.':'Prima di comprare, controlla cosa hai già.'}</p></div><button class="btn accent" data-act="new-wish">${ico('plus')}Desiderio</button></div>${tabs}`;
+  if(tab==='completa') return head+`<div id="cp-root">${viewCompleta()}</div>`;
+  if(!list.length) return head+`<div class="empty"><h3>La lista è vuota</h3><p>Annota quello che ti piacerebbe comprare: ti dico quanti capi simili hai già e con quanti potresti abbinarlo.</p><div class="row" style="justify-content:center"><button class="btn accent" data-act="new-wish">Aggiungi un desiderio</button><button class="btn" data-wtab="completa">${ico('sparkles')}Scopri cosa ti manca</button></div></div>`;
   const tot=list.reduce((s,w)=>s+(num(w.price)||0),0);
   return head+`<p class="muted num" style="margin-top:-6px">${list.length} desideri · totale ${money(tot,0)}</p><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${list.map(w=>{ const c=wishCheck(w); const p=num(w.price);
     const verdict = c.sameCol>=2 ? ['warn',`Hai già ${c.sameCol} capi simili`] : c.partners>=3 ? ['good',`Si abbina con ${c.partners} capi che hai`] : ['', c.partners?`Si abbina con ${c.partners} capi`:'Pochi capi con cui abbinarlo'];
     return `<button class="tag" data-wish="${esc(w.id)}"><span class="tag-hole"></span><span class="st pill ${w.priority>=3?'accent':''}">${['','Forse','Mi piace','Lo voglio'][w.priority||1]}</span><div class="tag-img">${itemVisual(w)}</div><div class="tag-body"><div class="tag-name">${esc(w.name)}</div><div class="tag-meta">${esc([w.brand,CAT[w.cat]&&CAT[w.cat].short].filter(Boolean).join(' · '))}</div>${p!=null?`<div class="tag-price">${money(p)}</div>`:''}<span class="pill ${verdict[0]}" style="margin-top:6px;align-self:flex-start;text-transform:none;letter-spacing:0">${esc(verdict[1])}</span>${p!=null?`<span class="small muted" style="margin-top:4px">Se lo metti 30 volte: ${money(p/30)} a uscita</span>`:''}</div></button>`; }).join('')}</div>`;
+}
+function bindWishlist(v){
+  $$('[data-wtab]',v).forEach(b=>b.onclick=()=>{ lsSet('armadio-wish-tab',b.dataset.wtab); render(); window.scrollTo({top:0}); });
+  if(wishTab()==='completa') bindCompleta(v);
 }
 function openWishForm(id){
   const w=id?clone(S.wish[id]):{id:uid(),name:'',cat:'top',colors:[],brand:'',price:'',url:'',priority:2,notes:'',img:null};
@@ -4970,7 +5286,7 @@ function enterDemo(){ if(hasReal()){ toast('L\'esempio si apre solo con l\'armad
 function exitDemo(silent){ S=R; D=null; lsSet('armadio-demo-off','1'); UI.dress.slots={}; UI.dress.locks={}; if(!silent) render(); }
 
 /* ================= ROUTER ================= */
-const VIEWS={ armadio:[viewArmadio,bindArmadio], outfit:[viewOutfit,bindOutfit], vestimi:[viewVestimi,bindVestimi], calendario:[viewCalendario,bindCalendario], statistiche:[viewStatistiche,bindStatistiche], valigie:[viewValigie,()=>{}], wishlist:[viewWishlist,()=>{}], impostazioni:[viewImpostazioni,bindImpostazioni] };
+const VIEWS={ armadio:[viewArmadio,bindArmadio], outfit:[viewOutfit,bindOutfit], vestimi:[viewVestimi,bindVestimi], calendario:[viewCalendario,bindCalendario], statistiche:[viewStatistiche,bindStatistiche], valigie:[viewValigie,()=>{}], wishlist:[viewWishlist,bindWishlist], impostazioni:[viewImpostazioni,bindImpostazioni] };
 function currentView(){ const h=location.hash.replace('#',''); return VIEWS[h]?h:'armadio'; }
 let renderQueued=false;
 function scheduleRender(){ if(renderQueued) return; renderQueued=true; requestAnimationFrame(()=>{ renderQueued=false; render(); }); }
