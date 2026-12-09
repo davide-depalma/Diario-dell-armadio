@@ -960,9 +960,10 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.5.2';
+const APP_VERSION='4.5.3';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.5.3','Gemini: accettate anche le nuove chiavi di Google AI Studio che iniziano con “AQ.”'],
   ['4.5.2','Foto realistiche dei consigli: se Gemini non è attivo c\'è il pulsante “Attiva le foto realistiche” che spiega come creare la chiave gratuita e la inserisce direttamente, poi crea le foto'],
   ['4.5.1','Come completare il tuo armadio: pulsante “Crea le foto realistiche” che, con la tua chiave Gemini, crea una foto prodotto di ogni capo consigliato nel colore giusto (su sfondo bianco). Le foto restano salvate sul dispositivo e passano anche nella wishlist quando aggiungi il capo; senza Gemini restano i disegni'],
   ['4.5','Wishlist: nuova sezione “Come completare il tuo armadio”. Studia i tuoi capi (dando più peso a preferiti e capi usati spesso), ti mostra il tuo stile (colori, eleganza, vestibilità, fantasie) e propone i capi chiave che ti mancano: quanti outfit nuovi permettono, con quanti capi tuoi si abbinano e perché te li consiglia (stagioni scoperte, troppi capi sopra e pochi sotto, capi che oggi abbini poco). Li aggiungi alla wishlist con un tocco, li cerchi online o li nascondi. C\'è anche “Per ora non ti serve”, per non comprare doppioni, e il parere facoltativo di Gemini (solo l\'elenco dei capi, senza foto)'],
@@ -3166,6 +3167,8 @@ const GEMINI = {
     const s=e&&e.status, m=String(e&&e.message||'');
     if(e&&e.name==='AbortError') return 'Gemini non ha risposto in tempo. Riprova tra poco.';
     if(s===400 && /API_KEY_INVALID|API key not valid/i.test((e.reason||'')+m)) return 'La chiave di Gemini non è valida: controllala in Impostazioni.';
+    if(s===401 && /ACCESS_TOKEN_TYPE_UNSUPPORTED/i.test((e.reason||'')+m)) return 'Google non accetta ancora questa chiave (succede con alcune chiavi nuove che iniziano con “AQ.”): riprova tra qualche minuto oppure crea una nuova chiave in AI Studio.';
+    if(s===401) return 'La chiave di Gemini non è valida: controlla di averla copiata tutta.';
     if(s===403) return 'La chiave non ha accesso a Gemini API (o il servizio non è attivo per il tuo progetto).';
     if(s===429) return 'Hai raggiunto il limite gratuito di Gemini per ora: riprova più tardi.';
     if(!navigator.onLine) return 'Sei offline: Gemini funziona solo con internet.';
@@ -4899,15 +4902,15 @@ const CPIMG = {
   setup(root){
     const m=openModal(`<h3>Foto realistiche dei consigli</h3>
       <p>Le foto le crea Gemini di Google con una <b>tua chiave gratuita</b>. Si fa una volta sola:</p>
-      <ol class="cp-steps"><li>Apri <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e accedi con il tuo account Google.</li><li>Premi <b>Create API key</b> (o “Crea chiave API”) e copiala: inizia con <b>AIza</b>.</li><li>Incollala qui sotto e premi <b>Salva e crea le foto</b>.</li></ol>
-      <div class="gem-key"><input class="input" id="cg-key" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave (AIza…)" aria-label="Chiave Gemini API"><button type="button" class="btn sm ghost" id="cg-show">Mostra</button></div>
+      <ol class="cp-steps"><li>Apri <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e accedi con il tuo account Google.</li><li>Premi <b>Create API key</b> (o “Crea chiave API”) e premi <b>Copia chiave</b>: la chiave inizia con <b>AQ.</b> oppure <b>AIza</b>.</li><li>Incollala qui sotto e premi <b>Salva e crea le foto</b>.</li></ol>
+      <div class="gem-key"><input class="input" id="cg-key" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave (AQ.… oppure AIza…)" aria-label="Chiave Gemini API"><button type="button" class="btn sm ghost" id="cg-show">Mostra</button></div>
       <p class="small muted" style="margin:0">La chiave resta solo su questo dispositivo. A Gemini mando solo la descrizione del capo (per esempio “trench beige da uomo”). Con il piano gratuito Google concede poche immagini al giorno e in alcuni paesi le immagini richiedono il piano a pagamento: se non sono disponibili te lo dico e restano i disegni. La stessa chiave serve anche per l'analisi avanzata delle foto dei capi.</p>
       <p class="set-status" id="cg-st" role="status" style="margin:0"></p>
       <div class="modal-foot"><button class="btn" data-close>Annulla</button><button class="btn accent" id="cg-ok">Salva e crea le foto</button></div>`);
     const k=$('#cg-key',m), st=$('#cg-st',m);
     $('#cg-show',m).onclick=()=>{ const sh=k.type==='password'; k.type=sh?'text':'password'; $('#cg-show',m).textContent=sh?'Nascondi':'Mostra'; };
     $('#cg-ok',m).onclick=async()=>{ const val=k.value.trim();
-      if(!/^[A-Za-z0-9_\-]{20,80}$/.test(val)){ st.className='set-status err'; st.textContent='Incolla la chiave completa (inizia con AIza).'; k.focus(); return; }
+      if(!/^[A-Za-z0-9_.\-]{20,200}$/.test(val)){ st.className='set-status err'; st.textContent='Incolla la chiave completa (inizia con AQ. oppure AIza).'; k.focus(); return; }
       const btn=$('#cg-ok',m); btn.disabled=true; st.className='set-status'; st.textContent='Provo la chiave…';
       lsSet('armadio-gemini-key',val); lsSet('armadio-gemini-on','1'); lsSet('armadio-gemini-model-auto','');
       try{ await GEMINI.test(); closeModal(m); toast('Chiave valida: creo le foto'); render(); const r=$('#cp-root'); if(r) this.generateAll(r); }
@@ -5519,7 +5522,7 @@ function smartSettingsHTML(){
     :`<p style="margin:0" class="small muted">Qui il modello moda non è disponibile (serve l'app aperta dal suo indirizzo internet o installata): riconosco i colori${key?' e uso Gemini':''}.</p>`}
     <div class="flabel" style="margin-top:6px">Analisi avanzata con Gemini (facoltativa)</div>
     <p style="margin:0" class="small">Con una chiave gratuita di Google AI Studio posso chiedere un secondo parere a Gemini, più preciso su marca e dettagli. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Crea la tua chiave</a>.</p>
-    <div class="gem-key"><input class="input" id="gem-key" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave (inizia con AIza…)" value="${esc(key)}" aria-label="Chiave Gemini API"><button type="button" class="btn sm ghost" id="gem-show">Mostra</button></div>
+    <div class="gem-key"><input class="input" id="gem-key" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave (AQ.… oppure AIza…)" value="${esc(key)}" aria-label="Chiave Gemini API"><button type="button" class="btn sm ghost" id="gem-show">Mostra</button></div>
     <label class="check"><input type="checkbox" id="gem-auto" ${lsGet('armadio-gemini-auto')==='1'?'checked':''} ${key?'':'disabled'}> Usalo automaticamente per ogni nuova foto</label>
     <div class="row"><button type="button" class="btn sm accent" id="gem-save">Salva e prova la chiave</button><button type="button" class="btn sm ghost ${key?'':'hidden'}" id="gem-del">Togli la chiave</button><span class="set-status" id="gem-st" role="status"></span></div>
     <p style="margin:0" class="small muted">La chiave resta solo su questo dispositivo e non viene sincronizzata. Quando usi Gemini la foto del capo viene inviata a Google per l'analisi (<a href="privacy.html#gemini" target="_blank" rel="noopener">informativa</a>); senza Gemini non esce nulla dal dispositivo.</p>`;
@@ -5539,7 +5542,7 @@ function bindSmartSettings(v){
   $('#gem-show',v).onclick=()=>{ const show=k.type==='password'; k.type=show?'text':'password'; $('#gem-show',v).textContent=show?'Nascondi':'Mostra'; };
   $('#gem-auto',v).onchange=e=>{ lsSet('armadio-gemini-auto', e.target.checked?'1':'0'); toast(e.target.checked?'Gemini analizzerà ogni nuova foto':'Userai Gemini solo quando lo chiedi'); };
   $('#gem-save',v).onclick=async()=>{ const val=k.value.trim(); if(!val){ say('Incolla prima la chiave.','err'); k.focus(); return; }
-    if(!/^[A-Za-z0-9_\-]{20,80}$/.test(val)){ say('Questa non sembra una chiave Gemini: controlla di averla copiata tutta.','err'); return; }
+    if(!/^[A-Za-z0-9_.\-]{20,200}$/.test(val)){ say('Questa non sembra una chiave Gemini: controlla di averla copiata tutta.','err'); return; }
     const prev=GEMINI.key(); lsSet('armadio-gemini-key',val); lsSet('armadio-gemini-on','1'); lsSet('armadio-gemini-model-auto','');
     const btn=$('#gem-save',v); btn.disabled=true; say('Provo la chiave…');
     try{ await GEMINI.test(); say('✓ Chiave valida: Gemini è attivo.','ok'); $('#gem-del',v).classList.remove('hidden'); $('#gem-auto',v).disabled=false; }
