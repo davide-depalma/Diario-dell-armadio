@@ -917,7 +917,7 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 @keyframes cpshim{from{background-position:200% 0}to{background-position:-200% 0}}
 .cp-sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .cp-sec-head .btn{margin-bottom:14px}.cp-sec-head .btn .ico{width:15px;height:15px;margin-right:5px}
-.cp-photo-hint{margin-bottom:14px}
+.cp-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .cpick-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .cpick h4{margin:0;font-size:16px}
 .cpick-num{margin:0;font-size:13px;color:var(--muted)}
@@ -960,9 +960,10 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.5.1';
+const APP_VERSION='4.5.2';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.5.2','Foto realistiche dei consigli: se Gemini non è attivo c\'è il pulsante “Attiva le foto realistiche” che spiega come creare la chiave gratuita e la inserisce direttamente, poi crea le foto'],
   ['4.5.1','Come completare il tuo armadio: pulsante “Crea le foto realistiche” che, con la tua chiave Gemini, crea una foto prodotto di ogni capo consigliato nel colore giusto (su sfondo bianco). Le foto restano salvate sul dispositivo e passano anche nella wishlist quando aggiungi il capo; senza Gemini restano i disegni'],
   ['4.5','Wishlist: nuova sezione “Come completare il tuo armadio”. Studia i tuoi capi (dando più peso a preferiti e capi usati spesso), ti mostra il tuo stile (colori, eleganza, vestibilità, fantasie) e propone i capi chiave che ti mancano: quanti outfit nuovi permettono, con quanti capi tuoi si abbinano e perché te li consiglia (stagioni scoperte, troppi capi sopra e pochi sotto, capi che oggi abbini poco). Li aggiungi alla wishlist con un tocco, li cerchi online o li nascondi. C\'è anche “Per ora non ti serve”, per non comprare doppioni, e il parere facoltativo di Gemini (solo l\'elenco dei capi, senza foto)'],
   ['4.4','Inserimento intelligente: nel modulo del capo c\'è il pulsante “Riconosci automaticamente”. Legge la foto e compila categoria, tipo, colore principale e secondari, fantasia, materiale, vestibilità, stagioni, eleganza, occasioni e, se si vede il logo, la marca; un\'anteprima mostra quanto è sicura di ogni dato e i campi compilati restano evidenziati finché non li controlli. Quello che non riconosce con sicurezza resta vuoto e puoi sempre compilare tutto a mano. Usa il modello moda open source Marqo-FashionSigLIP sul dispositivo (scaricato una volta, poi funziona offline) e, se vuoi, Gemini con la tua chiave (Impostazioni → Riconoscimento automatico). Nuovi campi Fantasia e Materiale'],
@@ -4893,7 +4894,25 @@ const CPIMG = {
     for(const k of keys){ if(!(await this.show(k,root))) missing++; if(this.pending.has(k)) $$(`[data-cpimg="${CSS.escape(k)}"]`,root).forEach(el=>el.classList.add('loading')); }
     const b=$('[data-cp-photos]',root); if(b) b.classList.toggle('hidden', !missing && !this.busy);
   },
-  buttonHTML(){ return GEMINI.on() ? `<button type="button" class="btn sm" data-cp-photos ${this.busy?'disabled':''}>${ico('sparkles')}${this.busy?'Creo le foto…':'Crea le foto realistiche'}</button>` : `<span class="small muted cp-photo-hint">Foto realistiche: attiva Gemini in Impostazioni</span>`; },
+  buttonHTML(){ return GEMINI.on() ? `<button type="button" class="btn sm" data-cp-photos ${this.busy?'disabled':''}>${ico('sparkles')}${this.busy?'Creo le foto…':'Crea le foto realistiche'}</button>` : `<button type="button" class="btn sm" data-cp-gemsetup>${ico('sparkles')}Attiva le foto realistiche</button>`; },
+  // finestra per inserire la chiave senza passare dalle Impostazioni
+  setup(root){
+    const m=openModal(`<h3>Foto realistiche dei consigli</h3>
+      <p>Le foto le crea Gemini di Google con una <b>tua chiave gratuita</b>. Si fa una volta sola:</p>
+      <ol class="cp-steps"><li>Apri <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e accedi con il tuo account Google.</li><li>Premi <b>Create API key</b> (o “Crea chiave API”) e copiala: inizia con <b>AIza</b>.</li><li>Incollala qui sotto e premi <b>Salva e crea le foto</b>.</li></ol>
+      <div class="gem-key"><input class="input" id="cg-key" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave (AIza…)" aria-label="Chiave Gemini API"><button type="button" class="btn sm ghost" id="cg-show">Mostra</button></div>
+      <p class="small muted" style="margin:0">La chiave resta solo su questo dispositivo. A Gemini mando solo la descrizione del capo (per esempio “trench beige da uomo”). Con il piano gratuito Google concede poche immagini al giorno e in alcuni paesi le immagini richiedono il piano a pagamento: se non sono disponibili te lo dico e restano i disegni. La stessa chiave serve anche per l'analisi avanzata delle foto dei capi.</p>
+      <p class="set-status" id="cg-st" role="status" style="margin:0"></p>
+      <div class="modal-foot"><button class="btn" data-close>Annulla</button><button class="btn accent" id="cg-ok">Salva e crea le foto</button></div>`);
+    const k=$('#cg-key',m), st=$('#cg-st',m);
+    $('#cg-show',m).onclick=()=>{ const sh=k.type==='password'; k.type=sh?'text':'password'; $('#cg-show',m).textContent=sh?'Nascondi':'Mostra'; };
+    $('#cg-ok',m).onclick=async()=>{ const val=k.value.trim();
+      if(!/^[A-Za-z0-9_\-]{20,80}$/.test(val)){ st.className='set-status err'; st.textContent='Incolla la chiave completa (inizia con AIza).'; k.focus(); return; }
+      const btn=$('#cg-ok',m); btn.disabled=true; st.className='set-status'; st.textContent='Provo la chiave…';
+      lsSet('armadio-gemini-key',val); lsSet('armadio-gemini-on','1'); lsSet('armadio-gemini-model-auto','');
+      try{ await GEMINI.test(); closeModal(m); toast('Chiave valida: creo le foto'); render(); const r=$('#cp-root'); if(r) this.generateAll(r); }
+      catch(e){ if(e.status===400||e.status===401||e.status===403){ try{ localStorage.removeItem('armadio-gemini-key'); }catch(_){} } st.className='set-status err'; st.textContent=GEMINI.explain(e); btn.disabled=false; } };
+  },
   prompt(c){
     const t=CP_EN_TYPE[c.cat+'/'+c.type]||((CAT[c.cat]||{}).short||'garment'); const id=(c.colors||[])[0]; const col=CP_EN_COL[id] || (COL[id]?'colour '+COL[id].hex:'neutral');
     const fit=c.fit?({baggy:'baggy loose',larghi:'wide leg',balloon:'balloon barrel leg',dritti:'straight leg',slim:'slim',skinny:'skinny',tapered:'tapered',oversize:'oversized',boxy:'boxy',comoda:'relaxed',aderente:'slim fit',crop:'cropped'}[c.fit]||'')+' ':'';
@@ -5014,6 +5033,7 @@ function bindCompleta(v){
     const h=e.target.closest('[data-cp-hide]'); if(h){ cpHide(h.dataset.cpHide); return; }
     if(e.target.closest('[data-cp-unhide]')){ cpUnhide(); return; }
     if(e.target.closest('[data-cp-photos]')){ CPIMG.generateAll(root); return; }
+    if(e.target.closest('[data-cp-gemsetup]')){ CPIMG.setup(root); return; }
     const gb=e.target.closest('[data-cp-gem]'); if(gb){ gb.disabled=true;
       try{ CP_GEM=await Loader.run('advice', ()=>cpAskGemini()); if(!CP_GEM.recs.length) toast('Gemini non ha proposto capi nuovi validi: riprova più tardi.'); render(); }
       catch(err){ console.warn(err); gb.disabled=false; toast(GEMINI.explain(err)); } }
