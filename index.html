@@ -996,12 +996,13 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 .home-side .wx{flex-direction:column;align-items:stretch}
 .home-side .wx .row{justify-content:flex-start}
 .home-main .today{margin-bottom:0}
+.home-main .home-sty{margin:22px 0 0}
 .home-main .today-body{grid-template-columns:minmax(260px,420px) 1fr}
 }
 @media (max-width:1100px){
   .home-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .home-col{display:contents}
-  .o-wx{order:1;margin-bottom:16px!important}.o-today{order:2}.o-week{order:3}.o-ideas{order:4}.o-brief{order:5}
+  .o-wx{order:1;margin-bottom:16px!important}.o-today{order:2}.o-sty{order:3}.o-week{order:4}.o-ideas{order:5}.o-brief{order:6}
 }
 .home-head{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 18px}
 .home-head h2{margin:0}
@@ -1061,6 +1062,105 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
   .home-card{padding:16px}
   .today-side .row .btn{flex:1 1 auto}
 }
+
+/* ---- Lo stilista AI ---- */
+.dario-av{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:0;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--accent2)));box-shadow:0 0 0 2px var(--paper),0 0 0 3px color-mix(in srgb,var(--accent2) 60%,transparent)}
+.sty-list{margin:0 0 8px;padding-left:20px;line-height:1.5}.sty-list li{margin:2px 0}.sty-bub>.sty-list:last-child{margin-bottom:0}
+.sty-bub>p{margin:0 0 8px;line-height:1.55}.sty-bub>p:last-child{margin-bottom:0}
+.sty-btns{margin-top:10px;gap:6px}
+.sty-caret{display:inline-block;width:7px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--accent2);border-radius:2px;animation:styCaret 1s steps(2) infinite}
+@keyframes styCaret{50%{opacity:0}}
+.sty-aioff{margin:0 0 8px;padding:6px 10px;border-radius:10px;background:var(--accent2-soft);color:var(--ink)}
+.sty-aioff .linkbtn{font-weight:700}
+.home-sty{margin:0 0 16px}
+.home-sty-h{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.home-sty-h h3{margin:0 0 2px}.home-sty-h p{margin:0}.home-sty-h .grow{flex:1;min-width:0}
+.home-sty .sty-quick{padding:10px 0 0}
+.home-sty .sty-quick .chip{gap:6px}.home-sty .sty-quick .chip .ico{width:15px;height:15px}
+.sty{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.sty-main{min-width:0}
+.sty-bub>p{max-width:78ch}
+.sty-thread{display:flex;flex-direction:column;gap:18px;padding-bottom:8px}
+.sty-msg{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.sty-msg.me{justify-content:flex-end;align-items:flex-end;flex-wrap:wrap}
+.sty-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.sty-av .ico{width:18px;height:18px}
+.sty-bub{min-width:0;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:12px 16px;flex:1}
+.sty-bub>p{margin:0 0 8px;line-height:1.55}.sty-bub>p:last-child{margin-bottom:0}
+.sty-msg.me .sty-bub{flex:0 1 auto;max-width:min(560px,85%);background:var(--accent);color:var(--on-accent);border-color:var(--accent);border-radius:18px 18px 4px 18px}
+.sty-thumb{width:110px;height:110px;object-fit:cover;border-radius:14px;border:1px solid var(--line);order:-1;flex-basis:100%;max-width:110px;margin-left:auto}
+.sty-thumb.in{order:0;flex-basis:auto;margin:0 0 10px;display:block}
+.sty-qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.sty-qcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--rc);padding:12px;cursor:pointer;font:inherit;color:var(--ink);position:relative;transition:border-color var(--t-fast),transform var(--t-fast)}
+.sty-qcard:hover{border-color:var(--ink);transform:translateY(-1px)}
+.sty-qcard b{font-size:14px}.sty-qcard>span:not(.addopt-ico){font-size:12px;color:var(--muted);line-height:1.35}
+.sty-qcard .addopt-ico{margin-bottom:4px}.sty-qcard em{position:absolute;top:10px;right:10px}
+.sty-outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 4px}
+.sty-out{border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;display:flex;flex-direction:column;background:var(--surface)}
+.sty-out-img{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.sty-out-img .collage{border-radius:0}
+.sty-out-b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sty-out-b p{margin:0}.sty-out-b .row{margin-top:auto;gap:6px}
+.sty-out-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.sty-out-h b{font-size:14px}
+.sty-card{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.sty-pal{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sty-sws{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sty-sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(128,128,128,.35);box-shadow:inset 0 -2px 3px rgba(0,0,0,.1)}
+.sty-minis{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:6px 0 4px;padding-bottom:2px}
+.sty-minis::-webkit-scrollbar{display:none}
+.sty-mini{flex:none;width:78px;display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.sty-mini>:first-child{width:78px;height:78px;border-radius:12px;background:var(--photo);overflow:hidden;display:block}
+.sty-mini img,.sty-mini svg{width:100%;height:100%;object-fit:contain}
+.sty-mini span{font-size:11px;line-height:1.25;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sty-rate-h{display:flex;gap:18px;align-items:center;margin-bottom:8px}
+.sty-score{font-family:var(--display);font-size:46px;line-height:1}.sty-score small{font-size:18px;color:var(--muted)}
+.sty-bars{flex:1;display:flex;flex-direction:column;gap:5px}
+.sty-bar{display:grid;grid-template-columns:88px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.sty-bar i{height:6px;border-radius:9px;background:var(--well);overflow:hidden}.sty-bar i b{display:block;height:100%;background:var(--accent2);border-radius:9px}
+.sty-fix,.sty-miss{background:var(--accent2-soft);border-radius:12px;padding:10px 12px;margin-top:10px}
+.sty-buy-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sty-verdict{font-family:var(--display);font-size:22px;line-height:1.1}
+.sty-verdict.si{color:var(--good)}.sty-verdict.forse{color:var(--warn)}.sty-verdict.no{color:var(--bad)}
+.sty-col{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.sty-bub>.sty-col:first-child,.sty-bub>.sty-card:first-child{border-top:0;margin-top:0;padding-top:0}
+.sty-col h3{font-family:var(--display);font-size:26px;line-height:1.15;margin:6px 0 10px;text-transform:none;letter-spacing:0}
+.sty-col p{line-height:1.65;margin:0 0 10px}
+.sty-col p:first-of-type::first-letter{font-family:var(--display);font-size:3.1em;float:left;line-height:.85;margin:4px 8px 0 0;color:var(--accent2)}
+.sty-col-best{max-width:260px;margin-top:8px}.sty-col-best .sty-out-img{margin-top:6px}.sty-col-best .collage{border-radius:var(--r)}
+.sty-mem{display:flex;align-items:center;gap:6px;color:var(--good);margin:10px 0 0}.sty-mem .ico{width:15px;height:15px}
+.sty-dots{display:flex;gap:5px;margin:4px 0 6px!important}
+.sty-dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:styDot 1.2s infinite ease-in-out}
+.sty-dots i:nth-child(2){animation-delay:.15s}.sty-dots i:nth-child(3){animation-delay:.3s}
+@keyframes styDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.sty-comp{position:sticky;bottom:12px;z-index:5;margin-top:14px;background:var(--glass);-webkit-backdrop-filter:saturate(170%) blur(14px);backdrop-filter:saturate(170%) blur(14px);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow)}
+.sty-quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}.sty-quick::-webkit-scrollbar{display:none}
+.sty-quick .chip{flex:none;min-height:30px;font-size:12.5px}
+.sty-form{display:flex;gap:8px;align-items:flex-end}
+.sty-form textarea{flex:1;resize:none;min-height:44px;max-height:160px;line-height:1.4;padding:11px 14px;border-radius:14px}
+.sty-form .btn{min-height:44px}
+.sty-mob{display:none}
+.sty-side{position:sticky;top:80px}
+.sty-prof{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px}
+.modal .sty-prof{border:0;padding:0}
+.sty-prof-s{border-bottom:1px solid var(--line);padding-bottom:12px}.sty-prof-s:last-of-type{border-bottom:0}
+.sty-notes{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sty-notes li{display:flex;justify-content:space-between;gap:8px;font-size:13px;background:var(--well);border-radius:9px;padding:5px 6px 5px 10px}
+.sty-qopts{display:flex;flex-direction:column;gap:8px}
+.sty-qopt{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer}
+.sty-qopt:hover,.sty-qopt.on{border-color:var(--ink)}
+.sb-desc summary{cursor:pointer;color:var(--muted);font-size:13px}
+@media (max-width:1100px){ .sty{grid-template-columns:minmax(0,1fr)} .sty-side{display:none} .sty-mob{display:inline-flex} .sty-main{max-width:none} }
+@media (max-width:720px){
+  .sty-comp{bottom:calc(84px + env(safe-area-inset-bottom));padding:8px;border-radius:18px}
+  .sty-qgrid{grid-template-columns:1fr 1fr}
+  .sty-bub{padding:11px 13px}
+  .sty-av{width:28px;height:28px}.sty-av .ico{width:15px;height:15px}
+  .sty-outs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scrollbar-width:none;gap:10px;margin-right:-13px;padding-right:13px}.sty-outs::-webkit-scrollbar{display:none}
+  .sty-out-b{padding:10px}.sty-out-b .row .btn{flex:1 1 100%}
+  .sty-quick .chip{min-height:28px;font-size:12px}
+  .sty-pal{grid-template-columns:1fr}
+  .sty-form .btn.accent{padding:0 14px}
+}
 </style>
 </head>
 <body>
@@ -1088,9 +1188,12 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.7.1';
+const APP_VERSION='4.9';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.9','Arriva Dario, il tuo stilista e la tua guida all\'app (come Leo in Acloset). Con Gemini è una vera conversazione: la risposta si scrive mentre arriva, ricorda tutta la chat e i tuoi gusti, ti fa domande se qualcosa non è chiaro e risponde a tutto sull\'app («come faccio il backup?», «dove cambio il tema?»), sui tuoi dati («quanto ho speso?», «qual è il capo che metto di più?») e sullo stile, con i pulsanti per aprire la sezione giusta. Senza Gemini risponde lo stesso alle domande più comuni e ti dice chiaramente che sta rispondendo senza AI. Lo trovi nella Home, nella pagina Dario e in Impostazioni con «Hai un dubbio? Chiedi a Dario»'],
+  ['4.8.1','Lo stilista ha il suo riquadro nella Home, sotto l\'outfit di oggi: scrivi la tua domanda o tocca un\'azione rapida (i tuoi colori, le proporzioni, il voto al look, vale l\'acquisto, la rubrica) e si apre la sua pagina con la risposta'],
+  ['4.8','Nuovo stilista AI, dentro Outfit e dalla Home con “Chiedi allo stilista”. Gli chiedi un outfit a parole tue («cena di lavoro giovedì, niente nero», «domani con i jeans», «oggi voglio sentirmi sicuro») e risponde con i capi che hai davvero, guardando il meteo di quel giorno. Scopre i tuoi colori (armocromia, con un selfie o 5 domande) e le tue proporzioni, dà un voto al tuo look da una foto allo specchio, ti dice se un capo vale l\'acquisto e ogni settimana ti scrive la sua rubrica. Funziona anche senza Gemini e offline; con Gemini capisce qualunque richiesta e si ricorda i tuoi gusti'],
   ['4.7.1','Home riorganizzata sul computer: su schermi larghi è su due colonne, con l\'outfit di oggi e le idee a sinistra e meteo, settimana e guardaroba in breve a destra, senza spazi vuoti. Sul telefono resta com\'era'],
   ['4.7','Nuova struttura come Acloset: quattro aree, Home, Guardaroba, Outfit e Wishlist, con il pulsante + al centro per aggiungere. La Home mostra il meteo del giorno, l\'outfit di oggi pensato per quel meteo (lo indossi con un tocco o chiedi un\'altra proposta), la tua settimana, idee per te e il guardaroba in breve. Dentro Outfit trovi Outfit, Valigia e Calendario; dentro Guardaroba i capi e le statistiche; le impostazioni sono nell\'icona in alto'],
   ['4.6','Aggiungere i capi come in Acloset: il pulsante Aggiungi apre tutte le strade. Foto di un capo, più foto insieme, più capi in una foto (Gemini li trova e li separa, e può ricrearli come foto da negozio), da un link del negozio (Gemini legge nome, marca, prezzo, colori e foto; anche per la wishlist), dai tuoi ordini online (screenshot dello storico ordini o delle email: legge foto, nome, prezzo, taglia e data). Nel modulo del capo “Foto da negozio” trasforma una foto qualsiasi in una foto da catalogo. Su Android puoi condividere foto e link al Diario dal menu Condividi'],
@@ -3407,7 +3510,7 @@ const SMART_EMB={"model":"Marqo/marqo-fashionSigLIP (vision_model_quantized)","d
 <script>
 "use strict";
 /* ================= VISTA: ARMADIO ================= */
-const UI = { cat:'all', type:'', fit:'', q:'', uso:'', sort:'recenti', status:'attivo', ofilter:'all', calMonth:null, dress:{ mode:'stilista', style:'', page:0, slots:{}, locks:{}, season:null, occasion:'', forgotten:false, prio:'', mixSeen:{} } };
+const UI = { cat:'all', type:'', fit:'', q:'', uso:'', sort:'recenti', status:'attivo', ofilter:'all', calMonth:null, dress:{ mode:'chiedi', style:'', page:0, slots:{}, locks:{}, season:null, occasion:'', forgotten:false, prio:'', mixSeen:{} } };
 
 function demoBanner(){
   if(!isDemo()) return '';
@@ -3531,7 +3634,7 @@ function itemMenu(anchor, id){
   openMenu(anchor, items, it.name);
 }
 function toggleFav(id){ const it=S.items[id]; if(!it) return; it.fav=!it.fav; Store.put('item',it); render(); toast(it.fav?'Aggiunto ai preferiti':'Tolto dai preferiti'); }
-function matchItem(id){ const it=S.items[id]; if(!it) return; closeAll(); UI.dress.slots={}; UI.dress.locks={}; const sl=SLOTS.find(s=>s.cats.includes(it.cat)); if(sl){ UI.dress.slots[sl.id]=id; UI.dress.locks[sl.id]=true; } UI.dress.pending=true; location.hash='vestimi'; }
+function matchItem(id){ const it=S.items[id]; if(!it) return; closeAll(); UI.dress.slots={}; UI.dress.locks={}; const sl=SLOTS.find(s=>s.cats.includes(it.cat)); if(sl){ UI.dress.slots[sl.id]=id; UI.dress.locks[sl.id]=true; } UI.dress.pending=true; if(location.hash==='#vestimi') render(); else location.hash='vestimi'; }
 function clearArmadioFilters(){ UI.cat='all'; UI.type=''; UI.fit=''; UI.uso=''; UI.q=''; UI.status='attivo'; }
 function bindArmadio(v){
   const q=$('#arm-q',v); if(q){ q.addEventListener('input',e=>{ UI.q=e.target.value; render(); }); q.addEventListener('keydown',e=>{ if(e.key==='Escape' && UI.q){ UI.q=''; render(); } }); }
@@ -3927,7 +4030,7 @@ function openItem(id){
   $('#it-wear',m).onclick=()=>{ const t=todayStr(); const on=S.logs[t]&&(S.logs[t].items||[]).includes(id);
     if(on){ unwearItemsOn(t,[id]); toast('Tolto dall\'outfit di oggi'); } else { wearItemsOn(t,[id]); toast('Aggiunto all\'outfit di oggi'); }
     closeModal(m); openItem(id); };
-  $('#it-match',m).onclick=()=>{ closeAll(); UI.dress.slots={}; UI.dress.locks={}; const sl=SLOTS.find(s=>s.cats.includes(it.cat)); if(sl){ UI.dress.slots[sl.id]=id; UI.dress.locks[sl.id]=true; } UI.dress.pending=true; location.hash='vestimi'; };
+  $('#it-match',m).onclick=()=>{ closeAll(); UI.dress.slots={}; UI.dress.locks={}; const sl=SLOTS.find(s=>s.cats.includes(it.cat)); if(sl){ UI.dress.slots[sl.id]=id; UI.dress.locks[sl.id]=true; } UI.dress.pending=true; if(location.hash==='#vestimi') render(); else location.hash='vestimi'; };
   $('#it-edit',m).onclick=()=>{ closeModal(m); openItemForm(id); };
   $('#it-del',m).onclick=async()=>{ const r=await askDelete(1); if(r==='archive'){ it.status='archiviato'; Store.put('item',it); closeAll(); render(); toast('Capo archiviato: lo trovi nel filtro “Archiviato”'); } else if(r){ deleteItem(id); closeAll(); render(); toast('Capo eliminato'); } };
   bindChips(m); $('[data-chips="it-uso"]',m).addEventListener('chipchange',()=>{ const u=chipVals(m,'it-uso')[0]; if(!u) return; it.uso=u; Store.put('item',it); render(); toast('Segnato come “'+USO_LONG[u].toLowerCase()+'”'); });
@@ -3952,7 +4055,7 @@ function wearItemsOn(date, ids, outfitId){
 /* ================= VISTA: OUTFIT ================= */
 function viewOutfit(){
   const all=Object.values(S.outfits);
-  const head=`${demoBanner()}<div class="view-head"><div><h2>Outfit</h2><p>${all.length} look salvati</p></div><div class="row"><button class="btn" data-go="vestimi">${ico('sparkles')}Proposte dello stilista</button><button class="btn accent" data-act="new-outfit">${ico('plus')}Nuovo outfit</button></div></div>`;
+  const head=`${demoBanner()}<div class="view-head"><div><h2>Outfit</h2><p>${all.length} look salvati</p></div><div class="row"><button class="btn" data-go="vestimi" data-sty-mode="stilista">${ico('sparkles')}Proposte dello stilista</button><button class="btn accent" data-act="new-outfit">${ico('plus')}Nuovo outfit</button></div></div>`;
   if(!all.length) return head+`<div class="empty"><h3>Nessun outfit salvato</h3><p>Componi un look scegliendo i capi dal tuo armadio, oppure lascia che “Vestimi” ne proponga uno.</p><div class="row" style="justify-content:center"><button class="btn accent" data-act="new-outfit" ${Object.keys(S.items).length?'':'disabled'}>Crea un outfit</button></div></div>`;
   const f=UI.ofilter;
   const list=all.filter(o=>f==='all'||(f==='fav'?o.fav:o.occasion===f)).sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||(b.created||0)-(a.created||0));
@@ -4407,14 +4510,15 @@ function mescolaBody(){
 }
 function viewVestimi(){
   if(!activeItems().length) return `${demoBanner()}<div class="view-head"><div><h2>Lo stilista</h2></div></div><div class="empty"><h3>Servono capi per creare outfit</h3><p>Aggiungi almeno un top e un paio di pantaloni o una gonna (oppure un vestito) e un paio di scarpe.</p><button class="btn accent" data-act="add-item">Aggiungi un capo</button></div>`;
-  const mode=UI.dress.mode||'stilista';
   const d=UI.dress; const anyLock=SLOTS.some(s=>d.locks[s.id]&&d.slots[s.id]);
-  if(!d.availOk && !anyLock) return `${demoBanner()}<div class="view-head"><div><h2>Lo stilista</h2><p>Prima di proporti gli outfit: quali capi hai a disposizione?</p></div></div>${availStep()}`;
+  if((d.mode||'chiedi')==='chiedi' && anyLock && d.pending) d.mode='stilista';  // da "Abbinalo": proposte intorno al capo
+  const mode=d.mode||'chiedi';
+  if(!d.availOk && !anyLock && (mode!=='chiedi' || d.availAsk)) return `${demoBanner()}<div class="view-head"><div><h2>Lo stilista</h2><p>Prima di proporti gli outfit: quali capi hai a disposizione?</p></div></div>${availStep()}`;
   const act=activeItems().length, av=availItems().length;
   const bar=`<div class="availbar"><span class="small">Uso <b class="num">${av}</b> ${av===1?'capo disponibile':'capi disponibili'} su <b class="num">${act}</b>${av<act?` · ${act-av} non disponibili`:''}</span><button class="btn sm" id="dm-avail" type="button">Cambia i capi disponibili</button></div>`;
-  return `${demoBanner()}<div class="view-head"><div><h2>Lo stilista</h2><p>${mode==='stilista'?'Abbinamenti scelti con criterio dal tuo armadio, con il motivo per cui funzionano.':'Un outfit pescato a caso. Blocca i capi che ti piacciono e mescola il resto.'}</p></div>
-    <div class="chips" id="dm-mode"><button class="chip ${mode==='stilista'?'on':''}" data-m="stilista">Proposte dello stilista</button><button class="chip ${mode==='caso'?'on':''}" data-m="caso">Mescola a caso</button></div></div>
-    ${bar}${mode==='stilista'?stylistBody():mescolaBody()}`;
+  return `${demoBanner()}<div class="view-head"><div><h2>${mode==='chiedi'?DARIO:'Lo stilista'}</h2><p>${mode==='chiedi'?'Il tuo stilista e la tua guida all\'app: outfit, colori, voto al look e tutte le risposte su come funziona.':mode==='stilista'?'Abbinamenti scelti con criterio dal tuo armadio, con il motivo per cui funzionano.':'Un outfit pescato a caso. Blocca i capi che ti piacciono e mescola il resto.'}</p></div>
+    <div class="chips" id="dm-mode"><button class="chip ${mode==='chiedi'?'on':''}" data-m="chiedi">${ico('sparkles')}${DARIO}</button><button class="chip ${mode==='stilista'?'on':''}" data-m="stilista">Proposte</button><button class="chip ${mode==='caso'?'on':''}" data-m="caso">Mescola a caso</button></div></div>
+    ${mode==='chiedi'?'':bar}${mode==='chiedi'?styChatHTML():mode==='stilista'?stylistBody():mescolaBody()}`;
 }
 function availStep(){
   const act=activeItems(); const U=unavailSet(); const av=act.filter(i=>isAvail(i,U)).length;
@@ -4432,14 +4536,15 @@ function bindAvail(v){
   mountPicker(el, sel, upd, {only:i=>(i.status||'attivo')==='attivo'});
   $('#av-all',v).onclick=()=>{ act.forEach(i=>sel.add(i.id)); el._redraw(); upd(); };
   $('#av-none',v).onclick=()=>{ sel.clear(); el._redraw(); upd(); };
-  $('#av-go',v).onclick=()=>{ Loader.run('outfit', async()=>{ S.settings.unavail=act.filter(i=>!sel.has(i.id)).map(i=>i.id); Store.saveSettings(); const d=UI.dress; d.availOk=true; d.page=0; d.slots={}; d.locks={}; d.mixSeen={}; if(d.mode==='caso') d.pending=true; render(); window.scrollTo({top:0,behavior:'smooth'}); }); };
+  $('#av-go',v).onclick=()=>{ Loader.run('outfit', async()=>{ S.settings.unavail=act.filter(i=>!sel.has(i.id)).map(i=>i.id); Store.saveSettings(); const d=UI.dress; d.availOk=true; d.availAsk=false; d.page=0; d.slots={}; d.locks={}; d.mixSeen={}; if(d.mode==='caso') d.pending=true; render(); window.scrollTo({top:0,behavior:'smooth'}); }); };
 }
 function bindVestimi(v){
-  const d=UI.dress; const mode=d.mode||'stilista';
+  const d=UI.dress; const mode=d.mode||'chiedi';
   if($('#av-pick',v)){ bindAvail(v); return; }
-  if($('#dm-avail',v)) $('#dm-avail',v).onclick=()=>{ d.availOk=false; render(); };
+  if($('#dm-avail',v)) $('#dm-avail',v).onclick=()=>{ d.availOk=false; if(mode==='chiedi') d.availAsk=true; render(); };
   const modeEl=$('#dm-mode',v); if(!modeEl) return;
-  modeEl.onclick=e=>{ const c=e.target.closest('.chip'); if(!c) return; d.mode=c.dataset.m; if(d.mode==='caso' && !Object.keys(d.slots).length) d.pending=true; Loader.run('outfit', async()=>render()); };
+  modeEl.onclick=e=>{ const c=e.target.closest('.chip'); if(!c||c.dataset.m===mode) return; d.mode=c.dataset.m; if(d.mode==='caso' && !Object.keys(d.slots).length) d.pending=true; if(d.mode==='chiedi'){ render(); return; } Loader.run('outfit', async()=>render()); };
+  if(mode==='chiedi'){ bindStyChat(v); return; }
   bindChips(v);
   const refresh=()=>{ d.page=0; Loader.run('outfit', async()=>{ if(mode==='caso') generateDress(); render(); }); };
   $('[data-chips="season"]',v).addEventListener('chipchange',()=>{ const sv=chipVals(v,'season')[0]; if(sv){ d.season=sv; if(mode==='caso'){ d.slots={}; d.locks={}; } refresh(); } });
@@ -5589,7 +5694,7 @@ function viewHome(){
     today=`<section class="home-card today o-today"><div class="today-h"><div><span class="eyebrow">L'outfit di oggi${d?' · '+d.max+'°':''}</span><h3>${esc(g.arch[1])}</h3></div><span class="stars small" title="Quanto sta bene">${starsFor(g.score)}</span></div>
       <div class="today-body"><button class="today-colbtn" data-home="preview" aria-label="Guarda l'outfit">${collage(g.ids,'today-col')}</button>
       <div class="today-side"><ul class="why">${g.why.slice(0,3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul><p class="small muted" style="margin:0">${d?`Pensato per ${d.min}°–${d.max}° (capi da ${sn})`:`Capi da ${sn}`}${n>1?` · proposta ${HOME.idx%n+1} di ${n}`:''}</p>
-      <div class="row"><button class="btn accent" data-home="wear">${ico('check')}Lo indosso oggi</button><button class="btn" data-home="next">Un'altra proposta</button><a class="btn ghost" href="#vestimi">${ico('sparkles')}Apri lo stilista</a></div></div></div></section>`;
+      <div class="row"><button class="btn accent" data-home="wear">${ico('check')}Lo indosso oggi</button><button class="btn" data-home="next">Un'altra proposta</button></div></div></div></section>`;
   } else {
     today=`<section class="home-card today o-today"><h3>Ancora niente da proporre</h3><p class="muted">Per un outfit completo servono almeno una parte sopra, una sotto (o un vestito) e delle scarpe adatte alla stagione.</p><button class="btn" data-act="add-item">${ico('plus')}Aggiungi capi</button></section>`;
   }
@@ -5598,13 +5703,13 @@ function viewHome(){
   const week=`<section class="home-sec o-week"><div class="home-sec-h"><h3>La tua settimana</h3><a href="#calendario" class="linkbtn">Calendario</a></div><div class="week">${wk.map((day,k)=>{ const l=S.logs[day]; const has=l&&(l.items||[]).length; return `<button class="wday ${day===t?'today':''} ${has?'has':''}" data-day="${day}" aria-label="${esc(fmtDateLong(day))}"><span class="wd">${names[k]}</span><span class="wn num">${+day.slice(8)}</span><span class="wimg">${has?collage(l.items,'mini'):(day<=t?'<i>+</i>':'')}</span></button>`; }).join('')}</div></section>`;
   // idee per te
   const ideas=homeIdeas(list);
-  const ideasH=ideas.length?`<section class="home-sec o-ideas"><div class="home-sec-h"><h3>Idee per te</h3><a href="#vestimi" class="linkbtn">Tutte le proposte</a></div><div class="ideas">${ideas.map((x,k)=>`<button class="idea" data-idea="${k}">${collage(x.g.ids)}<b>${esc(x.title)}</b><span class="muted small">${esc(x.sub)}</span></button>`).join('')}</div></section>`:'';
+  const ideasH=ideas.length?`<section class="home-sec o-ideas"><div class="home-sec-h"><h3>Idee per te</h3><a href="#vestimi" class="linkbtn" data-sty-mode="stilista">Tutte le proposte</a></div><div class="ideas">${ideas.map((x,k)=>`<button class="idea" data-idea="${k}">${collage(x.g.ids)}<b>${esc(x.title)}</b><span class="muted small">${esc(x.sub)}</span></button>`).join('')}</div></section>`:'';
   HOME.ideas=ideas;
   // in breve
   const W=wearIndex(); const used30=act.filter(i=>{ const w=W[i.id]; return w&&w.last&&daysBetween(w.last,t)<=30; }).length;
   const cp=(typeof cpPlan==='function' && act.length>=5) ? cpPlan().top[0] : null;
   const brief=`<section class="home-sec home-brief o-brief"><a class="brief" href="#armadio"><b class="num">${act.length}</b><span>capi nel guardaroba</span></a><a class="brief" href="#outfit"><b class="num">${Object.keys(S.outfits).length}</b><span>outfit salvati</span></a><a class="brief" href="#statistiche"><b class="num">${act.length?Math.round(used30/act.length*100):0}%</b><span>capi messi negli ultimi 30 giorni</span></a>${cp?`<a class="brief brief-cp" href="#wishlist" data-cp-go><span class="brief-ico">${silhouette(cp.cand.cat,cp.cand.colors[0])}</span><span><b>Ti manca: ${esc(cp.name)}</b><span>${esc(cp.why[0]||'Come completare il tuo armadio')}</span></span></a>`:''}</section>`;
-  return `<div class="home">${head}<div class="home-grid"><div class="home-col home-main">${today}${ideasH}</div><div class="home-col home-side">${wx}${week}${brief}</div></div></div>`;
+  return `<div class="home">${head}<div class="home-grid"><div class="home-col home-main">${today}${styHomeHTML()}${ideasH}</div><div class="home-col home-side">${wx}${week}${brief}</div></div></div>`;
 }
 function bindHome(v){
   if(WX.loc() && !WX.cached() && !WX.loading){ WX.get().then(d=>{ if(currentView()==='home'){ HOME_CACHE=null; render(); } }); }
@@ -5616,6 +5721,7 @@ function bindHome(v){
   const N=v.querySelector('[data-home="next"]'); if(N) N.onclick=()=>{ HOME.idx++; render(); };
   const Pv=v.querySelector('[data-home="preview"]'); if(Pv) Pv.onclick=()=>{ const P=homePicks(); openOutfitPreview(P.list[HOME.idx%P.list.length]); };
   v.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{ const x=(HOME.ideas||[])[+b.dataset.idea]; if(x) openOutfitPreview(x.g); });
+  bindStyHome(v);
   const cg=v.querySelector('[data-cp-go]'); if(cg) cg.addEventListener('click',()=>lsSet('armadio-wish-tab','completa'));
 }
 function openCityPicker(){
@@ -5626,6 +5732,894 @@ function openCityPicker(){
       box.innerHTML=r.map((c,i)=>`<button type="button" class="city" data-i="${i}"><b>${esc(c.name)}</b><span class="muted small">${esc(c.sub)}</span></button>`).join('');
       $$('.city',box).forEach(b=>b.onclick=async()=>{ const c=r[+b.dataset.i]; WX.setLoc({lat:c.lat,lon:c.lon,name:c.name}); closeModal(m); await WX.get(); HOME_CACHE=null; render(); toast('Meteo di '+c.name+' attivo'); });
     }catch(err){ box.innerHTML=`<p class="small muted">${navigator.onLine?'Ricerca non disponibile ora: riprova.':'Sei offline.'}</p>`; } };
+}
+</script>
+<script>
+"use strict";
+/* ================= LO STILISTA AI =================
+   Come lo "Style Chat" di Acloset (outfit su richiesta, colori, proporzioni, voto al look) ma a modo nostro:
+   - lavora SOLO con i capi che hai: ogni outfit è verificato capo per capo e ha anche il voto del motore dell'app;
+   - senza Gemini risponde lo stesso, offline, con il motore dell'app (capisce giorno, occasione, umore, "con i jeans", "niente nero");
+   - si ricorda i tuoi gusti; "Vale l'acquisto?" e "La rubrica della settimana" sono solo nostri. */
+
+/* ---------- Conversazione (resta sul dispositivo) ---------- */
+const STY = {
+  KEY:'armadio-sty-chat', msgs:null, _k:'', busy:false,
+  key(){ return isDemo() ? this.KEY+'-prova' : this.KEY; },
+  load(){ const k=this.key(); if(this.msgs && this._k===k) return this.msgs; this._k=k; try{ this.msgs=JSON.parse(lsGet(k)||'[]'); }catch(e){ this.msgs=[]; } if(!Array.isArray(this.msgs)) this.msgs=[]; return this.msgs; },
+  save(){ this.load(); this.msgs=this.msgs.slice(-40); try{ lsSet(this.key(), JSON.stringify(this.msgs)); }catch(e){ this.msgs=this.msgs.slice(-12); try{ lsSet(this.key(), JSON.stringify(this.msgs)); }catch(_){} } },
+  push(m){ this.load(); m.t=Date.now(); this.msgs.push(m); this.save(); return m; },
+  clear(){ this.msgs=[]; this.save(); }
+};
+/* profilo di stile: colori, proporzioni, cose da ricordare (segue l'account, come le altre impostazioni) */
+function styProfile(){ return (R.settings&&R.settings.stylist) || {}; }
+function stySetProfile(patch){ R.settings.stylist=Object.assign({}, styProfile(), patch); if(S!==R) S.settings.stylist=R.settings.stylist; Store.saveSettings(true); }
+
+/* ---------- Meteo dei prossimi 7 giorni (per "cosa metto sabato?") ---------- */
+WX.week = async function(){
+  const l=this.loc(); if(!l) return null;
+  try{ const c=JSON.parse(lsGet('armadio-meteo-week')||'null'); if(c && c.lat===l.lat && c.lon===l.lon && Date.now()-c.t<3*3600e3 && c.days && c.days[0] && c.days[0].date<=todayStr()) return c.days; }catch(e){}
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${l.lat.toFixed(3)}&longitude=${l.lon.toFixed(3)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7`;
+    const r=await fetch(u); if(!r.ok) return null; const j=await r.json(); const D=j.daily||{};
+    const days=(D.time||[]).map((date,k)=>({date, code:(D.weather_code||[])[k], max:Math.round((D.temperature_2m_max||[])[k]), min:Math.round((D.temperature_2m_min||[])[k]), rain:(D.precipitation_probability_max||[])[k]??0})).filter(d=>isFinite(d.max)&&isFinite(d.min));
+    if(!days.length) return null;
+    lsSet('armadio-meteo-week', JSON.stringify({lat:l.lat, lon:l.lon, t:Date.now(), days})); return days;
+  }catch(e){ return null; }
+};
+async function styDayWeather(date){
+  if(date===todayStr()){ const d=WX.data||WX.cached()||await WX.get(); if(d) return {date, max:d.max, min:d.min, rain:d.rain, code:d.dcode??d.code}; }
+  const w=await WX.week(); return (w||[]).find(x=>x.date===date)||null;
+}
+
+/* ---------- I tuoi colori (armocromia) ---------- */
+const STY_SEASONS = {
+  primavera:{label:'Primavera', sub:'calda e luminosa', metal:'oro',
+    best:['panna','beige','cammello','corallo','turchese','giallo','verde','azzurro','cipria','salvia','oro'], avoid:['nero','antracite','bordeaux','prugna','argento','grigio'],
+    tip:'Colori caldi e limpidi, come una giornata di aprile. Il nero lontano dal viso: meglio navy chiaro, cammello o panna.'},
+  estate:{label:'Estate', sub:'fredda e delicata', metal:'argento',
+    best:['grigiochiaro','grigio','azzurro','lilla','cipria','rosa','salvia','menta','navy','denimchiaro','tortora','prugna','argento'], avoid:['arancione','senape','terracotta','cammello','oro','giallo','cachi','nero'],
+    tip:'Colori freddi e polverosi, mai troppo accesi. Al posto del nero: navy, antracite morbido, grigio.'},
+  autunno:{label:'Autunno', sub:'calda e profonda', metal:'oro',
+    best:['cammello','marrone','cioccolato','cachi','oliva','bosco','senape','terracotta','bordeaux','petrolio','panna','beige','arancione','oro'], avoid:['fucsia','lilla','rosa','bluelettrico','argento','grigiochiaro','menta','bianco'],
+    tip:'Terra, spezie e bosco. Il bianco ottico ti spegne: scegli panna e avorio.'},
+  inverno:{label:'Inverno', sub:'fredda e contrastata', metal:'argento',
+    best:['nero','bianco','antracite','navy','bluelettrico','fucsia','rosso','bordeaux','prugna','viola','argento','turchese','verde'], avoid:['beige','cammello','senape','terracotta','arancione','cachi','oro','salvia','tortora','panna'],
+    tip:'Colori netti e contrasti forti: il nero e il bianco ottico sono tuoi. I toni terrosi ti spengono il viso.'}
+};
+const STY_NEAR_FACE = ['top','maglieria','capispalla','vestiti'];
+function styPalette(){ const p=styProfile().palette; if(!p||!STY_SEASONS[p.season]) return null; const base=STY_SEASONS[p.season];
+  const ok=a=>(a||[]).filter(c=>COL[c]); const best=ok(p.best), avoid=ok(p.avoid); return Object.assign({}, base, p, {best:best.length>=6?best:[...new Set([...best,...base.best])].filter(c=>!avoid.includes(c)), avoid:avoid.length?avoid:base.avoid}); }
+function styColorFit(it, P){ P=P||styPalette(); const c=mainC(it); if(!P||!c||c==='fantasia') return ''; if(P.best.includes(c)) return 'best'; if(P.avoid.includes(c)) return 'avoid'; return ''; }
+function styPaletteStats(){
+  const P=styPalette(); if(!P) return null; const near=activeItems().filter(i=>STY_NEAR_FACE.includes(i.cat) && mainC(i) && mainC(i)!=='fantasia');
+  const best=near.filter(i=>styColorFit(i,P)==='best'), avoid=near.filter(i=>styColorFit(i,P)==='avoid');
+  return {P, near:near.length, best, avoid, pct: near.length?Math.round(best.length/near.length*100):0};
+}
+/* questionario senza foto: 5 domande */
+const STY_COLOR_Q = [
+  ['vene','Guarda le vene del polso alla luce del giorno: di che colore sembrano?',[['caldo','Verdastre'],['freddo','Blu o viola'],['neutro','Non saprei, un misto']]],
+  ['metallo','Quali gioielli ti illuminano di più il viso?',[['caldo','Oro'],['freddo','Argento'],['neutro','Entrambi']]],
+  ['sole','Al sole…',[['caldo','Mi abbronzo facilmente, color dorato'],['freddo','Mi scotto e divento rosa'],['neutro','Un po\' tutte e due']]],
+  ['contrasto','Capelli e occhi rispetto alla pelle:',[['alto','Molto contrasto (es. capelli scuri, pelle chiara)'],['medio','Contrasto medio'],['basso','Tutto morbido, poco contrasto']]],
+  ['capelli','Il colore naturale dei capelli:',[['chiari','Biondi o castano chiaro'],['medi','Castani'],['scuri','Castano scuro o neri'],['rossi','Rossi o ramati']]]
+];
+function styColorQuiz(a){
+  let warm=0; for(const k of ['vene','metallo','sole']) warm += a[k]==='caldo'?1 : a[k]==='freddo'?-1 : 0;
+  if(a.capelli==='rossi') warm+=1.5;
+  const deep = (a.capelli==='scuri'?1:a.capelli==='chiari'?-1:0) + (a.contrasto==='alto'?1:a.contrasto==='basso'?-1:0);
+  if(warm>0) return deep>0||a.capelli==='rossi' ? 'autunno' : 'primavera';
+  if(warm<0) return deep>0 ? 'inverno' : 'estate';
+  return deep>0 ? (a.contrasto==='alto'?'inverno':'autunno') : (a.capelli==='chiari'?'primavera':'estate');
+}
+
+/* ---------- Le tue proporzioni (domande, nessuna foto) ---------- */
+const STY_BODY_Q = () => [
+  ['forma','Guardandoti allo specchio, spalle e fianchi:',[['V','Spalle più larghe dei fianchi'],['H','Spalle e fianchi simili, vita poco segnata'],['X','Spalle e fianchi simili, vita segnata'],['A','Fianchi più larghi delle spalle'],['O','Punto vita morbido, più pieno al centro']]],
+  ['altezza','La tua altezza:',G()==='uomo'?[['bassa','Sotto 1,70 m'],['media','Tra 1,70 e 1,82 m'],['alta','Oltre 1,82 m']]:[['bassa','Sotto 1,60 m'],['media','Tra 1,60 e 1,73 m'],['alta','Oltre 1,73 m']]],
+  ['valore','Cosa ti piace mettere in risalto?',[['spalle','Spalle e braccia'],['vita','Il punto vita'],['gambe','Le gambe'],['niente','Niente in particolare']]],
+  ['comodo','Come ti senti meglio?',[['aderente','Capi aderenti'],['regolare','Né larghi né stretti'],['morbido','Capi morbidi e comodi']]]
+];
+function styBodyRules(b){
+  if(!b||!b.forma) return [];
+  const u=G()==='uomo'; const r=[];
+  const F={
+    V:[u?'Equilibra il busto con pantaloni dritti o morbidi, anche chiari':'Equilibra con la parte bassa: pantaloni dritti o ampi, gonne con movimento', 'Sopra linee pulite e scollo a V; niente spalline o righe orizzontali larghe'],
+    H:[u?'Dai struttura con gli strati: giacca o overshirt aperta sopra la maglia':'Crea il punto vita: cintura, capi a vita alta, giacche avvitate', 'Gioca con i volumi: sopra morbido e sotto dritto, o viceversa'],
+    X:[u?'Capi che seguono la figura: giacche ben tagliate, niente sacchi informi':'Segui la vita: wrap, cinture, vita alta valorizzano le tue proporzioni', 'Evita i capi troppo ampi dappertutto: nascondono le proporzioni giuste'],
+    A:['Porta l\'attenzione in alto: colori chiari e dettagli sopra, scollo ampio, spalle strutturate', u?'Sotto pantaloni dritti e scuri, senza tasche voluminose sui fianchi':'Sotto linee dritte o svasate e colori scuri; gonne ad A'],
+    O:['Linee verticali: capospalla aperti, tono su tono, scollo a V', 'Tessuti che cadono morbidi senza stringere in vita; sotto pantaloni dritti']
+  };
+  r.push(...(F[b.forma]||[]));
+  if(b.altezza==='bassa') r.push('Tono su tono e scarpe dello stesso colore dei pantaloni allungano la figura');
+  if(b.altezza==='alta') r.push('Puoi osare volumi, contrasti e risvolti: ti stanno bene');
+  if(b.valore==='gambe') r.push(u?'Pantaloni con la piega o slim e una scarpa pulita slanciano la gamba':'Vita alta, gonne sopra il ginocchio o pantaloni a sigaretta mostrano le gambe');
+  if(b.valore==='spalle') r.push('Canotte, scolli a barchetta e maniche corte strutturate per le spalle');
+  if(b.valore==='vita') r.push('Infila la maglia nei pantaloni e usa la cintura: il punto vita è il tuo jolly');
+  if(b.comodo==='morbido') r.push('Morbido sì, ma con un punto ordinato: se sopra è ampio, sotto resta dritto');
+  if(b.comodo==='aderente') r.push('Aderente ma non tirato: la taglia giusta conta più del taglio');
+  return r.slice(0,5);
+}
+const STY_FORMA_LABEL={V:'Triangolo invertito (V)',H:'Rettangolo (H)',X:'Clessidra (X)',A:'Triangolo (A)',O:'Ovale (O)'};
+
+/* ---------- Capire la richiesta (motore dell'app, senza internet) ---------- */
+const STY_WD=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+function styNorm(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'"); }
+function styParseDate(t){
+  const s=styNorm(t), today=todayStr();
+  if(/\bdopodomani\b/.test(s)) return addDays(today,2);
+  if(/\bdomani\b/.test(s)) return addDays(today,1);
+  if(/\b(oggi|stasera|stamattina|stamani|adesso|ora)\b/.test(s)) return today;
+  if(/\b(weekend|fine ?settimana)\b/.test(s)){ const d=parseYmd(today).getDay(); return addDays(today, d===6||d===0?0:6-d); }
+  for(let k=0;k<7;k++){ const n=styNorm(STY_WD[k]).replace(/i$/,''); if(new RegExp('\\b'+n+'i?\\b').test(s)){ const d=parseYmd(today).getDay(); return addDays(today,(k-d+7)%7); } }
+  return null;
+}
+const STY_OCC=[['lavoro',/lavoro|ufficio|riunion|meeting|colloquio|client|presentazion|conferenz/],['elegante',/matrimonio|cerimoni|elegant|gala|teatro|comunione|battesimo|laurea|opera\b/],['serata',/cena|aperitiv|serata|festa|discotec|locale|appuntamento|\bdate\b|compleanno|concerto/],['sport',/palestra|sport|corsa|allenament|trekking|escursion|camminat|bici/],['casual',/casual|relax|passeggiat|spesa|tranquill|universit|lezione|gita|in giro|commission/]];
+const STY_STYLE=[['tono',/tono su tono|monocrom/],['minimal',/minimal|essenzial|pulit|invisibil|discret|basso profilo/],['classico',/classic|old money|bon ton|sobri|sicur|autorevol|importante|deciso/],['colore',/colorat|allegr|vivac|solare|di buon umore|un po' di colore|colore/],['street',/street|sportiv|urban|skate/],['smart',/smart/],['parigino',/chic|parigin|francese/],['sera',/da sera/],['casual',/comod|rilassat|pigr|morbid/]];
+function styFindItem(phrase){
+  const toks=styNorm(phrase).split(/[^a-z0-9]+/).filter(w=>w.length>=3 && !['con','mio','mia','miei','mie','del','della','dei','delle','quel','quella','quelli','nuovo','nuova'].includes(w));
+  if(!toks.length) return null;
+  const stem=w=>w.replace(/(i|e|a|o)$/,'');
+  // se nomini un colore ("il cappotto rosso"), il capo deve averlo
+  const wantCol=Object.keys(COL).filter(c=>{ const l=stem(styNorm(COL[c].label).split(' ')[0]); return l.length>=3 && toks.some(w=>stem(w)===l); });
+  let best=null, bk=0;
+  for(const it of activeItems()){
+    if(wantCol.length && !(it.colors||[]).some(c=>wantCol.includes(c)||wantCol.includes(COLOR_FAMILY[c]))) continue;
+    const name=styNorm(it.name), tl=styNorm(typeLabel(it)), cl=(it.colors||[]).map(c=>COL[c]?styNorm(COL[c].label):'').join(' '), br=styNorm(it.brand);
+    let k=0, typeHit=false;
+    for(const w of toks){ const st=stem(w); if(st.length<3) continue;
+      if(tl.split(' ').some(x=>stem(x)===st)||(typeOf(it)&&stem(styNorm(typeOf(it)))===st)){ k+=3; typeHit=true; }
+      else if(name.split(/\s+/).some(x=>stem(x)===st)){ k+=2.2; typeHit=true; }
+      else if(cl.split(' ').some(x=>stem(x)===st)) k+=1.4;
+      else if(br && br.includes(w)) k+=1.5; }
+    if(!typeHit) continue;
+    k+= (it.fav?0.2:0) + (usoOf(it)==='spesso'?0.1:0);
+    if(k>bk){ bk=k; best=it; }
+  }
+  return bk>=2.2 ? best : null;
+}
+function styClothWord(ph){
+  const st=w=>w.replace(/(i|e|a|o)$/,''); const words=new Set();
+  for(const t of Object.values(TYPES).flat()) for(const w of styNorm(t[1]).split(/[^a-z]+/)) if(w.length>=4) words.add(st(w));
+  for(const c of CATS) for(const w of styNorm(c.label+' '+c.short).split(/[^a-z]+/)) if(w.length>=4) words.add(st(w));
+  ['scarp','giacc','cappott','maglion','vestit','gonn','pantalon','borsa','stival','sneaker','camici','maglia','felp'].forEach(w=>words.add(w));
+  return styNorm(ph).split(/[^a-z]+/).some(w=>w.length>=4 && words.has(st(w)));
+}
+function styParse(text){
+  const s=styNorm(text);
+  const q={raw:text, date:styParseDate(text), occasion:'', style:'', lock:null, lockMiss:'', exColors:[], exTypes:[], intent:'outfit'};
+  if(/armocromi|\bpalette\b|i miei colori|che colori|quali colori|colori mi stanno|mi donano|stagione cromatica/.test(s)) q.intent='palette';
+  else if(/proporzion|fisicit|il mio fisico|corporatura|silhouette|forma del (mio )?corpo|body ?shape/.test(s)) q.intent='body';
+  else if(/(dai|dammi|un) voto|come sto|giudica|valuta (il|questo|il mio) (look|outfit)|rate/.test(s)) q.intent='voto';
+  else if(/vale (la pena|l'acquisto)|lo compro|la compro|dovrei comprar|comprare|acquist/.test(s)) q.intent='acquisto';
+  else if(/rubrica|com'e andata la settimana|la mia settimana|riassunto/.test(s)) q.intent='rubrica';
+  for(const [o,re] of STY_OCC) if(re.test(s)){ q.occasion=o; break; }
+  for(const [st,re] of STY_STYLE) if(re.test(s)){ q.style=st; break; }
+  if(q.occasion==='serata' && !q.style) q.style='sera';
+  // esclusioni: "niente nero", "senza jeans"
+  const ex=s.matchAll(/\b(?:niente|senza|non voglio|no)\s+(?:il |la |i |le |lo |gli |l'|colore |colori )?([a-z]+)/g);
+  for(const m of ex){ const w=m[1]; const c=Object.keys(COL).find(k=>styNorm(COL[k].label).split(' ')[0].replace(/(o|a|i|e)$/,'')===w.replace(/(o|a|i|e)$/,'')); if(c){ q.exColors.push(c); continue; }
+    const t=Object.values(TYPES).flat().find(x=>styNorm(x[1]).split(' ')[0].replace(/(i|e|a|o)$/,'')===w.replace(/(i|e|a|o)$/,'')||x[0]===w); if(t) q.exTypes.push(t[0]); }
+  // "con i jeans", "intorno alla camicia bianca"
+  const m=s.match(/(?:\bcon\b|intorno a(?:l|lla|i|lle|llo|gli)?|abbinare|abbinat[oaie] (?:a|al|alla|ai|alle)|mettere|usando|indossare)\s+((?:[a-z']+\s*){1,4})/);
+  if(m && !/^(il meteo|questo tempo|la pioggia|il freddo|il caldo)/.test(m[1])){ const it=styFindItem(m[1]); if(it) q.lock=it; else if(styClothWord(m[1])) q.lockMiss=m[1].trim().split(/\s+/).slice(0,3).join(' '); }
+  return q;
+}
+
+/* ---------- Outfit dal motore dell'app ---------- */
+function styWithExclusions(q, fn){
+  if(!q.exColors.length && !q.exTypes.length) return fn();
+  const prev=S.settings.unavail; const ex=activeItems().filter(i=>q.exColors.includes(mainC(i)) || q.exTypes.includes(typeOf(i))).map(i=>i.id);
+  S.settings.unavail=[...new Set([...(prev||[]), ...ex])];
+  try{ return fn(); } finally{ S.settings.unavail=prev; }
+}
+function styCurate(q, season, wx){
+  const saved=UI.dress; const slots={}, locks={};
+  if(q.lock){ const sl=SLOTS.find(s=>s.cats.includes(q.lock.cat)); if(sl){ slots[sl.id]=q.lock.id; locks[sl.id]=true; } }
+  UI.dress={mode:'stilista', style:q.style||'', page:0, slots, locks, season, occasion:q.occasion||'', forgotten:false, prio:'', mixSeen:{}, availOk:true};
+  let list=[]; try{ list=styWithExclusions(q, ()=>curate()); }catch(e){ console.warn(e); } finally{ UI.dress=saved; }
+  const P=styPalette();
+  list=list.map(g=>{ const its=g.ids.map(i=>S.items[i]).filter(Boolean); let s=g.score; const why=g.why.slice();
+    if(wx && wx.rain>=50){ s+= -its.filter(RAIN_BAD).length*2 + (its.some(RAIN_GOOD)?1.5:0); if(its.some(RAIN_GOOD)) why.unshift('Pronto per la pioggia'); }
+    if(P){ const near=its.filter(i=>STY_NEAR_FACE.includes(i.cat)); const b=near.filter(i=>styColorFit(i,P)==='best').length, a=near.filter(i=>styColorFit(i,P)==='avoid').length; s+=b*0.6-a*0.9; if(b && !a) why.push('Vicino al viso hai i tuoi colori'); }
+    return {...g, score:s, why}; }).sort((a,b)=>b.score-a.score);
+  const out=[]; for(const g of list){ if(out.length>=3) break; const ids=new Set(g.ids); if(out.some(o=>o.ids.filter(i=>ids.has(i)).length>=Math.min(o.ids.length,g.ids.length)-1)) continue; out.push(g); }
+  return out;
+}
+function styDayLabel(date){ const t=todayStr(); if(!date||date===t) return 'oggi'; if(date===addDays(t,1)) return 'domani'; const d=parseYmd(date); return STY_WD[d.getDay()]+' '+d.getDate(); }
+function styPick(a){ return a[Math.floor(Math.random()*a.length)]; }
+async function styLocalAnswer(q){
+  const date=q.date||todayStr(); const wx=await styDayWeather(date);
+  const season=WX.season(wx)||currentSeason(parseYmd(date));
+  const outs=styCurate(q, season, wx);
+  const occ=q.occasion?(OCCASIONS.find(o=>o[0]===q.occasion)||[])[1]:'';
+  const wxTxt=wx?` (${wx.min}°–${wx.max}°${wx.rain>=50?', pioggia probabile':''})`:'';
+  let text;
+  if(!outs.length){
+    text=q.lock ? `Intorno a «${q.lock.name}» non trovo un outfit completo per ${styDayLabel(date)}${wxTxt}: forse non è un capo per questa stagione, oppure mancano scarpe o una parte sotto adatte.`
+      : `Per ${styDayLabel(date)}${wxTxt} non riesco a comporre un outfit completo${q.exColors.length||q.exTypes.length?' con quello che hai escluso':''}: mi servono almeno una parte sopra, una sotto (o un vestito) e delle scarpe adatte a ${season==='primavera'?'la primavera':'l\''+season}.`;
+  } else {
+    const op=styPick(['Ecco cosa farei io','Ho aperto le ante e ho trovato questo','Tre idee, tutte dal tuo armadio,','Ci ho pensato: ecco le mie proposte']);
+    text=`${op} per ${styDayLabel(date)}${occ?', '+occ.toLowerCase():''}${wxTxt}.`;
+    if(q.lock) text+=` Ho costruito tutto intorno a «${q.lock.name}».`;
+    if(q.exColors.length) text+=` Niente ${q.exColors.map(c=>COL[c].label.toLowerCase()).join(' né ')}, promesso.`;
+    if(wx && wx.rain>=60) text+=' L\'ombrello non è nel tuo armadio, ma te lo consiglio lo stesso.';
+    else if(wx && wx.max-wx.min>=9) text+=' Forte escursione: vestiti a strati.';
+  }
+  if(q.lockMiss) text=`Non trovo «${q.lockMiss}» nel tuo armadio, quindi ho fatto da me. `+text;
+  return {text, date, season, outfits:outs.map(g=>({ids:g.ids, title:g.arch[1], why:g.why.slice(0,2).join('. ')}))};
+}
+
+/* ---------- Con Gemini: capisce qualunque richiesta, ma usa solo i tuoi capi ---------- */
+function styWardrobeLines(full){
+  const W=wearIndex(), t=todayStr(), U=unavailSet();
+  return activeItems().map(i=>{ const w=W[i.id]||{}; return [i.id, i.name, typeLabel(i), (i.colors||[]).map(c=>COL[c]?COL[c].label:c).join('+')||'-', i.pattern&&i.pattern!=='tinta'?i.pattern:'', i.material||'', fitOf(i)||'', seasonsOf(i).join('/'), cpFormLabel(formality(i)), (w.count||0)+'x'+(w.last?' (ultima '+daysBetween(w.last,t)+' gg fa)':''), ...(full?[num(i.price)>0?money(num(i.price)):'', i.brand||'']:[]), U.has(i.id)?'NON DISPONIBILE':''].join(' | '); }).join('\n');
+}
+function styProfileText(){
+  const p=styProfile(), P=styPalette(), out=[];
+  if(P) out.push(`Armocromia: ${P.label} (${P.sub}). Colori che lo valorizzano vicino al viso: ${P.best.map(c=>COL[c].label).join(', ')}. Da tenere lontano dal viso: ${P.avoid.map(c=>COL[c].label).join(', ')}.`);
+  const rules=styBodyRules(p.body); if(rules.length) out.push('Proporzioni ('+STY_FORMA_LABEL[p.body.forma]+'): '+rules.join('; ')+'.');
+  if((p.notes||[]).length) out.push('Preferenze che mi ha detto: '+p.notes.join('; ')+'.');
+  return out.join('\n')||'Nessun profilo ancora.';
+}
+/* ---------- Invio di un messaggio ---------- */
+async function stySend(text){
+  text=String(text||'').trim(); if(!text || STY.busy) return;
+  STY.push({role:'me', text}); const q=styParse(text);
+  const quick={palette:'palette', body:'body', voto:'rate', acquisto:'buy', rubrica:'column'}[q.intent];
+  if(quick && !GEMINI.on()){ styPaint(); styQuick(quick, true); return; }
+  await styThink(async()=>{
+    if(GEMINI.on()){
+      try{ const m=await darioGemini(text); if(quick && !m.actions.includes(quick)) m.actions.push(quick); STY.push(m); return; }
+      catch(e){ var note=GEMINI.explain(e).replace(/analizzare la foto/,'rispondere')+' Intanto ti rispondo senza AI.'; }
+    }
+    const f=darioLocalAnswer(text);
+    if(f && !q.lock && !q.date){ STY.push({role:'st', by:'app', text:(note?note+'\n\n':'')+f.text, nav:f.nav||[], actions:f.actions||[]}); return; }
+    const r=await styLocalAnswer(q);
+    STY.push({role:'st', by:'app', text:(note?note+'\n\n':'')+r.text, outfits:r.outfits, date:r.date, season:r.season, actions:quick?[quick]:[]});
+  });
+}
+const STY_THINK=['Apro le ante dell\'armadio…','Guardo che tempo farà…','Provo qualche abbinamento…','Scarto il terzo maglione grigio…','Controllo i colori vicino al viso…','Cerco le scarpe giuste…','Ripasso cosa hai messo di recente…','Un ultimo sguardo allo specchio…'];
+async function styThink(fn){
+  STY.busy=true; styPaint(true);
+  const el=()=>document.querySelector('#sty-typing .sty-think'); let k=Math.floor(Math.random()*STY_THINK.length);
+  const rot=setInterval(()=>{ const e=el(); if(e){ k=(k+1)%STY_THINK.length; e.textContent=STY_THINK[k]; } }, 2200);
+  try{ await fn(); }catch(e){ console.warn(e); STY.push({role:'st', text:'Qualcosa è andato storto mentre ci pensavo. Riprova tra un attimo.'}); }
+  finally{ clearInterval(rot); STY.busy=false; styPaint(); }
+}
+
+/* ---------- Azioni rapide ---------- */
+const STY_QUICK=[
+  ['today','sparkles','Cosa metto oggi?','Tre outfit per il meteo di oggi'],
+  ['palette','eye','I miei colori','Armocromia: con un selfie o 5 domande'],
+  ['body','outfit','Le mie proporzioni','4 domande, nessuna foto'],
+  ['rate','camera','Voto al look','Una foto allo specchio, un parere sincero'],
+  ['buy','tagp','Vale l\'acquisto?','Quanti outfit ti regala un capo nuovo'],
+  ['column','calendar','La rubrica','La tua settimana, raccontata']
+];
+function styQuick(k, fromText){
+  const say=t=>{ if(!fromText) STY.push({role:'me', text:t}); };
+  if(k==='today'){ stySend('Cosa metto oggi?'); return; }
+  if(k==='palette'){ openStyPalette(()=>{ say('Quali sono i miei colori?'); styPostPalette(); }); return; }
+  if(k==='body'){ openStyBody(()=>{ say('Le mie proporzioni'); styPostBody(); }); return; }
+  if(k==='rate'){ needGemini('Per guardare la foto del tuo look uso Gemini.', ()=>pickImages(false, fs=>styRate(fs[0]))); return; }
+  if(k==='buy'){ openStyBuy(); return; }
+  if(k==='column'){ say('La rubrica della settimana'); styColumn(); return; }
+  if(k==='profile'){ openStyProfileModal(); return; }
+}
+
+/* colori */
+function openStyPalette(done){
+  const gem=GEMINI.on();
+  const m=openModal(`<h3>I tuoi colori</h3><p class="muted" style="margin-top:-6px">L'armocromia divide i colori in quattro stagioni. Scopro la tua e ti dico quali capi del tuo armadio ti accendono il viso.</p>
+    <div class="addsheet"><button type="button" class="addopt" data-pm="selfie"><span class="addopt-ico">${ico('camera')}</span><span class="addopt-txt"><b>Con un selfie</b><span>Luce del giorno, niente filtri, viso struccato se puoi. La foto va solo a Gemini e non viene salvata.</span><em class="pill addopt-gem">${gem?'Gemini':'Gemini · da attivare'}</em></span></button>
+    <button type="button" class="addopt" data-pm="quiz"><span class="addopt-ico">${ico('list')}</span><span class="addopt-txt"><b>Con 5 domande</b><span>Senza foto, funziona anche offline.</span></span></button></div>`);
+  $$('[data-pm]',m).forEach(b=>b.onclick=()=>{ closeModal(m); if(b.dataset.pm==='quiz') styQuiz('Le tue domande sui colori', STY_COLOR_Q, a=>{ stySetProfile({palette:{season:styColorQuiz(a), how:'quiz', answers:a, at:Date.now()}}); done(); });
+    else needGemini('Per leggere i colori del tuo viso uso Gemini.', ()=>pickImages(false, fs=>stySelfie(fs[0], done))); });
+}
+function styQuiz(title, Q, onDone){
+  const a={}; let i=0;
+  const m=openModal(`<h3>${esc(title)}</h3><div id="sq-body"></div>`);
+  const paint=()=>{ const [k,q,opts]=Q[i];
+    $('#sq-body',m).innerHTML=`<p class="small muted num" style="margin:0 0 6px">Domanda ${i+1} di ${Q.length}</p><p style="margin:0 0 12px"><b>${esc(q)}</b></p><div class="sty-qopts">${opts.map(([v,l])=>`<button type="button" class="sty-qopt ${a[k]===v?'on':''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>${i?'<div class="modal-foot"><button class="btn ghost" id="sq-back" type="button">← Indietro</button></div>':''}`;
+    $$('.sty-qopt',m).forEach(b=>b.onclick=()=>{ a[k]=b.dataset.v; if(++i>=Q.length){ closeModal(m); onDone(a); } else paint(); });
+    const bk=$('#sq-back',m); if(bk) bk.onclick=()=>{ i--; paint(); }; };
+  paint();
+}
+async function styImgFromFile(f){ const url=URL.createObjectURL(f); try{ return await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; }); } finally{ setTimeout(()=>URL.revokeObjectURL(url),4000); } }
+function styThumb(img, N=220){ const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height, s=Math.min(1,N/Math.max(w,h)); const c=document.createElement('canvas'); c.width=Math.round(w*s); c.height=Math.round(h*s); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); return c.toDataURL('image/jpeg',0.72); }
+async function stySelfie(file, done){
+  STY.push({role:'me', text:'Ecco un mio selfie: quali sono i miei colori?'});
+  await styThink(async()=>{
+    let img; try{ img=await styImgFromFile(file); }catch(e){ STY.push({role:'st', text:'Non riesco ad aprire questa foto. Prova con un\'altra (JPEG o PNG).'}); return; }
+    const allowed=Object.keys(COL).filter(c=>c!=='fantasia'&&!COL[c].custom);
+    try{
+      const j=await GEMINI.json([await geminiImagePart(img,1024), {text:`Sei un consulente di armocromia. Guarda il viso nella foto (incarnato, sottotono, occhi, capelli, contrasto). Rispondi SOLO con JSON:
+{"photo_ok":true/false,"photo_issue":"se la foto non va bene: perché, in italiano (luce artificiale, filtro, viso non visibile…)","season":"primavera|estate|autunno|inverno","subtype":"sottogruppo in italiano, es. 'Autunno profondo'","undertone":"caldo|freddo|neutro","contrast":"basso|medio|alto","best_colors":[da 8 a 12 id],"avoid_colors":[da 4 a 8 id],"explanation":"due frasi in italiano, tono gentile, dai del tu","confidence":0-1}
+Id colore ammessi: ${allowed.join(', ')}`}]);
+      if(j.photo_ok===false || !STY_SEASONS[j.season]){ STY.push({role:'st', text:(j.photo_issue?String(j.photo_issue).slice(0,200)+' ':'Da questa foto non riesco a leggere bene i colori. ')+'Riprova con luce naturale e senza filtri, oppure rispondi alle 5 domande.', action:'palette'}); return; }
+      const f=a=>(Array.isArray(a)?a:[]).filter(c=>allowed.includes(c));
+      stySetProfile({palette:{season:j.season, subtype:String(j.subtype||'').slice(0,40), undertone:j.undertone, contrast:j.contrast, best:f(j.best_colors), avoid:f(j.avoid_colors), why:String(j.explanation||'').slice(0,300), how:'selfie', conf:+j.confidence||null, at:Date.now()}});
+      done(true);
+    }catch(e){ STY.push({role:'st', text:GEMINI.explain(e).replace(/analizzare la foto/,'leggere i colori')+' Intanto puoi rispondere alle 5 domande.', action:'palette'}); }
+  });
+}
+function styPostPalette(){
+  const P=styPalette(); if(!P) return;
+  const st=styPaletteStats();
+  const text=`Sei ${P.subtype?P.subtype:P.label+', '+P.sub}. ${P.why||P.tip} ${st&&st.near?`Nel tuo armadio il ${st.pct}% dei capi che porti vicino al viso è già nei tuoi colori.`:''}`;
+  STY.push({role:'st', text, card:'palette'}); styPaint();
+}
+/* proporzioni */
+function openStyBody(done){ styQuiz('Le tue proporzioni', STY_BODY_Q(), a=>{ stySetProfile({body:Object.assign({},a,{at:Date.now()})}); done(); }); }
+function styPostBody(){ const b=styProfile().body; if(!b) return; STY.push({role:'st', text:`Silhouette: ${STY_FORMA_LABEL[b.forma]}. Nessuna forma è sbagliata: si tratta solo di sapere dove mettere l'accento. Ecco le mie regole per te, le userò in ogni proposta.`, card:'body'}); styPaint(); }
+
+/* voto al look */
+async function styRate(file){
+  let img, thumb=''; try{ img=await styImgFromFile(file); thumb=styThumb(img); }catch(e){ toast('Non riesco ad aprire questa foto'); return; }
+  STY.push({role:'me', text:'Che voto dai al mio look?', thumb});
+  await styThink(async()=>{
+    try{
+      const j=await GEMINI.json([await geminiImagePart(img,1280), {text:`Sei ${DARIO}, lo stilista dell'app: sincero ma gentile, allegro e un filo ironico, in italiano, dai del tu. Valuta l'outfit indossato nella foto.
+PROFILO: ${styProfileText()}
+ARMADIO DELL'UTENTE (id | nome | tipo | colori | ...):
+${styWardrobeLines()}
+Rispondi SOLO con JSON:
+{"is_outfit":true/false,"issue":"se non si vede un outfit indossato: perché","score":1-10,"colors":1-5,"proportions":1-5,"coherence":1-5,"details":1-5,"verdict":"una frase che riassume, max 20 parole","good":["cosa funziona", max 2],"fix":{"text":"UN solo ritocco concreto, max 25 parole","item_id":"id di un capo dell'armadio da usare per il ritocco, oppure null"},"worn_ids":["id dei capi dell'armadio che vedi indossati, solo se sei sicuro"]}`}]);
+      if(j.is_outfit===false){ STY.push({role:'st', text:(j.issue?String(j.issue).slice(0,200):'Non vedo un outfit indossato in questa foto.')+' Prova con una foto allo specchio, dalla testa ai piedi.'}); return; }
+      const cl=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
+      const act=new Set(activeItems().map(i=>i.id));
+      const fixId=j.fix&&act.has(String(j.fix.item_id))?String(j.fix.item_id):null;
+      const rate={score:cl(j.score,1,10), crit:{Colori:cl(j.colors,1,5), Proporzioni:cl(j.proportions,1,5), Coerenza:cl(j.coherence,1,5), Dettagli:cl(j.details,1,5)}, good:(j.good||[]).slice(0,2).map(x=>String(x).slice(0,120)), fix:j.fix&&j.fix.text?{text:String(j.fix.text).slice(0,200), id:fixId}:null, worn:[...new Set((j.worn_ids||[]).map(String).filter(id=>act.has(id)))]};
+      STY.push({role:'st', text:String(j.verdict||'').slice(0,200), card:'rate', rate, thumb});
+    }catch(e){ STY.push({role:'st', text:GEMINI.explain(e)}); }
+  });
+}
+
+/* vale l'acquisto? */
+function openStyBuy(){
+  const gem=GEMINI.on(); const cats=CATS.filter(c=>TYPES[c.id]);
+  const m=openModal(`<h3>Vale l'acquisto?</h3><p class="muted" style="margin-top:-6px">Prima di comprare, fammelo vedere: ti dico quanti outfit nuovi ti regala con quello che hai già, se hai già qualcosa di simile e quanto ti costerebbe ogni volta che lo metti.</p>
+    <label class="f">Prezzo (facoltativo) <input class="input" id="sb-price" inputmode="decimal" placeholder="Es. 49,90"></label>
+    <button type="button" class="btn accent" id="sb-photo" style="width:100%;margin:10px 0">${ico('camera')}Foto o screenshot del capo${gem?'':' · serve Gemini'}</button>
+    <details class="sb-desc"><summary>Oppure descrivilo, senza foto</summary><div class="stack" style="margin-top:10px">
+      <label class="f">Categoria <select class="input" id="sb-cat">${cats.map(c=>`<option value="${c.id}">${esc(c.label)}</option>`).join('')}</select></label>
+      <label class="f">Tipo <select class="input" id="sb-type"></select></label>
+      <label class="f">Colore <select class="input" id="sb-col">${Object.keys(COL).filter(c=>c!=='fantasia'&&!COL[c].custom).map(c=>`<option value="${c}">${esc(COL[c].label)}</option>`).join('')}</select></label>
+      <button type="button" class="btn" id="sb-go">Valuta</button></div></details>`);
+  const fillT=()=>{ const c=$('#sb-cat',m).value; $('#sb-type',m).innerHTML=TYPES[c].filter(t=>!(G()==='uomo'&&t[2]==='d')).map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join(''); };
+  $('#sb-cat',m).onchange=fillT; fillT();
+  const price=()=>{ const p=num(String($('#sb-price',m).value).replace(',','.')); return p>0?p:null; };
+  $('#sb-photo',m).onclick=()=>{ const p=price(); closeModal(m); needGemini('Per riconoscere il capo dalla foto uso Gemini.', ()=>pickImages(false, fs=>styBuyPhoto(fs[0], p))); };
+  $('#sb-go',m).onclick=()=>{ const cat=$('#sb-cat',m).value, type=$('#sb-type',m).value, col=$('#sb-col',m).value; const p=price(); closeModal(m);
+    const t=(TYPES[cat].find(x=>x[0]===type)||[])[1]||'';
+    STY.push({role:'me', text:`Vale la pena comprare: ${t.toLowerCase()} ${COL[col].label.toLowerCase()}${p?' a '+money(p):''}?`});
+    styThink(async()=>styBuyAnswer({cat, type, colors:[col], name:t+' '+COL[col].label.toLowerCase(), price:p}, '')); };
+}
+async function styBuyPhoto(file, price){
+  let img, thumb=''; try{ img=await styImgFromFile(file); thumb=styThumb(img); }catch(e){ toast('Non riesco ad aprire questa foto'); return; }
+  STY.push({role:'me', text:'Vale la pena comprarlo?'+(price?' Costa '+money(price)+'.':''), thumb});
+  await styThink(async()=>{
+    try{
+      const j=await GEMINI.json([await geminiImagePart(img,1024), {text:`Nella foto (o screenshot di un negozio) c'è un capo che l'utente pensa di comprare. Descrivi il capo principale. Rispondi SOLO con JSON:
+{"is_garment":true/false,"name":"nome breve in italiano","category":"id","type":"id","primary_color":"id","secondary_colors":[],"pattern":"id","material":"id o null","brand":"se leggibile, altrimenti null","price":numero se visibile, altrimenti null}
+${geminiEnums()}`}]);
+      if(j.is_garment===false){ STY.push({role:'st', text:'Non vedo un capo d\'abbigliamento in questa foto. Riprova inquadrando solo il capo.'}); return; }
+      const F=geminiItemFields(j); if(!F.cat){ STY.push({role:'st', text:'Non riesco a capire che capo è. Prova a descrivermelo senza foto.', action:'buy'}); return; }
+      await styBuyAnswer({cat:F.cat, type:F.type||'', colors:F.colors||[], pattern:F.pattern||'', material:F.material||'', name:F.label||typeLabel({cat:F.cat,type:F.type,name:''}), brand:F.brand||'', price:price||F.price||null}, thumb);
+    }catch(e){ STY.push({role:'st', text:GEMINI.explain(e)}); }
+  });
+}
+function styBuyCheck(c){
+  const items=activeItems(); const by={sopra:[],sotto:[],scarpe:[],giacca:[],vestito:[],extra:[]};
+  for(const it of items){ const s=CP_SLOT[it.cat]; if(s) by[s].push(it); }
+  const cand=Object.assign({id:'_sty', seasons:[], occasions:[], status:'attivo'}, c);
+  const r=cpOutfits(cand, by);
+  const fam=cpFam(mainC(cand)||'');
+  const dups=items.filter(i=>i.cat===cand.cat && typeOf(i)===typeOf(cand) && cpFam(mainC(i)||'')===fam && !!fam);
+  const pal=STY_NEAR_FACE.includes(cand.cat) ? styColorFit(cand) : '';
+  // quante volte lo metteresti: come i capi simili che hai (uscite all'anno)
+  const W=wearIndex(); const t=todayStr(); const first=Object.keys(S.logs).sort()[0]; const span=first?Math.max(30,daysBetween(first,t)):0;
+  const sim=items.filter(i=>CP_SLOT[i.cat]===CP_SLOT[cand.cat]); const perYear=span&&sim.length ? sim.reduce((a,i)=>a+((W[i.id]||{}).count||0),0)/sim.length/span*365 : 0;
+  const nLogs=Object.keys(S.logs).length; const cpw=cand.price&&perYear>=1&&span>=60&&nLogs>=20 ? cand.price/perYear : null;
+  let verdict, cls;
+  if(dups.length>=2 || r.outfits===0){ verdict='Lascia stare'; cls='no'; }
+  else if(r.outfits>=6 && !dups.length && pal!=='avoid'){ verdict='Sì, convince'; cls='si'; }
+  else { verdict='Pensaci'; cls='forse'; }
+  const reasons=[];
+  reasons.push(r.outfits ? `Con quello che hai già fa nascere ${r.outfits>=30?'più di 30':r.outfits} outfit nuovi` : 'Non si abbina a quasi niente di quello che hai');
+  if(dups.length) reasons.push(dups.length===1 ? `Hai già qualcosa di simile: «${dups[0].name}»` : `Ne hai già ${dups.length} simili`);
+  if(pal==='best') reasons.push('È nei tuoi colori: ti illumina il viso');
+  if(pal==='avoid') reasons.push('Il colore non è dei tuoi: vicino al viso ti spegne');
+  if(cpw!=null) reasons.push(`Se lo metti come i capi simili (circa ${Math.round(perYear)<2?'una volta':Math.round(perYear)+' volte'} l'anno), dopo un anno costa ${money(cpw)} a uscita`);
+  const partners=r.partnerItems.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||((W[b.id]||{}).count||0)-((W[a.id]||{}).count||0)).slice(0,6).map(i=>i.id);
+  return {outfits:r.outfits, partners, dups:dups.map(i=>i.id), pal, cpw, verdict, cls, reasons};
+}
+async function styBuyAnswer(cand, thumb){
+  const res=styBuyCheck(cand);
+  const op={si:'Promosso.', forse:'Ci penserei un attimo.', no:'Il mio consiglio? Tieni il portafoglio in tasca.'}[res.cls];
+  STY.push({role:'st', text:`${op} Ho fatto i conti con il tuo armadio:`, card:'buy', buy:{cand, res}});
+}
+
+/* la rubrica della settimana */
+function styWeekStats(){
+  const t=todayStr(); const days=Array.from({length:7},(_,k)=>addDays(t,-6+k)); const W=wearIndex();
+  const logged=days.filter(d=>S.logs[d]&&(S.logs[d].items||[]).length);
+  const cnt={}; const cols={};
+  for(const d of logged) for(const id of S.logs[d].items){ const it=S.items[id]; if(!it) continue; cnt[id]=(cnt[id]||0)+1; const c=mainC(it); if(c&&c!=='fantasia') cols[c]=(cols[c]||0)+1; }
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  const col=Object.entries(cols).sort((a,b)=>b[1]-a[1])[0];
+  let best=null; for(const d of logged){ const its=S.logs[d].items.map(i=>S.items[i]).filter(Boolean); if(its.length<2) continue; const sc=styleScore(its,{season:currentSeason(parseYmd(d))},W); if(!best||sc.s>best.s) best={date:d, ids:sortByCat(its.map(i=>i.id)), s:sc.s, why:sc.why.slice(0,2)}; }
+  const P=HOME_CACHE||homePicks();
+  const forgotten=activeItems().filter(i=>{ const w=W[i.id]; return (!w||!w.last||daysBetween(w.last,t)>45) && P.list.some(g=>g.ids.includes(i.id)); }).sort((a,b)=>(b.fav?1:0)-(a.fav?1:0)||(b.price||0)-(a.price||0))[0]||null;
+  const pal=styPalette(); let palPct=null; if(pal){ const near=Object.keys(cnt).map(i=>S.items[i]).filter(i=>i&&STY_NEAR_FACE.includes(i.cat)); if(near.length) palPct=Math.round(near.filter(i=>styColorFit(i,pal)==='best').length/near.length*100); }
+  return {from:days[0], to:t, logged:logged.length, pieces:Object.keys(cnt).length, top:top?{id:top[0], n:top[1]}:null, color:col?col[0]:null, best, forgotten:forgotten?forgotten.id:null, palPct};
+}
+async function styColumn(){
+  await styThink(async()=>{
+    const st=styWeekStats(); const N=id=>S.items[id]?S.items[id].name:'';
+    let title='', body='';
+    if(GEMINI.on()){
+      try{
+        const j=await GEMINI.json([{text:`Sei ${DARIO}, lo stilista dell'app. Scrivi la tua "rubrica" della settimana per l'utente dell'app "Diario dell'Armadio": un breve pezzo da rivista di moda italiana, elegante e un filo ironico, dai del tu, 90-140 parole, 2 paragrafi. Racconta la sua settimana di outfit dai dati, fai un complimento sincero, un'osservazione e chiudi con un consiglio per la prossima settimana (riprendere il capo dimenticato, se c'è). Non inventare capi che non sono nei dati.
+DATI: giorni registrati ${st.logged} su 7; capi diversi indossati ${st.pieces}; capo più indossato: ${st.top?N(st.top.id)+' ('+st.top.n+' volte)':'nessuno'}; colore della settimana: ${st.color?COL[st.color].label:'nessuno'}; outfit migliore: ${st.best?st.best.ids.map(N).join(', ')+' ('+fmtDate(st.best.date)+')':'nessuno'}; capo dimenticato da riprendere: ${st.forgotten?N(st.forgotten):'nessuno'}; ${st.palPct!=null?'capi vicino al viso nei suoi colori: '+st.palPct+'%':''}
+PROFILO: ${styProfileText()}
+Rispondi SOLO con JSON: {"title":"titolo spiritoso, max 7 parole","body":"testo, paragrafi separati da \\n\\n"}`}]);
+        title=String(j.title||'').slice(0,80); body=String(j.body||'').slice(0,1400);
+      }catch(e){ body=''; }
+    }
+    if(!body){
+      const p=[];
+      if(!st.logged){ title='Una settimana in incognito'; p.push('Questa settimana non hai registrato nessun outfit: o hai vissuto in pigiama, o ti sei dimenticato di dirmelo. Nel secondo caso basta un tocco sulla Home, “Lo indosso oggi”, e la prossima rubrica sarà tutta per te.'); }
+      else {
+        title=st.logged>=5?'Una settimana con stile':'Una settimana a metà';
+        p.push(`Hai registrato ${st.logged} ${st.logged===1?'giorno':'giorni'} su 7 e indossato ${st.pieces} capi diversi.`+(st.top&&st.top.n>1?` Il protagonista è stato «${N(st.top.id)}», in scena ${st.top.n} volte: affetto o pigrizia? Non giudico.`:'')+(st.color?` Il colore della settimana: ${COL[st.color].label.toLowerCase()}.`:'')+(st.palPct!=null?` Vicino al viso hai portato i tuoi colori nel ${st.palPct}% dei casi.`:''));
+        if(st.best) p.push(`Il look migliore? Quello di ${STY_WD[parseYmd(st.best.date).getDay()]}: ${(st.best.why[0]||'equilibrato e ben riuscito').toLowerCase()}.`);
+      }
+      if(st.forgotten) p.push(`Per la prossima settimana ti affido una missione: riporta alla luce «${N(st.forgotten)}». È lì che aspetta da troppo tempo.`);
+      body=p.join('\n\n');
+    }
+    STY.push({role:'st', text:'', card:'column', col:{title:title||'La tua settimana', body, st}});
+  });
+}
+
+/* i link "Tutte le proposte" / "Chiedi allo stilista" scelgono la scheda giusta */
+document.addEventListener('click', e=>{ const a=e.target.closest('[data-sty-mode]'); if(a) UI.dress.mode=a.dataset.styMode; }, true);
+
+/* ---------- Disegno della conversazione ---------- */
+function styInline(t){ return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>'); }
+function styFmt(t){
+  const LI=/^([-*•]|\d+[.)])\s+/; let out='';
+  for(const par of String(t||'').split(/\n{2,}/)){
+    const L=par.split('\n').map(x=>x.trim()).filter(Boolean); let buf=[], list=null;
+    const flushP=()=>{ if(buf.length){ out+=`<p>${buf.map(styInline).join('<br>')}</p>`; buf=[]; } };
+    const flushL=()=>{ if(list){ out+=`<${list.tag} class="sty-list">${list.items.map(x=>`<li>${styInline(x)}</li>`).join('')}</${list.tag}>`; list=null; } };
+    for(const x of L){ if(LI.test(x)){ flushP(); const tag=/^\d/.test(x)?'ol':'ul'; if(!list||list.tag!==tag){ flushL(); list={tag,items:[]}; } list.items.push(x.replace(LI,'')); } else { flushL(); buf.push(x); } }
+    flushL(); flushP();
+  }
+  return out;
+}
+function styOutfitG(o, m){
+  const items=o.ids.map(i=>S.items[i]).filter(Boolean); if(items.length<2) return null;
+  const ctx={season:m.season||currentSeason(), occasion:''}; const sc=styleScore(items,ctx,wearIndex()); const ar=archetypeOf(items,sc);
+  return {ids:sortByCat(items.map(i=>i.id)), score:sc.s, why:[o.why,...sc.why].filter(Boolean).slice(0,4), arch:[ar[0], o.title||ar[1], ar[2]], pin:pinterestURL(items,ar)};
+}
+function styMiniItem(id){ const it=S.items[id]; if(!it) return ''; return `<button type="button" class="sty-mini" data-iid="${esc(id)}" title="${esc(it.name)}">${itemVisual(it)}<span>${esc(it.name)}</span></button>`; }
+function styCardHTML(m, i){
+  if(m.card==='palette'){ const st=styPaletteStats(); if(!st) return ''; const P=st.P;
+    return `<div class="sty-card"><div class="sty-pal"><div><span class="eyebrow">Ti valorizzano</span><div class="sty-sws">${P.best.map(c=>`<i class="sty-sw" style="background:${COL[c].hex}" title="${esc(COL[c].label)}"></i>`).join('')}</div></div><div><span class="eyebrow">Lontano dal viso</span><div class="sty-sws">${P.avoid.map(c=>`<i class="sty-sw" style="background:${COL[c].hex}" title="${esc(COL[c].label)}"></i>`).join('')}</div></div></div>
+      <p class="small muted" style="margin:8px 0">Metallo: ${P.metal}. ${esc(P.tip)}</p>
+      ${st.best.length?`<span class="eyebrow">Già nel tuo armadio, nei tuoi colori</span><div class="sty-minis">${st.best.slice(0,6).map(x=>styMiniItem(x.id)).join('')}</div>`:''}
+      ${st.avoid.length?`<span class="eyebrow">Da portare con un tuo colore vicino al viso</span><div class="sty-minis">${st.avoid.slice(0,6).map(x=>styMiniItem(x.id)).join('')}</div><p class="small muted" style="margin:6px 0 0">Non serve buttarli: mettili sotto, o con una sciarpa o un colletto nei tuoi colori.</p>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-sq="palette">Rifai il test</button></div></div>`; }
+  if(m.card==='body'){ const b=styProfile().body; if(!b) return ''; return `<div class="sty-card"><ul class="why">${styBodyRules(b).map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="row" style="margin-top:10px"><button class="btn sm" data-sq="body">Rispondi di nuovo</button><button class="btn sm accent" data-ask="Proponimi un outfit che valorizzi le mie proporzioni">Un outfit per me</button></div></div>`; }
+  if(m.card==='rate' && m.rate){ const r=m.rate;
+    return `<div class="sty-card sty-rate"><div class="sty-rate-h"><b class="sty-score num">${r.score}<small>/10</small></b><div class="sty-bars">${Object.entries(r.crit).map(([k,v])=>`<div class="sty-bar"><span>${k}</span><i><b style="width:${v*20}%"></b></i></div>`).join('')}</div></div>
+      ${r.good.length?`<ul class="why">${r.good.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+      ${r.fix?`<div class="sty-fix"><span class="eyebrow">Un ritocco</span><p style="margin:4px 0 0">${esc(r.fix.text)}</p>${r.fix.id?`<div class="sty-minis">${styMiniItem(r.fix.id)}</div>`:''}</div>`:''}
+      ${r.worn.length>=2?`<div class="row" style="margin-top:10px"><button class="btn sm accent" data-rwear="${i}">${ico('check')}Segnalo come outfit di oggi</button><span class="small muted">${r.worn.length} capi riconosciuti</span></div>`:''}</div>`; }
+  if(m.card==='buy' && m.buy){ const {cand,res}=m.buy;
+    return `<div class="sty-card sty-buy"><div class="sty-buy-h"><span class="sty-verdict ${res.cls}">${esc(res.verdict)}</span><span class="small muted">${esc(cand.name||'')}${cand.price?' · '+money(cand.price):''}</span></div>
+      <ul class="why">${res.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+      ${res.partners.length?`<span class="eyebrow">Starebbe bene con</span><div class="sty-minis">${res.partners.map(styMiniItem).join('')}</div>`:''}
+      ${res.dups.length?`<span class="eyebrow">Simili che hai già</span><div class="sty-minis">${res.dups.slice(0,4).map(styMiniItem).join('')}</div>`:''}
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-bwish="${i}">${ico('heart')}Nella wishlist</button><button class="btn sm" data-bbuy="${i}">${ico('plus')}L'ho comprato</button></div></div>`; }
+  if(m.card==='column' && m.col){ const c=m.col, st=c.st||{};
+    return `<article class="sty-col"><span class="eyebrow">La rubrica di ${DARIO} · ${esc(fmtDate(st.from))} – ${esc(fmtDate(st.to))}</span><h3>${esc(c.title)}</h3><p>${styFmt(c.body)}</p>
+      ${st.best&&st.best.ids.every(id=>S.items[id])?`<div class="sty-col-best"><span class="eyebrow">Il look della settimana</span><button type="button" class="sty-out-img" data-cbest="${i}">${collage(st.best.ids)}</button></div>`:''}
+      ${st.forgotten&&S.items[st.forgotten]?`<div class="row" style="margin-top:10px"><button class="btn sm accent" data-ask="Proponimi un outfit con ${esc(S.items[st.forgotten].name)}">Un outfit con «${esc(S.items[st.forgotten].name)}»</button></div>`:''}</article>`; }
+  return '';
+}
+function styMsgHTML(m, i){
+  if(m.role==='me') return `<div class="sty-msg me">${m.thumb?`<img class="sty-thumb" src="${m.thumb}" alt="">`:''}<div class="sty-bub">${styFmt(m.text)}</div></div>`;
+  const today=todayStr(); const future=m.date && m.date>today;
+  const outs=(m.outfits||[]).map(o=>styOutfitG(o,m)).filter(Boolean);
+  const ACTL={palette:'Scopri i tuoi colori', body:'Le tue proporzioni', rate:'Dai un voto al tuo look', buy:'Vale l\'acquisto?', column:'Leggi la rubrica'};
+  return `<div class="sty-msg st">${darioAvatar()}<div class="sty-bub">
+    ${m.text?styFmt(m.text):''}
+    ${outs.length?`<div class="sty-outs">${outs.map((g,k)=>`<article class="sty-out"><button type="button" class="sty-out-img" data-so="view" data-mi="${i}" data-oi="${k}" aria-label="Guarda l'outfit">${collage(g.ids)}</button><div class="sty-out-b"><div class="sty-out-h"><b>${esc(g.arch[1])}</b><span class="stars small" title="Il voto del motore dell'app">${starsFor(g.score)}</span></div>${g.why[0]?`<p class="small muted">${esc(g.why[0])}</p>`:''}
+      <div class="row">${future?`<button class="btn sm accent" data-so="plan" data-mi="${i}" data-oi="${k}">${ico('calendar')}Per ${esc(styDayLabel(m.date))}</button>`:`<button class="btn sm accent" data-so="wear" data-mi="${i}" data-oi="${k}">${ico('check')}Lo indosso oggi</button>`}<button class="btn sm" data-so="save" data-mi="${i}" data-oi="${k}">Salva</button><button class="btn sm ghost" data-so="try" data-mi="${i}" data-oi="${k}">Provalo addosso</button></div></div></article>`).join('')}</div>`:''}
+    ${(m.outfits||[]).length && !outs.length?'<p class="small muted">(Alcuni capi di queste proposte non sono più nel tuo armadio.)</p>':''}
+    ${m.missing?`<div class="sty-miss"><span class="eyebrow">Ti manca</span><p style="margin:2px 0 0"><b>${esc(m.missing.name)}</b>${m.missing.why?' · '+esc(m.missing.why):''}</p></div>`:''}
+    ${m.card?styCardHTML(m,i):''}
+    ${(()=>{ const acts=[...new Set([...(m.actions||[]), ...(m.action&&!m.card?[m.action]:[])])]; const nav=(m.nav||[]).filter(k=>DARIO_NAV[k]&&!(k==='gemini'&&GEMINI.on())); return acts.length||nav.length?`<div class="row sty-btns">${acts.map(a=>`<button class="btn sm accent" data-sq="${a}">${esc(ACTL[a]||'Vai')}</button>`).join('')}${nav.map(k=>`<button class="btn sm" data-nav="${k}">${esc(DARIO_NAV[k][0])} →</button>`).join('')}</div>`:''; })()}
+    ${m.remembered?`<p class="sty-mem small">${ico('check')}Me lo ricordo: ${esc(m.remembered)}</p>`:''}
+  </div></div>`;
+}
+function styWelcomeHTML(){
+  const n=activeItems().length; const P=styPalette();
+  return `<div class="sty-msg st">${darioAvatar()}<div class="sty-bub"><p>Ciao, sono <b>${DARIO}</b>! Sono il tuo stilista e conosco quest'app come le mie tasche. Lavoro solo con quello che hai (<b class="num">${n}</b> ${n===1?'capo':'capi'}), guardo il meteo e non ti farò comprare niente che non serve.</p><p>Chiedimi un outfit (<i>«cena di lavoro giovedì, niente nero»</i>, <i>«domani con i jeans»</i>), un consiglio di stile o come si fa qualcosa nell'app (<i>«come faccio il backup?»</i>). Oppure parti da qui:</p>
+    <div class="sty-qgrid">${STY_QUICK.map(([k,ic,t,d])=>`<button type="button" class="sty-qcard" data-sq="${k}"><span class="addopt-ico">${ico(ic)}</span><b>${esc(t)}</b><span>${esc(d)}</span>${k==='palette'&&P?`<em class="pill">${esc(P.label)}</em>`:''}</button>`).join('')}</div></div></div>`;
+}
+function styThreadHTML(typing){
+  const msgs=STY.load();
+  return (msgs.length?'':styWelcomeHTML()) + msgs.map(styMsgHTML).join('') + (typing?`<div class="sty-msg st" id="sty-typing">${darioAvatar()}<div class="sty-bub"><p class="sty-dots" aria-hidden="true"><i></i><i></i><i></i></p><p class="sty-think small muted" role="status">${esc(styPick(STY_THINK))}</p></div></div>`:'');
+}
+function styProfileHTML(){
+  const p=styProfile(), P=styPalette(), b=p.body, notes=p.notes||[]; const st=P?styPaletteStats():null;
+  return `<div class="sty-prof">
+    <div class="sty-prof-s"><span class="eyebrow">I tuoi colori</span>${P?`<p style="margin:2px 0 6px"><b>${esc(P.subtype||P.label)}</b> <span class="muted small">· ${esc(P.sub)}</span></p><div class="sty-sws">${P.best.slice(0,10).map(c=>`<i class="sty-sw" style="background:${COL[c].hex}" title="${esc(COL[c].label)}"></i>`).join('')}</div>${st&&st.near?`<p class="small muted" style="margin:6px 0 0">${st.pct}% dei capi vicino al viso sono nei tuoi colori</p>`:''}`:`<p class="small muted" style="margin:2px 0 6px">Non li conosco ancora.</p>`}<button class="linkbtn small" data-sq="palette">${P?'Rifai il test':'Scoprili'}</button></div>
+    <div class="sty-prof-s"><span class="eyebrow">Proporzioni</span>${b?`<p style="margin:2px 0 4px"><b>${esc(STY_FORMA_LABEL[b.forma])}</b></p><p class="small muted" style="margin:0 0 4px">${esc(styBodyRules(b)[0]||'')}</p>`:`<p class="small muted" style="margin:2px 0 6px">4 domande, nessuna foto.</p>`}<button class="linkbtn small" data-sq="body">${b?'Rispondi di nuovo':'Inizia'}</button></div>
+    <div class="sty-prof-s"><span class="eyebrow">Cose che ricordo di te</span>${notes.length?`<ul class="sty-notes">${notes.map((n,k)=>`<li><span>${esc(n)}</span><button type="button" class="linkbtn" data-unnote="${k}" aria-label="Dimentica">×</button></li>`).join('')}</ul>`:`<p class="small muted" style="margin:2px 0 0">${GEMINI.on()?'Dimmi cosa ami o cosa non metteresti mai: me lo ricordo.':'Con Gemini attivo mi ricordo le tue preferenze (es. «non metto mai il giallo»).'}</p>`}</div>
+    <div class="sty-prof-s"><span class="eyebrow">Come rispondo</span><p class="small" style="margin:2px 0 6px">${GEMINI.on()?'Con Gemini: parliamo davvero, di stile e dell\'app. Gli outfit li faccio solo con i tuoi capi e passano anche dal motore dell\'app.':'Senza AI, anche offline: capisco outfit («domani con i jeans», «niente nero») e le domande più comuni sull\'app.'}</p>${GEMINI.on()?'':'<button class="linkbtn small" data-sty="gem">Attiva Gemini per parlare davvero</button>'}</div>
+    <div class="sty-prof-s"><span class="eyebrow">Capi disponibili</span><p class="small" style="margin:2px 0 6px">Uso <b class="num">${availItems().length}</b> capi su <b class="num">${activeItems().length}</b>: quelli in lavatrice o prestati li lascio fuori.</p><button class="linkbtn small" data-sty="avail">Cambia i capi disponibili</button></div>
+    ${STY.load().length?'<button class="btn sm ghost" data-sty="clear" type="button">Nuova conversazione</button>':''}
+  </div>`;
+}
+function styChatHTML(){
+  return `<div class="sty"><div class="sty-main"><div class="sty-thread" id="sty-thread" aria-live="polite">${styThreadHTML(STY.busy)}</div>
+    <div class="sty-comp"><div class="sty-quick" role="list">${STY_QUICK.map(([k,ic,t])=>`<button type="button" class="chip" data-sq="${k}" role="listitem">${esc(t)}</button>`).join('')}<button type="button" class="chip sty-mob" data-sq="profile">Il tuo profilo</button></div>
+      ${GEMINI.on()?'':`<p class="sty-aioff small">Sto rispondendo <b>senza AI</b>: capisco outfit e domande comuni sull'app. <button type="button" class="linkbtn" data-sty="gem">Attiva Gemini</button> per parlare davvero con me.</p>`}<form class="sty-form" id="sty-f"><textarea class="input" id="sty-in" rows="1" placeholder="Scrivi a ${DARIO}…" aria-label="Scrivi a ${DARIO}" ${STY.busy?'disabled':''}></textarea><button type="button" class="btn icon" id="sty-cam" aria-label="Foto: voto al look o vale l'acquisto">${ico('camera')}</button><button class="btn accent" id="sty-send" aria-label="Invia" ${STY.busy?'disabled':''}>Invia</button></form></div></div>
+    <aside class="sty-side">${styProfileHTML()}</aside></div>`;
+}
+/* ridisegna solo la conversazione (il campo di testo resta com'è) */
+function styPaint(typing){
+  const th=document.getElementById('sty-thread'); if(!th){ if(currentView()==='vestimi') render(); return; }
+  th.innerHTML=styThreadHTML(typing??STY.busy);
+  const side=document.querySelector('.sty-side'); if(side) side.innerHTML=styProfileHTML();
+  const inp=document.getElementById('sty-in'), snd=document.getElementById('sty-send'); if(inp) inp.disabled=STY.busy; if(snd) snd.disabled=STY.busy;
+  const last=th.lastElementChild; if(last && STY.load().length) requestAnimationFrame(()=>{ const r=last.getBoundingClientRect(); const comp=document.querySelector('.sty-comp'); const lim=(comp?comp.getBoundingClientRect().top:window.innerHeight)-12; if(r.top>lim-80 || r.bottom>lim) window.scrollBy({top:Math.min(r.top-90, r.bottom-lim), behavior:'smooth'}); });
+}
+function openStyProfileModal(){ const m=openModal(`<h3>Il tuo profilo di stile</h3>${styProfileHTML()}`); m.addEventListener('click',e=>{ if(e.target.closest('[data-sq],[data-sty]')) closeModal(m); }); bindStyActions(m); }
+function bindStyActions(root){
+  root.addEventListener('click', e=>{
+    const q=e.target.closest('[data-sq]'); if(q){ e.preventDefault(); if(STY.busy) return; styQuick(q.dataset.sq); return; }
+    const a=e.target.closest('[data-ask]'); if(a){ stySend(a.dataset.ask); return; }
+    const nv=e.target.closest('[data-nav]'); if(nv){ darioNavGo(nv.dataset.nav); return; }
+    const s=e.target.closest('[data-sty]'); if(s){ if(s.dataset.sty==='avail'){ UI.dress.availOk=false; UI.dress.availAsk=true; render(); window.scrollTo({top:0}); return; } if(s.dataset.sty==='clear'){ STY.clear(); styPaint(); } else if(s.dataset.sty==='gem') geminiSetup('Con Gemini lo stilista capisce qualunque richiesta, legge le foto e si ricorda i tuoi gusti.', ()=>render()); return; }
+    const un=e.target.closest('[data-unnote]'); if(un){ const n=(styProfile().notes||[]).slice(); n.splice(+un.dataset.unnote,1); stySetProfile({notes:n}); const pm=un.closest('.modal'); styPaint(); if(pm){ const pr=pm.querySelector('.sty-prof'); if(pr) pr.outerHTML=styProfileHTML(); } toast('Dimenticato'); return; }
+    const ii=e.target.closest('[data-iid]'); if(ii && ii.closest('.sty-minis')){ openItem(ii.dataset.iid); return; }
+    const so=e.target.closest('[data-so]'); if(so){ const m=STY.load()[+so.dataset.mi]; if(!m) return; const outs=(m.outfits||[]).map(o=>styOutfitG(o,m)).filter(Boolean); const g=outs[+so.dataset.oi]; if(!g) return; const k=so.dataset.so;
+      if(k==='view'){ openOutfitPreview(g); return; }
+      if(k==='try'){ openTryOn(g.ids, g.arch[1]); return; }
+      if(isDemo()){ toast('Nella prova non si salva: aggiungi i tuoi capi'); return; }
+      const o={id:uid(), name:g.arch[1]+' · '+autoOutfitName(g.ids), items:g.ids, occasion:'', seasons:[m.season||currentSeason()], fav:false, created:Date.now()};
+      Store.put('outfit',o);
+      if(k==='wear'){ logOutfit(todayStr(),o); toast('Registrato per oggi e salvato tra gli outfit'); }
+      else if(k==='plan'){ logOutfit(m.date,o); toast('Pianificato per '+fmtDate(m.date)); }
+      else toast('Salvato tra gli outfit');
+      return; }
+    const rw=e.target.closest('[data-rwear]'); if(rw){ const m=STY.load()[+rw.dataset.rwear]; if(!m||!m.rate) return; if(isDemo()){ toast('Nella prova non si salva'); return; } wearItemsOn(todayStr(), m.rate.worn.filter(id=>S.items[id])); toast('Segnato nel calendario di oggi'); return; }
+    const cb=e.target.closest('[data-cbest]'); if(cb){ const m=STY.load()[+cb.dataset.cbest]; const b=m&&m.col&&m.col.st.best; if(b){ const g=styOutfitG({ids:b.ids,title:'Il look della settimana',why:''},{season:currentSeason(parseYmd(b.date))}); if(g) openOutfitPreview(g); } return; }
+    const bw=e.target.closest('[data-bwish]'); if(bw){ const m=STY.load()[+bw.dataset.bwish]; if(!m||!m.buy) return; const c=m.buy.cand;
+      if(isDemo()) exitDemo(true);
+      const w={id:uid(), kind:'wish', name:c.name||'Capo da valutare', cat:c.cat, type:c.type||'', fit:'', colors:(c.colors||[]).slice(), brand:c.brand||'', price:c.price||'', url:'', priority:2, notes:m.buy.res.reasons.slice(0,2).join('. ')+'.', img:null, created:Date.now()};
+      Store.put('wish',w); toast(`“${w.name}” aggiunto alla wishlist`); return; }
+    const bb=e.target.closest('[data-bbuy]'); if(bb){ const m=STY.load()[+bb.dataset.bbuy]; if(!m||!m.buy) return; const c=m.buy.cand;
+      if(isDemo()) exitDemo(true);
+      openItemForm(null, null, {name:c.name||'', cat:c.cat, type:c.type||'', colors:(c.colors||[]).slice(), pattern:c.pattern||'', material:c.material||'', brand:c.brand||'', price:c.price||'', bought:todayStr()}); return; }
+  });
+}
+/* ---------- Riquadro dello stilista nella Home ---------- */
+function styHomeHTML(){
+  const n=STY.load().length; const P=styPalette();
+  return `<section class="home-card home-sty o-sty"><div class="home-sty-h">${darioAvatar()}<div class="grow"><h3>${DARIO}</h3><p class="muted small">Il tuo stilista: chiedigli un outfit, un consiglio o come si usa l'app.</p></div>${n?'<a href="#vestimi" data-sty-mode="chiedi" class="linkbtn small">Continua la conversazione</a>':''}</div>
+    <form class="sty-form" id="hs-f"><textarea class="input" id="hs-in" rows="1" placeholder="Scrivi a ${DARIO}…" aria-label="Scrivi a ${DARIO}"></textarea><button type="button" class="btn icon" id="hs-cam" aria-label="Foto: voto al look, vale l'acquisto, i tuoi colori">${ico('camera')}</button><button class="btn accent">Invia</button></form>
+    <div class="sty-quick">${STY_QUICK.filter(q=>q[0]!=='today').map(([k,ic,t])=>`<button type="button" class="chip" data-hsq="${k}">${ico(ic)}${esc(t)}${k==='palette'&&P?` · ${esc(P.label)}`:''}</button>`).join('')}</div></section>`;
+}
+/* dalla Home: apro la pagina dello stilista e poi faccio la cosa (nello stesso tocco, così le foto si possono scegliere) */
+function styGo(fn){ UI.dress.mode='chiedi'; if(location.hash!=='#vestimi') location.hash='vestimi'; render(); window.scrollTo({top:0}); fn&&fn(); }
+function styPhotoMenu(go){
+  const m=openModal(`<h3>Una foto per lo stilista</h3><div class="addsheet"><button type="button" class="addopt" data-c="rate"><span class="addopt-ico">${ico('camera')}</span><span class="addopt-txt"><b>Voto al look</b><span>Una foto allo specchio, dalla testa ai piedi.</span></span></button><button type="button" class="addopt" data-c="buy"><span class="addopt-ico">${ico('tagp')}</span><span class="addopt-txt"><b>Vale l'acquisto?</b><span>La foto o lo screenshot di un capo che vorresti comprare.</span></span></button><button type="button" class="addopt" data-c="palette"><span class="addopt-ico">${ico('eye')}</span><span class="addopt-txt"><b>I miei colori</b><span>Un selfie con la luce del giorno.</span></span></button></div>`);
+  $$('[data-c]',m).forEach(b=>b.onclick=()=>{ closeModal(m); go(b.dataset.c); });
+}
+function bindStyHome(v){
+  const f=v.querySelector('#hs-f'); if(!f) return; const inp=f.querySelector('#hs-in');
+  inp.addEventListener('input',()=>{ inp.style.height='auto'; inp.style.height=Math.min(140,inp.scrollHeight)+'px'; });
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); f.requestSubmit(); } });
+  f.onsubmit=e=>{ e.preventDefault(); const t=inp.value.trim(); if(!t){ inp.focus(); return; } if(STY.busy){ styGo(); return; } styGo(()=>stySend(t)); };
+  v.querySelector('#hs-cam').onclick=()=>styPhotoMenu(k=>styGo(()=>styQuick(k)));
+  v.querySelectorAll('[data-hsq]').forEach(b=>b.onclick=()=>{ const k=b.dataset.hsq; styGo(()=>{ if(!STY.busy) styQuick(k); }); });
+}
+
+function bindStyChat(v){
+  const f=$('#sty-f',v); if(!f) return; const inp=$('#sty-in',v);
+  const grow=()=>{ inp.style.height='auto'; inp.style.height=Math.min(160,inp.scrollHeight)+'px'; };
+  inp.addEventListener('input',grow);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); f.requestSubmit(); } });
+  f.onsubmit=e=>{ e.preventDefault(); const t=inp.value.trim(); if(!t||STY.busy) return; inp.value=''; grow(); stySend(t); };
+  $('#sty-cam',v).onclick=()=>styPhotoMenu(k=>styQuick(k));
+  bindStyActions($('.sty',v));
+}
+</script>
+<script>
+"use strict";
+/* ================= DARIO =================
+   L'assistente dell'app (come Leo in Acloset): una vera conversazione con Gemini, con la risposta che si scrive
+   mentre arriva. Conosce l'app (guida qui sotto), i tuoi dati e il tuo armadio, e fa da stilista.
+   Senza Gemini risponde lo stesso: domande frequenti sull'app, numeri del tuo armadio e outfit dal motore dell'app. */
+
+const DARIO = 'Dario';
+
+/* ---------- Guida all'app (quello che Dario sa) ---------- */
+const APP_GUIDE = `STRUTTURA
+- Menu: Home, Guardaroba, + (Aggiungi), Outfit, Wishlist. Sul computer il menu è in alto con il pulsante "Aggiungi" a destra; sul telefono è in basso con il + rotondo al centro. Le Impostazioni sono l'icona con i cursori in alto a destra.
+
+HOME
+- Meteo del giorno: la prima volta "Usa la mia posizione" oppure "Scegli la città"; per cambiarla tocca "cambia" accanto al nome della città. Serve internet.
+- L'outfit di oggi, pensato per il meteo: "Lo indosso oggi" lo segna nel calendario; "Un'altra proposta" ne mostra un altro; tocca il collage per vederlo in grande.
+- Il riquadro di Dario: scrivi una domanda o tocca un'azione rapida.
+- La tua settimana: tocca un giorno per segnare o vedere cosa hai indossato.
+- Idee per te: outfit con il capo nuovo, con un capo che non metti da tanto ("Riscopri"), con un preferito. "Tutte le proposte" apre le proposte dello stilista.
+- In breve: numero di capi, outfit salvati, percentuale di capi messi negli ultimi 30 giorni e "Ti manca" (un consiglio da Wishlist → Come completare il tuo armadio).
+- Sul computer la Home è su due colonne.
+
+AGGIUNGERE CAPI (pulsante + o "Aggiungi")
+- Foto di un capo: scatti o scegli una foto e lo sfondo viene tolto da solo (ritaglio preciso con l'AI, sul dispositivo; la prima volta scarica il modello). Ci sono "Ritaglia foto" per inquadrare solo il capo e il ritocco a mano. Sul computer si può incollare un'immagine con Ctrl+V.
+- Più foto insieme: scegli tante foto, una scheda per ogni capo.
+- Più capi in una foto (con Gemini): un outfit indossato o capi stesi sul letto; li trova e li separa.
+- Da un link del negozio (con Gemini): incolli il link del prodotto e legge nome, marca, prezzo, colori e foto.
+- Dai tuoi ordini online (con Gemini): screenshot dello storico ordini o delle email di conferma (Zara, Shein, Amazon…).
+- Su Android, con l'app installata: "Condividi" una foto o un link da un'altra app verso Diario dell'Armadio.
+- Nella scheda del capo, sopra i campi, c'è "Riconosci automaticamente": compila categoria, tipo, colori, fantasia, materiale, vestibilità, stagioni, eleganza, occasioni e la marca se si vede il logo. Usa un modello moda sul dispositivo (circa 94 MB, scaricato la prima volta, poi funziona anche offline) e Gemini se è attivo. I campi suggeriti sono evidenziati e si correggono a mano; "Annulla suggerimenti" rimette tutto com'era. Si può sempre compilare tutto a mano.
+- "Foto da negozio": rifà la foto del capo come in un catalogo (con Gemini), oppure prepara foto e testo da mandare a ChatGPT o Gemini.
+- Campi del capo: nome (automatico da tipo e colore), categoria e tipo, vestibilità, colori (con "+ Altro" per tutte le tonalità e i colori personalizzati), fantasia, materiale, marca, taglia, prezzo, data d'acquisto, stagioni, occasioni, "Quanto lo usi" (spesso, qualche volta, mai), preferito, note.
+
+GUARDAROBA
+- Capi: filtri per categoria (tocca di nuovo la categoria selezionata per vederli tutti), tipo, vestibilità, uso; ricerca e ordinamento; selezione di più capi per archiviarli o eliminarli.
+- Scheda del capo: modifica, "Abbinalo" (proposte costruite intorno a quel capo), "Provalo addosso", archivia, elimina.
+- Statistiche: i più indossati, gli acquisti più ripagati (costo per uscita = prezzo diviso volte indossato), dimenticati nell'armadio (mai indossati o fermi da oltre 60 giorni), capi per categoria, la tua palette di colori, giorni registrati per mese.
+
+OUTFIT
+- Outfit: i look salvati; "Nuovo outfit" per comporne uno a mano; "Proposte dello stilista".
+- Valigia: liste per i viaggi con destinazione e date; aggiungi capi e outfit dall'armadio e spunti quello che hai già messo in valigia.
+- Calendario: cosa hai indossato ogni giorno e cosa hai pianificato; tocca un giorno per aggiungere capi o un outfit, una nota o un selfie.
+- Lo stilista, scheda "Proposte": prima scegli i capi disponibili (togli quelli in lavatrice, prestati o in valigia; la scelta viene ricordata), poi vedi le proposte filtrate per stagione, stile, occasione e precedenza (es. ai capi che usi poco). Per ogni proposta: Lo indosso oggi, Pianifica, Salva, Ritocca, Provalo addosso, ispirazione su Pinterest.
+- Scheda "Mescola a caso": blocca i capi che ti piacciono e mescola il resto.
+- Provalo addosso: vedi l'outfit con i capi separati e prepari una foto realistica con l'AI (Gemini o ChatGPT).
+
+WISHLIST
+- I miei desideri: i capi che vorresti comprare, con prezzo, link e priorità; per ognuno l'app dice quanti capi simili hai già e con quanti si abbina. Il pulsante "Desiderio" permette anche di aggiungerlo "Da un link".
+- Come completare il tuo armadio: studia i tuoi capi e i tuoi gusti e propone i capi chiave che ti mancano, con quanti outfit nuovi permettono; "Crea le foto realistiche" (con Gemini); ogni consiglio si aggiunge alla wishlist o si nasconde.
+
+DARIO (tu)
+- Pagina con la chat, dalla Home (riquadro di Dario) o da Outfit → Proposte dello stilista → scheda "Dario".
+- Funzioni: outfit chiesti a parole (giorno, occasione, umore, "con i jeans", "niente nero"); "I miei colori" (armocromia con un selfie o con 5 domande); "Le mie proporzioni" (4 domande, nessuna foto); "Voto al look" (foto allo specchio, voto su 10 e un ritocco); "Vale l'acquisto?" (foto o descrizione di un capo: quanti outfit nuovi, doppioni, colori, costo per uscita); "La rubrica" della settimana.
+- Il profilo di stile è a lato (sul telefono "Il tuo profilo"): colori, proporzioni, preferenze ricordate (si cancellano con la ×), capi disponibili, "Nuova conversazione".
+- Senza Gemini Dario risponde con il motore dell'app (anche offline); con Gemini conversa davvero.
+
+IMPOSTAZIONI (icona in alto a destra)
+- Account e dati: "Accedi con Google" per avere capi, outfit, calendario, viaggi, wishlist e foto allineati tra telefono e computer (in una cartella privata del tuo Google Drive che vede solo l'app); "Rimani connesso"; "Esci dall'account". Senza account i dati restano solo in quel browser su quel dispositivo.
+- Backup: "Esporta backup" salva un file .json con tutto, foto comprese; "Importa backup" lo ricarica, anche su un altro dispositivo.
+- Aggiornamenti: quando esce una versione nuova compare un avviso; si aggiorna con "Aggiorna ora".
+- App sul telefono e sul computer: "Installa l'app" (dalla versione sul sito): si apre a schermo intero e funziona anche senza internet.
+- Aspetto: tema Automatico, Chiaro o Scuro; "Stile dell'app": uomo, donna o neutro (cambia tipi di capi e proposte).
+- Valuta.
+- Prova: "Guarda l'esempio" apre un armadio dimostrativo; "Esci dalla prova". Nella prova non si salva niente.
+- Riconoscimento automatico: il modello sul dispositivo e "Analisi avanzata con Gemini (facoltativa)": "Crea la tua chiave" (gratis su aistudio.google.com/apikey: "Create API key", poi copia; inizia con AIza o AQ.), "Salva e prova la chiave", "Togli la chiave". La chiave resta solo su quel dispositivo e browser: va inserita su ciascuno. Il piano gratuito ha limiti giornalieri.
+- Ritaglio preciso (AI): "Verifica il ritaglio preciso".
+- Versione con le novità e lo storico scaricabile; Zona pericolosa: "Cancella tutto".
+- L'informativa sulla privacy è in Impostazioni → Account e nella schermata di accesso.
+
+PROBLEMI COMUNI
+- Niente meteo: concedi la posizione o scegli la città, e controlla di essere online.
+- Gemini dice che la chiave non è valida: ricopiala tutta; le chiavi nuove che iniziano con "AQ." a volte funzionano dopo qualche minuto; "limite raggiunto" (429) vuol dire riprovare più tardi.
+- I capi non compaiono sull'altro dispositivo: accedi con lo stesso account Google su entrambi, oppure usa Esporta/Importa backup.
+- Ritaglio imperfetto: "Ritaglia foto" per inquadrare meglio, ritocco a mano, oppure "Foto da negozio".
+- Poche proposte: aggiungi capi adatti alla stagione, controlla stagioni e occasioni nelle schede dei capi e i capi disponibili.
+- L'app installata non si aggiorna: Impostazioni → Aggiornamenti → "Aggiorna ora".`;
+
+/* ---------- I numeri del tuo armadio ---------- */
+function darioStats(){
+  const act=activeItems(), W=wearIndex(), t=todayStr(); const N=i=>i.name;
+  const byCat=CATS.map(c=>[c.short||c.label, act.filter(i=>i.cat===c.id).length]).filter(x=>x[1]);
+  const priced=act.filter(i=>num(i.price)>0); const spent=priced.reduce((a,i)=>a+num(i.price),0);
+  const worn=act.filter(i=>(W[i.id]||{}).count).sort((a,b)=>W[b.id].count-W[a.id].count);
+  const never=act.filter(i=>!(W[i.id]||{}).count);
+  const still=act.filter(i=>{ const w=W[i.id]; return w&&w.last&&daysBetween(w.last,t)>60; });
+  const best=act.map(i=>[i,cpw(i,W[i.id])]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);
+  const days=Object.values(S.logs).filter(l=>(l.items||[]).length); const last30=days.filter(l=>l.date<=t && daysBetween(l.date,t)<=30).length;
+  const planned=days.filter(l=>l.date>t).sort((a,b)=>a.date<b.date?-1:1);
+  const wish=Object.values(S.wish); const wishTot=wish.reduce((a,w)=>a+(num(w.price)||0),0);
+  const trips=Object.values(S.trips||{}).sort((a,b)=>(a.start||'')<(b.start||'')?-1:1);
+  const arch=Object.values(S.items).filter(i=>(i.status||'attivo')!=='attivo').length;
+  return [
+    `Capi attivi: ${act.length}${arch?` (più ${arch} archiviati)`:''}. Per categoria: ${byCat.map(x=>x[0]+' '+x[1]).join(', ')||'nessuno'}.`,
+    `Speso in tutto (capi con prezzo, ${priced.length} su ${act.length}): ${money(spent)}.`,
+    `Più indossati: ${worn.slice(0,5).map(i=>N(i)+' ('+W[i.id].count+' volte)').join(', ')||'nessuno'}.`,
+    `Mai indossati: ${never.length}${never.length?' (es. '+never.slice(0,5).map(N).join(', ')+')':''}. Fermi da oltre 60 giorni: ${still.length}.`,
+    `Costo per uscita più basso: ${best.slice(0,3).map(([i,c])=>N(i)+' '+money(c)).join(', ')||'non calcolabile'}.`,
+    `Outfit salvati: ${Object.keys(S.outfits).length}. Giorni registrati nel calendario: ${days.filter(l=>l.date<=t).length} (negli ultimi 30 giorni: ${last30}). Pianificati: ${planned.map(l=>l.date).join(', ')||'nessuno'}.`,
+    `Wishlist: ${wish.length} desideri${wishTot?' per '+money(wishTot):''}${wish.length?' ('+wish.slice(0,6).map(w=>w.name).join(', ')+')':''}.`,
+    `Valigie: ${trips.map(x=>x.name+(x.start?' dal '+x.start:'')).join(', ')||'nessuna'}.`,
+    `Account Google: ${typeof GSYNC!=='undefined'&&GSYNC.profile&&GSYNC.profile()?'collegato':'non collegato (dati solo su questo dispositivo)'}. Modalità prova: ${isDemo()?'sì (armadio di esempio)':'no'}. Gemini: ${GEMINI.on()?'attivo':'non attivo'}. Versione app: ${APP_VERSION}.`
+  ].join('\n');
+}
+
+/* ---------- Gemini in streaming: il testo arriva un pezzo alla volta ---------- */
+GEMINI.stream = async function(body, onText, timeout=120000){
+  const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),timeout);
+  const go=async m=>{ const r=await fetch(this.BASE+'models/'+m+':streamGenerateContent?alt=sse',{method:'POST',headers:{'x-goog-api-key':this.key(),'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+    if(!r.ok){ let j=null; try{ j=await r.json(); }catch(e){} const err=new Error((j&&j.error&&j.error.message)||('HTTP '+r.status)); err.status=r.status; err.reason=j&&j.error&&((j.error.details||[]).map(d=>d.reason).filter(Boolean)[0]||j.error.status); throw err; }
+    return r; };
+  try{
+    let r; try{ r=await go(this.model()); }catch(e){ if(e.status===404){ lsSet('armadio-gemini-model-auto',''); const m=await this.pickModel(); if(!m) throw e; r=await go(m); } else throw e; }
+    let full='', buf='';
+    const eat=line=>{ line=line.trim(); if(!line.startsWith('data:')) return; try{ const j=JSON.parse(line.slice(5)); const d=(((j.candidates||[])[0]||{}).content?.parts||[]).map(x=>x.thought?'':(x.text||'')).join(''); if(d){ full+=d; onText(full); } }catch(e){} };
+    if(r.body && r.body.getReader){ const rd=r.body.getReader(), dec=new TextDecoder();
+      for(;;){ const {done,value}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true}); let i; while((i=buf.indexOf('\n'))>=0){ eat(buf.slice(0,i)); buf=buf.slice(i+1); } }
+      if(buf) eat(buf); }
+    else (await r.text()).split('\n').forEach(eat);
+    if(!full.trim()) throw new Error('risposta vuota');
+    return full;
+  } finally{ clearTimeout(tm); }
+};
+
+/* ---------- Comandi nel testo di Dario: [[outfit|…]], [[vai|…]], [[azione|…]], [[ricorda|…]], [[giorno|…]], [[manca|…]] ---------- */
+const DARIO_NAV = {home:['Apri la Home','#home'], armadio:['Apri il Guardaroba','#armadio'], aggiungi:['Aggiungi un capo','add'], outfit:['Apri Outfit','#outfit'], proposte:['Proposte dello stilista','stilista'], mescola:['Mescola a caso','caso'], valigia:['Apri Valigia','#valigie'], calendario:['Apri il Calendario','#calendario'], statistiche:['Apri le Statistiche','#statistiche'], wishlist:['Apri la Wishlist','#wishlist'], completa:['Come completare il tuo armadio','completa'], impostazioni:['Apri le Impostazioni','#impostazioni'], gemini:['Attiva Gemini','gem'], backup:['Vai al Backup','#impostazioni']};
+const DARIO_ACT = {colori:'palette', proporzioni:'body', voto:'rate', acquisto:'buy', rubrica:'column'};
+function darioClean(raw, live){
+  let t=String(raw||'').replace(/\[\[[^\]]*\]\]/g,'');
+  if(live) t=t.replace(/\[\[[^\]]*$/,'').replace(/\[$/,'');
+  return t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function darioParse(raw){
+  const r={text:darioClean(raw), outfits:[], nav:[], actions:[], remember:[], date:null, missing:null};
+  const act=new Set(activeItems().map(i=>i.id)), U=unavailSet();
+  for(const m of String(raw||'').matchAll(/\[\[([^\]]*)\]\]/g)){
+    const p=m[1].split('|').map(x=>x.trim()); const k=styNorm(p[0]);
+    if(k==='outfit' && r.outfits.length<3){ const ids=sortByCat([...new Set((p[2]||'').split(/[,\s]+/).map(String).filter(id=>act.has(id)&&!U.has(id)))]); if(ids.length>=2) r.outfits.push({title:(p[1]||'').slice(0,50), ids, why:(p[3]||'').slice(0,200)}); }
+    else if(k==='vai'){ const s=styNorm(p[1]); if(DARIO_NAV[s] && !r.nav.includes(s)) r.nav.push(s); }
+    else if(k==='azione'){ const a=DARIO_ACT[styNorm(p[1])]; if(a && !r.actions.includes(a)) r.actions.push(a); }
+    else if(k==='ricorda' && p[1]) r.remember.push(p[1].slice(0,90));
+    else if(k==='giorno' && /^\d{4}-\d{2}-\d{2}$/.test(p[1]||'') && p[1]>=todayStr()) r.date=p[1];
+    else if(k==='manca' && p[1]) r.missing={name:p[1].slice(0,60), why:(p[2]||'').slice(0,160)};
+  }
+  return r;
+}
+/* come la conversazione passata viene ripresentata a Gemini */
+function darioHistory(){
+  const msgs=STY.load().slice(-24); const out=[];
+  const add=(role,text)=>{ text=String(text||'').trim(); if(!text) return; const l=out[out.length-1]; if(l && l.role===role) l.parts[0].text+='\n\n'+text; else out.push({role, parts:[{text}]}); };
+  for(const m of msgs){
+    if(m.role==='me'){ add('user', (m.text||'')+(m.thumb?' [foto allegata]':'')); continue; }
+    let t=m.raw || [m.text||'', ...(m.outfits||[]).map(o=>`[[outfit|${o.title||''}|${o.ids.join(',')}|${o.why||''}]]`)].join('\n');
+    if(m.card==='palette'){ const P=styPalette(); t+=P?`\n(Scheda colori mostrata: ${P.subtype||P.label})`:''; }
+    if(m.card==='body'){ const b=styProfile().body; t+=b?`\n(Scheda proporzioni mostrata: ${STY_FORMA_LABEL[b.forma]})`:''; }
+    if(m.card==='rate'&&m.rate) t+=`\n(Voto al look dato: ${m.rate.score}/10${m.rate.fix?'; ritocco: '+m.rate.fix.text:''})`;
+    if(m.card==='buy'&&m.buy) t+=`\n(Valutato l'acquisto di ${m.buy.cand.name}: ${m.buy.res.verdict}; ${m.buy.res.reasons.join('; ')})`;
+    if(m.card==='column'&&m.col) t+=`\n(Rubrica della settimana: ${m.col.title}. ${m.col.body})`;
+    add('model', t);
+  }
+  while(out.length && out[0].role!=='user') out.shift();
+  return out;
+}
+async function darioSystem(){
+  const t=todayStr(); const wxT=WX.data||WX.cached(); const week=await WX.week();
+  const wxLines=(week&&week.length?week:wxT?[{date:t,min:wxT.min,max:wxT.max,rain:wxT.rain,code:wxT.dcode}]:[]).map(d=>`${d.date} (${STY_WD[parseYmd(d.date).getDay()]}): ${d.min}°–${d.max}°, pioggia ${d.rain}%${d.code!=null?', '+WX.info(d.code).label.toLowerCase():''}`).join('\n');
+  const logs=Array.from({length:7},(_,k)=>addDays(t,-k)).map(d=>S.logs[d]&&(S.logs[d].items||[]).length?`${d}: ${S.logs[d].items.map(i=>S.items[i]?S.items[i].name:'').filter(Boolean).join(', ')}`:'').filter(Boolean).join('\n');
+  return `Sei ${DARIO}, l'assistente e lo stilista personale dentro l'app "Diario dell'Armadio". Parli italiano e dai del tu, con un tono caldo, allegro e garbato, con un filo di ironia da stilista italiano: frasi naturali, mai robotiche, niente emoji a raffica (al massimo una ogni tanto). Ti chiami ${DARIO}; se ti chiedono che tecnologia usi, puoi dire che funzioni con Gemini di Google, attivato con la chiave dell'utente.
+Cosa fai:
+1) Rispondi a qualunque domanda sull'app: come si usa, dove si trova una funzione, cosa fa, problemi comuni. Usa la GUIDA qui sotto. Se una cosa non è nella guida, dillo con onestà e non inventare funzioni o pulsanti.
+2) Rispondi a domande sui dati dell'utente (capi, spese, outfit, calendario, statistiche) usando DATI e ARMADIO; fai i conti con attenzione.
+3) Fai da stilista: outfit, abbinamenti, consigli di stile, cura dei capi, dress code, armocromia.
+4) Chiacchieri di moda, ma se l'utente va molto fuori tema riportalo con garbo al suo stile e all'app.
+Come rispondi:
+- Breve se la domanda è semplice (2-4 frasi); per spiegare come si fa qualcosa usa passaggi numerati brevi. Scrivi i nomi di pulsanti e sezioni in **grassetto**.
+- Se la richiesta è ambigua fai UNA domanda di chiarimento invece di indovinare.
+- Gli outfit li proponi solo quando servono, con i comandi qui sotto, e solo con capi dell'ARMADIO.
+Comandi (ognuno su una riga a parte; l'app li trasforma in schede e pulsanti, quindi nel testo non ripetere gli id né descrivere i pulsanti):
+[[outfit|titolo breve|id1,id2,id3|perché funziona, una frase]] → un outfit completo: parte sopra + parte sotto (o un vestito) + scarpe; capospalla se fa fresco (sotto 16°) o piove. Mai capi "NON DISPONIBILE". Al massimo 3 per risposta. Rispetta meteo del giorno, occasione, colori e proporzioni del profilo, preferenze ricordate; evita di ripetere quello che ha messo negli ultimi giorni.
+[[giorno|AAAA-MM-GG]] → se gli outfit sono per un giorno diverso da oggi.
+[[vai|sezione]] → pulsante che apre una sezione: home, armadio, aggiungi, outfit, proposte, mescola, valigia, calendario, statistiche, wishlist, completa, impostazioni, backup, gemini. Usalo quando spieghi dove si trova qualcosa.
+[[azione|colori]] (oppure proporzioni, voto, acquisto, rubrica) → pulsante che avvia una tua funzione (armocromia, proporzioni, voto al look da foto, vale l'acquisto, rubrica della settimana). Le foto si caricano solo da quei pulsanti.
+[[ricorda|preferenza]] → quando l'utente ti dice un gusto o un vincolo che vale sempre ("odio il giallo", "non porto i tacchi", "lavoro in ufficio con dress code formale").
+[[manca|capo|perché]] → solo se per la richiesta manca davvero un capo.
+
+GUIDA ALL'APP (versione ${APP_VERSION})
+${APP_GUIDE}
+
+DATI
+Oggi: ${t} (${STY_WD[parseYmd(t).getDay()]}). Stile dell'app: ${G()||'neutro'}. Valuta: ${(S.settings&&S.settings.currency)||'EUR'}.
+${darioStats()}
+METEO (${(WX.loc()||{}).name||'posizione non impostata'}):
+${wxLines||'non disponibile'}
+PROFILO DI STILE:
+${styProfileText()}
+ULTIMI GIORNI INDOSSATI:
+${logs||'niente registrato'}
+ARMADIO (id | nome | tipo | colori | fantasia | materiale | vestibilità | stagioni | stile | volte indossato | prezzo | marca):
+${styWardrobeLines(true)}`;
+}
+async function darioGemini(text){
+  const sys=await darioSystem();
+  const contents=darioHistory(); const last=contents[contents.length-1];
+  if(!last || last.role!=='user') contents.push({role:'user', parts:[{text}]});
+  const body={systemInstruction:{parts:[{text:sys}]}, contents, generationConfig:{temperature:0.8, maxOutputTokens:8192}};
+  const live=t=>{ const b=document.querySelector('#sty-typing .sty-bub'); if(!b) return; const c=darioClean(t,true); if(!c) return; b.innerHTML=styFmt(c)+'<span class="sty-caret" aria-hidden="true"></span>'; b.closest('.sty-msg').classList.add('live'); darioFollow(); };
+  let raw;
+  try{ raw=await GEMINI.stream(body, live); }
+  catch(e){ if(e && e.status) throw e; const j=await GEMINI.req('models/'+GEMINI.model()+':generateContent', body, 90000); raw=(((j.candidates||[])[0]||{}).content?.parts||[]).map(p=>p.thought?'':(p.text||'')).join(''); if(!raw.trim()) throw e; }
+  const r=darioParse(raw);
+  const date=r.date||todayStr(); const wx=r.date?await styDayWeather(r.date):null;
+  const out={role:'st', by:'gemini', raw:raw.slice(0,6000), text:r.text, outfits:r.outfits, date, season:WX.season(wx)||currentSeason(parseYmd(date)), nav:r.nav, actions:r.actions, missing:r.missing};
+  if(r.remember.length){ const notes=(styProfile().notes||[]).slice(); const added=[]; for(const n of r.remember) if(!notes.some(x=>styNorm(x)===styNorm(n))){ notes.push(n); added.push(n); } if(added.length){ stySetProfile({notes:notes.slice(-12)}); out.remembered=added.join(' · '); } }
+  return out;
+}
+let _darioFollowT=0;
+function darioFollow(){ const now=Date.now(); if(now-_darioFollowT<250) return; _darioFollowT=now; const el=document.getElementById('sty-typing'); const comp=document.querySelector('.sty-comp'); if(!el) return; const r=el.getBoundingClientRect(); const lim=(comp?comp.getBoundingClientRect().top:window.innerHeight)-12; if(r.bottom>lim) window.scrollBy({top:Math.min(r.bottom-lim, r.top-90)}); }
+
+/* ---------- Senza Gemini: domande frequenti sull'app e numeri dell'armadio ---------- */
+const APP_FAQ = [
+  [/aggiung|inseri|carica|nuovo capo|mettere un capo|salvare un capo/, 'Per aggiungere un capo tocca il **+** (sul computer **Aggiungi**, in alto a destra). Puoi scegliere: **Foto di un capo**, **Più foto insieme**, **Più capi in una foto**, **Da un link del negozio** o **Dai tuoi ordini online** (queste ultime tre usano Gemini). Lo sfondo della foto lo tolgo io.', ['aggiungi']],
+  [/link|negozio online|sito del negozio|url/, 'Tocca **+** → **Da un link del negozio**, incolla il link del prodotto e leggo nome, marca, prezzo, colori e foto. Serve Gemini attivo.', ['aggiungi','gemini']],
+  [/ordin|screenshot|zara|shein|amazon|acquisti online/, 'Tocca **+** → **Dai tuoi ordini online** e scegli gli screenshot dello storico ordini o delle email di conferma: trovo i capi comprati con prezzo, taglia e data. Serve Gemini attivo.', ['aggiungi']],
+  [/piu capi|più capi|outfit indossato|sul letto|separ/, 'Con **+** → **Più capi in una foto** trovo e separo tutti i capi di una foto (un outfit indossato o capi stesi sul letto). Serve Gemini attivo.', ['aggiungi']],
+  [/condivid|share|android/, 'Su Android, con l\'app installata, da un\'altra app tocca **Condividi** e scegli **Diario dell\'Armadio**: la foto o il link arrivano qui e scegli tu cosa farne.', []],
+  [/riconosc|compila|automatic|in automatico/, 'Nella scheda del capo, sopra i campi, c\'è **Riconosci automaticamente**: compilo categoria, tipo, colori, fantasia, materiale, stagioni, occasioni e la marca se vedo il logo. I campi suggeriti sono evidenziati e li correggi quando vuoi; **Annulla suggerimenti** rimette tutto com\'era.', ['aggiungi']],
+  [/sfondo|ritagli|scontorn|contorn/, 'Lo sfondo lo tolgo da solo quando aggiungi la foto. Se il risultato non ti convince usa **Ritaglia foto** per inquadrare solo il capo, il ritocco a mano, oppure **Foto da negozio** per rifarla come in un catalogo.', []],
+  [/gemini|chiave|api key|apikey|intelligenza artificiale/, 'Gemini è facoltativo e gratuito: in **Impostazioni** → **Riconoscimento automatico** tocca **Crea la tua chiave**, su aistudio.google.com premi **Create API key**, copiala (inizia con AIza o AQ.) e incollala con **Salva e prova la chiave**. Resta solo su questo dispositivo. Con Gemini attivo posso parlare con te davvero.', ['gemini']],
+  [/modific|cambi.*capo|correggere un capo|elimin|cancell.*capo|archivi/, 'Tocca il capo nel **Guardaroba** per aprire la sua scheda: da lì lo modifichi, lo archivi o lo elimini. Per più capi insieme usa la selezione multipla nel Guardaroba.', ['armadio']],
+  [/abbinal|abbinare un capo|intorno a un capo/, 'Apri il capo nel **Guardaroba** e tocca **Abbinalo**: ti propongo outfit costruiti intorno a quel capo. Oppure scrivimi «con i jeans» o «con la camicia bianca».', ['armadio']],
+  [/calendar|segn.*indoss|registr|cosa ho messo|ho indossato/, 'Nel **Calendario** (dentro Outfit) vedi cosa hai indossato ogni giorno e cosa hai pianificato. Il modo più veloce è **Lo indosso oggi** in Home; tocca un giorno per aggiungere capi, un outfit, una nota o un selfie.', ['calendario']],
+  [/valig|viaggi|partenz/, 'In **Outfit** → **Valigia** crei una lista per ogni viaggio, con date, capi e outfit dal tuo armadio, e spunti quello che hai già messo dentro.', ['valigia']],
+  [/outfit salvat|nuovo outfit|creare un outfit|comporre/, 'In **Outfit** trovi i look salvati; **Nuovo outfit** per comporne uno a mano. Oppure chiedimelo e te lo preparo io.', ['outfit']],
+  [/propost|mescola|stilista classico/, 'In **Outfit** → **Proposte dello stilista** scegli i capi disponibili e vedi le proposte per stagione, stile e occasione; **Mescola a caso** ti fa bloccare i capi che ti piacciono e mescolare il resto.', ['proposte']],
+  [/wishlist|desider|vorrei comprare/, 'Nella **Wishlist** annoti i capi che vorresti comprare: per ognuno ti dico quanti simili hai già e con quanti si abbina. C\'è anche **Come completare il tuo armadio**, con i capi chiave che ti mancano. E prima di comprare chiedimi **Vale l\'acquisto?**', ['wishlist']],
+  [/complet.*armadio|cosa mi manca|capi che mancano/, 'In **Wishlist** → **Come completare il tuo armadio** studio i tuoi capi e i tuoi gusti e ti mostro i capi chiave che mancano, con quanti outfit nuovi ti regalano.', ['completa']],
+  [/statistic|costo per uscita|quanto uso|piu indossat|più indossat|dimenticat/, 'In **Guardaroba** → **Statistiche** trovi i più indossati, gli acquisti più ripagati (costo per uscita), i capi dimenticati, la tua palette e i giorni registrati.', ['statistiche']],
+  [/meteo|citta|città|posizione|temperatura/, 'Il meteo è in **Home**: la prima volta tocca **Usa la mia posizione** o **Scegli la città**; per cambiarla tocca **cambia** accanto alla città. Serve internet.', ['home']],
+  [/tema|scuro|dark|chiaro|aspetto/, 'In **Impostazioni** → **Aspetto** scegli il tema **Automatico**, **Chiaro** o **Scuro**.', ['impostazioni']],
+  [/uomo|donna|genere|stile dell.app/, 'In **Impostazioni** → **Aspetto** → **Stile dell\'app** scegli uomo, donna o neutro: cambiano i tipi di capi e le proposte.', ['impostazioni']],
+  [/account|google|accedi|sincronizz|telefono e computer|altro dispositivo|drive/, 'In **Impostazioni** tocca **Accedi con Google**: capi, outfit, calendario, viaggi, wishlist e foto restano allineati tra telefono e computer, in una cartella privata del tuo Google Drive. Senza account i dati restano solo su questo dispositivo.', ['impostazioni']],
+  [/backup|esport|import|salvare i dati|copia dei dati|spostare/, 'In **Impostazioni** → **Backup**: **Esporta backup** salva un file .json con tutto, foto comprese; **Importa backup** lo ricarica, anche su un altro dispositivo.', ['backup']],
+  [/install|icona|schermata home|offline|senza internet/, 'Dalla versione sul sito: **Impostazioni** → **Installa l\'app**. Si apre a schermo intero con la sua icona e funziona anche senza internet.', ['impostazioni']],
+  [/aggiorn|versione|novit/, 'Quando esce una versione nuova compare un avviso in **Impostazioni**: tocca **Aggiorna ora**. Le novità sono nella sezione **Versione**.', ['impostazioni']],
+  [/prova|esempio|demo/, 'In **Impostazioni** → **Prova** c\'è **Guarda l\'esempio**, un armadio dimostrativo; **Esci dalla prova** per tornare al tuo. Nella prova non si salva niente.', ['impostazioni']],
+  [/valuta|euro|dollar|sterlin/, 'La valuta si cambia in **Impostazioni** → **Valuta**.', ['impostazioni']],
+  [/addosso|manichino|foto realistica/, '**Provalo addosso** (dalla scheda di un capo o da una proposta) mostra l\'outfit con i capi separati e prepara una foto realistica con l\'AI, con Gemini o ChatGPT.', []],
+  [/lavatrice|disponibil|prestat/, 'Dimmi pure quali capi non hai: in **Il tuo profilo** (o nel riquadro a lato) c\'è **Cambia i capi disponibili**, e quelli in lavatrice o prestati li lascio fuori.', []],
+  [/privacy|dati personali|chi vede/, 'I tuoi dati restano sul dispositivo o, se accedi, nella cartella privata del tuo Google Drive. A Gemini mando solo quello che serve, quando lo usi. L\'informativa è in **Impostazioni** → **Account**.', ['impostazioni']],
+  [/cancella tutto|ricominciare|azzerare|resettare/, 'In **Impostazioni** → **Zona pericolosa** c\'è **Cancella tutto**: elimina capi, outfit, calendario, valigie e wishlist. Fai prima un **Esporta backup**, non si sa mai.', ['backup']],
+];
+function darioLocalAnswer(text){
+  const s=styNorm(text);
+  if(/^(ciao|salve|buongiorno|buonasera|hey|ehi)\b/.test(s) && s.length<40) return {text:`Ciao! Sono ${DARIO}. Chiedimi un outfit, un consiglio di stile o come si fa qualcosa nell'app.`};
+  if(/chi sei|come ti chiami|cosa sai fare|cosa puoi fare|aiuto\b/.test(s)) return {text:`Sono ${DARIO}, il tuo stilista e la tua guida all'app. Ti preparo outfit con i tuoi capi e il meteo, scopro i tuoi colori, do un voto al tuo look, ti dico se un capo vale l'acquisto e ti spiego come funziona qualunque cosa qui dentro. Con Gemini attivo possiamo parlare davvero di tutto.`, actions:['palette','rate']};
+  if(/^(grazie|grazie mille|perfetto|ok|va bene|top|ottimo)\b/.test(s) && s.length<30) return {text:styPick(['Figurati! Quando vuoi, sono qui.','È un piacere. Fammi sapere com\'è andata!','Prego! Il guardaroba è in buone mani.'])};
+  // numeri dell'armadio
+  const act=activeItems(), W=wearIndex();
+  if(/quanti capi|numero di capi|quante cose ho/.test(s)) return {text:`Hai **${act.length}** capi nel guardaroba${Object.values(S.items).length>act.length?`, più ${Object.values(S.items).length-act.length} archiviati`:''}.`, nav:['armadio']};
+  if(/quanto ho speso|spes[ao] in tutto|valore del(l'| mio )?armadio|quanto vale/.test(s)){ const pr=act.filter(i=>num(i.price)>0); return {text:`Sui ${pr.length} capi con il prezzo hai speso **${money(pr.reduce((a,i)=>a+num(i.price),0))}**${pr.length<act.length?` (${act.length-pr.length} capi non hanno il prezzo)`:''}.`, nav:['statistiche']}; }
+  if(/(piu|più) (indossat|mess|usat)|metto di (piu|più)|preferito/.test(s)){ const w=act.filter(i=>(W[i.id]||{}).count).sort((a,b)=>W[b.id].count-W[a.id].count)[0]; return {text:w?`Il tuo capo più indossato è **${w.name}**: ${W[w.id].count} volte. Fedeltà assoluta.`:'Non hai ancora registrato cosa indossi: comincia con **Lo indosso oggi** in Home.', nav:['statistiche']}; }
+  if(/mai (indossat|mess|usat)|non (metto|uso) mai/.test(s)){ const n=act.filter(i=>!(W[i.id]||{}).count); return {text:n.length?`Ci sono **${n.length}** capi mai indossati, per esempio: ${n.slice(0,4).map(i=>'«'+i.name+'»').join(', ')}. Vuoi che ti proponga un outfit con uno di loro?`:'Li hai indossati tutti almeno una volta: complimenti!', nav:['statistiche']}; }
+  // domande sull'app
+  const qw=/\b(come|dove|cos'e|cosa (e|fa|serve)|a cosa serve|posso|si puo|non (riesco|funziona|vedo|trovo)|perche|serve|funziona|devo|bisogna)\b/.test(s);
+  let best=null, bk=0;
+  for(const [re,a,nav] of APP_FAQ){ const m=s.match(new RegExp(re.source,'g')); const k=m?m.length+(qw?1:0):0; if(k>bk){ bk=k; best={text:a, nav}; } }
+  if(best && (bk>=2 || qw)) return best;
+  return null;
+}
+
+/* ---------- Disegno: avatar, pulsanti, elenchi ---------- */
+function darioAvatar(){ return `<span class="sty-av dario-av" aria-hidden="true">D</span>`; }
+function darioNavGo(k){
+  const g=DARIO_NAV[k]; if(!g) return; const v=g[1];
+  if(v==='add'){ openAddSheet(); return; }
+  if(v==='gem'){ geminiSetup('Con Gemini parlo con te davvero: capisco qualunque domanda e mi ricordo i tuoi gusti.', ()=>render()); return; }
+  if(v==='stilista'||v==='caso'){ UI.dress.mode=v; render(); window.scrollTo({top:0}); return; }
+  if(v==='completa'){ lsSet('armadio-wish-tab','completa'); location.hash='wishlist'; return; }
+  location.hash=v.slice(1);
 }
 </script>
 <script>
@@ -5739,7 +6733,7 @@ function viewStatistiche(){
 }
 function bindStatistiche(v){
   $$('[data-iid]',v).forEach(b=>b.onclick=()=>openItem(b.dataset.iid));
-  $$('[data-match]',v).forEach(b=>b.onclick=()=>{ const it=S.items[b.dataset.match]; UI.dress.slots={}; UI.dress.locks={}; const sl=SLOTS.find(s=>s.cats.includes(it.cat)); if(sl){ UI.dress.slots[sl.id]=it.id; UI.dress.locks[sl.id]=true; } UI.dress.pending=true; location.hash='vestimi'; });
+  $$('[data-match]',v).forEach(b=>b.onclick=()=>{ const it=S.items[b.dataset.match]; UI.dress.slots={}; UI.dress.locks={}; const sl=SLOTS.find(s=>s.cats.includes(it.cat)); if(sl){ UI.dress.slots[sl.id]=it.id; UI.dress.locks[sl.id]=true; } UI.dress.pending=true; if(location.hash==='#vestimi') render(); else location.hash='vestimi'; });
   $$('[data-sell]',v).forEach(b=>b.onclick=()=>{ const it=S.items[b.dataset.sell]; it.status='davendere'; Store.put('item',it); render(); toast('Segnato come da vendere'); });
 }
 
@@ -5847,7 +6841,7 @@ function openWishForm(id, preset, file){
 function viewImpostazioni(){
   const modeText={cloud:'I tuoi dati sono salvati nel cloud, in uno spazio privato visibile solo a te: li ritrovi da qualsiasi dispositivo in cui apri questa pagina.',local:'I dati sono salvati solo in questo browser. Esporta un backup di tanto in tanto.',memory:'Il salvataggio non è disponibile: esporta un backup prima di chiudere la pagina.'}[Store.mode];
   const counts=[['capi',Object.keys(R.items).length],['outfit',Object.keys(R.outfits).length],['giorni',Object.keys(R.logs).length],['viaggi',Object.keys(R.trips).length],['desideri',Object.keys(R.wish).length]];
-  return `<div class="view-head"><div><h2>Impostazioni</h2></div></div>
+  return `<div class="view-head"><div><h2>Impostazioni</h2></div><a class="btn" href="#vestimi" data-sty-mode="chiedi">${ico('sparkles')}Hai un dubbio? Chiedi a ${DARIO}</a></div>
   ${UPD.avail?`<div class="banner upd-banner"><span><b>È disponibile la versione ${esc(UPD.avail.v)}.</b> Le novità sono nella sezione Aggiornamenti.</span><button class="btn sm accent" id="upd-go2" type="button">Aggiorna ora</button></div>`:''}
   <div class="set-cols">
     <div class="panel stack acct-panel" id="acct-panel">${GSYNC.panelHTML()}</div>
