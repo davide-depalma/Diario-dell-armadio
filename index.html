@@ -187,10 +187,8 @@ nav.tabs a[data-v].on{color:var(--on-accent);background:var(--accent)}
 nav.tabs a[data-v].on svg{opacity:1}
 .bottombar{display:none}
 /* Avviso aggiornamento sull'icona Impostazioni */
-nav.tabs a[data-v="impostazioni"],.bottombar #bb-more,.sheet-more a[data-v="impostazioni"]{position:relative}
-body.has-update nav.tabs a[data-v="impostazioni"]::after,body.has-update .bottombar #bb-more::after,body.has-update .sheet-more a[data-v="impostazioni"]::after{content:"1";position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d4402b;color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--paper);letter-spacing:0}
-body.has-update .bottombar #bb-more::after{top:1px;right:calc(50% - 31px)}
-body.has-update .sheet-more a[data-v="impostazioni"]::after{top:10px;right:10px}
+nav.tabs a[data-v="impostazioni"],.mast-gear{position:relative}
+body.has-update nav.tabs a[data-v="impostazioni"]::after,body.has-update .mast-gear::after{content:"1";position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#d4402b;color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--paper);letter-spacing:0}
 .upd-new{display:flex;gap:12px;align-items:flex-start}.upd-new b{font-size:16px}
 .upd-dot{width:10px;height:10px;border-radius:50%;background:#d4402b;margin-top:6px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,#d4402b 22%,transparent)}
 body.has-update .upd-panel{border-color:color-mix(in srgb,#d4402b 45%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,#d4402b 12%,transparent),var(--shadow-sm)}
@@ -961,28 +959,103 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 .imp-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .imp-meta .sw{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 @media (max-width:720px){.imp-row{grid-template-columns:auto 72px 1fr;gap:8px}.imp-img{width:72px;height:72px}.imp-sel{grid-template-columns:1fr}}
+/* ---- Navigazione a 4 aree (Home, Guardaroba, Outfit, Wishlist) + Aggiungi ---- */
+.tabs-sp{flex:1}
+.tabs-add{flex:none;margin-right:6px}.tabs-add svg{width:16px;height:16px;margin-right:5px}
+nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
+.mast-gear{display:none;color:var(--ink);width:28px;height:28px;align-items:center;justify-content:center}.mast-gear svg{width:20px;height:20px}
+.subnav{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}
+.subnav a{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:var(--pill);border:1px solid var(--line-strong);color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;background:var(--surface);transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+.subnav a:hover{color:var(--ink);border-color:var(--ink)}
+.subnav a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;margin:0 0 12px}
+.backlink:hover{color:var(--ink)}
+@media (max-width:720px){
+  .mast-gear{display:inline-flex}
+  .bottombar{align-items:center}
+  .bottombar .bb-add{flex:none;width:54px;height:54px;min-height:54px;border-radius:50%;background:var(--accent);color:var(--on-accent);margin:0 4px;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--accent) 70%,transparent);display:grid;place-items:center;padding:0}
+  .bottombar .bb-add svg{width:26px;height:26px}
+  .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:0 20px}.subnav::-webkit-scrollbar{display:none}.subnav a{flex:none}
+}
+/* ---- Home ---- */
+.home{max-width:1120px}
+.home-head{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 18px}
+.home-head h2{margin:0}
+.home-date{margin:0 0 4px;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.home-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 20px;margin-bottom:16px}
+.home-empty{text-align:center;padding:36px 24px}.home-empty p{max-width:520px;margin:8px auto 18px;color:var(--muted)}
+.wx{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px}
+.wx-main{display:flex;align-items:center;gap:14px;min-width:0}
+.wx-main>div{display:flex;flex-direction:column;gap:2px}
+.wx-ico{width:40px;height:40px;color:var(--accent2);flex:none}
+.wx-temp{font-size:28px;line-height:1;font-family:var(--display)}
+.wx-tip{margin:0;font-size:13.5px;background:var(--well);border-radius:var(--pill);padding:6px 12px}
+.today .today-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.today h3{margin:2px 0 0}
+.eyebrow{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+.today-body{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:22px;align-items:center}
+.today-colbtn{border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.today-col{border-radius:var(--rc)}
+.today-side{display:flex;flex-direction:column;gap:12px}
+.today-side .why{margin:0}
+.today-side .row .ico{width:16px;height:16px;margin-right:6px}
+.home-sec{margin:26px 0 8px}
+.home-sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.home-sec-h h3{margin:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wday{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:var(--rc);padding:8px 4px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+.wday .wd{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wday .wn{font-weight:700;font-size:15px}
+.wday .wimg{width:100%;aspect-ratio:1;max-height:84px;border-radius:10px;background:var(--well);display:grid;place-items:center;overflow:hidden}
+.wday .wimg i{font-style:normal;color:var(--muted);font-size:18px}
+.wday .wimg .collage{width:100%;height:100%;border-radius:0}
+.wday.today{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.idea .collage{aspect-ratio:4/3}
+.idea{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--rc);padding:10px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color var(--t-fast),transform var(--t-fast)}
+.idea:hover{border-color:var(--ink)}
+.idea .collage{margin-bottom:6px}
+.home-brief{display:grid;grid-template-columns:repeat(3,1fr) 1.6fr;gap:12px}
+.brief{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--surface);border-radius:var(--rc);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.brief b{font-size:24px;font-family:var(--display);line-height:1}
+.brief>span{font-size:12.5px;color:var(--muted)}
+.brief:hover{border-color:var(--ink)}
+.brief-cp{flex-direction:row;align-items:center;gap:12px}
+.brief-cp .brief-ico{width:52px;height:52px;flex:none;background:var(--photo);border-radius:12px;display:grid;place-items:center;padding:6px}
+.brief-cp .brief-ico svg{width:100%;height:100%}
+.home-brief .brief-cp b{font-size:14px;font-family:var(--body);display:block;margin-bottom:2px;line-height:1.3}
+.brief-cp span span{font-size:12.5px;color:var(--muted)}
+.city-list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.city{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink)}
+.city:hover{border-color:var(--ink)}
+@media (max-width:980px){.home-brief{grid-template-columns:repeat(3,1fr)}.brief-cp{grid-column:1/-1}}
+@media (max-width:720px){
+  .today-body{grid-template-columns:1fr;gap:14px}
+  .ideas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}.ideas::-webkit-scrollbar{display:none}
+  .week{gap:5px}.wday{padding:6px 2px}.wday .wn{font-size:13px}
+  .home-brief{grid-template-columns:repeat(3,1fr);gap:8px}.brief{padding:10px}.brief b{font-size:20px}.brief>span{font-size:11px}
+  .home-card{padding:16px}
+  .today-side .row .btn{flex:1 1 auto}
+}
 </style>
 </head>
 <body>
 <header class="mast wrap">
-  <div class="mast-top"><span id="issue-line"></span><span class="row mast-r" style="gap:14px"><a href="#impostazioni" id="ver" class="ver" title="Novità della versione"></a><span id="sync" class="sync">Caricamento…</span><a href="#impostazioni" id="acct" class="acct" aria-label="Account"></a></span></div>
+  <div class="mast-top"><span id="issue-line"></span><span class="row mast-r" style="gap:14px"><a href="#impostazioni" id="ver" class="ver" title="Novità della versione"></a><span id="sync" class="sync">Caricamento…</span><a href="#impostazioni" id="acct" class="acct" aria-label="Account"></a><a href="#impostazioni" class="mast-gear" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a></span></div>
   <div class="mast-main">
     <div class="brandrow"><span class="logo-mark"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M60 41 V34 C60 28.5 68.5 27 68.5 19.5 C68.5 13 63 9.5 58 10.2 C54 10.8 51.6 13.8 51.8 17.4" fill="none" stroke="var(--paper)" stroke-width="12" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 41 V34 C60 28.5 68.5 27 68.5 19.5 C68.5 13 63 9.5 58 10.2 C54 10.8 51.6 13.8 51.8 17.4"/><path d="M60 41 L13.5 74.5 Q10.8 77.6 14.6 78.6 H105.4 Q109.2 77.6 106.5 74.5 Z"/><path d="M60 47 V77" stroke-width="3.2"/></g><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"><path d="M44.5 60 H53"/><path d="M33 68.5 H53"/><path d="M67 60 H75.5"/><path d="M67 68.5 H87"/></g><path d="M83 80 V102 L88.5 97.2 L94 102 V80 Z" fill="var(--logo-acc)"/></svg></span><h1 class="wordmark">Diario <em>dell'</em>Armadio</h1></div>
     <p class="tagline">Cataloga i tuoi capi, registra cosa indossi ogni giorno e scopri quanto ti costa ogni uscita.</p>
   </div>
 </header>
 <nav class="tabs" aria-label="Sezioni"><div class="wrap" id="tabs">
-  <a href="#armadio" class="nav-brand" aria-label="Diario dell'Armadio" tabindex="-1"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M60 41 V34 C60 28.5 68.5 27 68.5 19.5 C68.5 13 63 9.5 58 10.2 C54 10.8 51.6 13.8 51.8 17.4" fill="none" stroke="var(--surface)" stroke-width="0" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 41 V34 C60 28.5 68.5 27 68.5 19.5 C68.5 13 63 9.5 58 10.2 C54 10.8 51.6 13.8 51.8 17.4"/><path d="M60 41 L13.5 74.5 Q10.8 77.6 14.6 78.6 H105.4 Q109.2 77.6 106.5 74.5 Z"/><path d="M60 47 V77" stroke-width="3.2"/></g><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"><path d="M44.5 60 H53"/><path d="M33 68.5 H53"/><path d="M67 60 H75.5"/><path d="M67 68.5 H87"/></g><path d="M83 80 V102 L88.5 97.2 L94 102 V80 Z" fill="var(--logo-acc)"/></svg><span>Diario <em>dell'</em>Armadio</span></a>
-  <a href="#armadio" data-v="armadio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2V6.9c0-.8 1.5-1.1 1.5-2.4 0-1.1-1-1.8-1.9-1.6-.7.1-1.1.7-1.1 1.3"/><path d="M12 8.2 3.3 14.3c-.6.5-.3 1.2.4 1.2h16.6c.7 0 1-.7.4-1.2L12 8.2Z"/></svg><span>Armadio</span></a>
+  <a href="#home" class="nav-brand" aria-label="Diario dell'Armadio" tabindex="-1"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M60 41 V34 C60 28.5 68.5 27 68.5 19.5 C68.5 13 63 9.5 58 10.2 C54 10.8 51.6 13.8 51.8 17.4" fill="none" stroke="var(--surface)" stroke-width="0" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 41 V34 C60 28.5 68.5 27 68.5 19.5 C68.5 13 63 9.5 58 10.2 C54 10.8 51.6 13.8 51.8 17.4"/><path d="M60 41 L13.5 74.5 Q10.8 77.6 14.6 78.6 H105.4 Q109.2 77.6 106.5 74.5 Z"/><path d="M60 47 V77" stroke-width="3.2"/></g><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"><path d="M44.5 60 H53"/><path d="M33 68.5 H53"/><path d="M67 60 H75.5"/><path d="M67 68.5 H87"/></g><path d="M83 80 V102 L88.5 97.2 L94 102 V80 Z" fill="var(--logo-acc)"/></svg><span>Diario <em>dell'</em>Armadio</span></a>
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z"/></svg><span>Home</span></a>
+  <a href="#armadio" data-v="armadio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2V6.9c0-.8 1.5-1.1 1.5-2.4 0-1.1-1-1.8-1.9-1.6-.7.1-1.1.7-1.1 1.3"/><path d="M12 8.2 3.3 14.3c-.6.5-.3 1.2.4 1.2h16.6c.7 0 1-.7.4-1.2L12 8.2Z"/></svg><span>Guardaroba</span></a>
   <a href="#outfit" data-v="outfit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.8 4 6.3l1.6 4.4 2-.9v10h8.8v-10l2 .9L20 6.3l-4.5-2.5c-.6 1.4-2 2.3-3.5 2.3s-2.9-.9-3.5-2.3Z"/></svg><span>Outfit</span></a>
-  <a href="#vestimi" data-v="vestimi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.5 4.2 4.2 1.5-4.2 1.5L11 14.9l-1.5-4.2-4.2-1.5 4.2-1.5L11 3.5Z"/><path d="M18 14l.7 1.8 1.8.7-1.8.7L18 19l-.7-1.8-1.8-.7 1.8-.7L18 14Z"/></svg><span>Vestimi</span></a>
-  <a href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.5h2M14 13.5h2M8 16.5h2"/></svg><span>Calendario</span></a>
-  <a href="#statistiche" data-v="statistiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19v-7M12 19V5M18 19v-10M3.5 19.5h17"/></svg><span>Statistiche</span></a>
-  <a href="#valigie" data-v="valigie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5c0-.8.7-1.5 1.5-1.5h3c.8 0 1.5.7 1.5 1.5V7M8 7v12.5M16 7v12.5"/></svg><span>Valigie</span></a>
   <a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.5-7.5-10A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.3c0 5.5-7.5 10-7.5 10Z"/></svg><span>Wishlist</span></a>
-  <a href="#impostazioni" data-v="impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>Impostazioni</span></a>
+  <span class="tabs-sp"></span><button type="button" class="btn accent sm tabs-add" data-act="add-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Aggiungi</span></button><a href="#impostazioni" data-v="impostazioni" class="tabs-gear" aria-label="Impostazioni" title="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></a>
 </div></nav>
-<nav class="bottombar" aria-label="Sezioni principali"><a href="#armadio" data-v="armadio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2V6.9c0-.8 1.5-1.1 1.5-2.4 0-1.1-1-1.8-1.9-1.6-.7.1-1.1.7-1.1 1.3"/><path d="M12 8.2 3.3 14.3c-.6.5-.3 1.2.4 1.2h16.6c.7 0 1-.7.4-1.2L12 8.2Z"/></svg><span>Armadio</span></a><a href="#outfit" data-v="outfit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.8 4 6.3l1.6 4.4 2-.9v10h8.8v-10l2 .9L20 6.3l-4.5-2.5c-.6 1.4-2 2.3-3.5 2.3s-2.9-.9-3.5-2.3Z"/></svg><span>Outfit</span></a><a href="#vestimi" data-v="vestimi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.5 4.2 4.2 1.5-4.2 1.5L11 14.9l-1.5-4.2-4.2-1.5 4.2-1.5L11 3.5Z"/><path d="M18 14l.7 1.8 1.8.7-1.8.7L18 19l-.7-1.8-1.8-.7 1.8-.7L18 14Z"/></svg><span>Vestimi</span></a><a href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.5h2M14 13.5h2M8 16.5h2"/></svg><span>Calendario</span></a><button type="button" id="bb-more" aria-label="Altre sezioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/></svg><span>Altro</span></button></nav>
+<nav class="bottombar" aria-label="Sezioni principali"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5Z"/></svg><span>Home</span></a><a href="#armadio" data-v="armadio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.2V6.9c0-.8 1.5-1.1 1.5-2.4 0-1.1-1-1.8-1.9-1.6-.7.1-1.1.7-1.1 1.3"/><path d="M12 8.2 3.3 14.3c-.6.5-.3 1.2.4 1.2h16.6c.7 0 1-.7.4-1.2L12 8.2Z"/></svg><span>Guardaroba</span></a><button type="button" class="bb-add" data-act="add-item" aria-label="Aggiungi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><a href="#outfit" data-v="outfit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.8 4 6.3l1.6 4.4 2-.9v10h8.8v-10l2 .9L20 6.3l-4.5-2.5c-.6 1.4-2 2.3-3.5 2.3s-2.9-.9-3.5-2.3Z"/></svg><span>Outfit</span></a><a href="#wishlist" data-v="wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.5-7.5-10A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.3c0 5.5-7.5 10-7.5 10Z"/></svg><span>Wishlist</span></a></nav>
 <main class="wrap" id="view" aria-busy="true"><div class="sk" style="height:40px;width:220px;margin-bottom:22px"></div><div class="kpis"><div class="sk" style="height:72px;border-radius:14px"></div><div class="sk" style="height:72px;border-radius:14px"></div><div class="sk" style="height:72px;border-radius:14px"></div><div class="sk" style="height:72px;border-radius:14px"></div></div><div class="sk" style="height:48px;margin-bottom:16px;border-radius:12px"></div><div class="grid igrid"><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="sk-card"><div class="sk sk-img"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div></div></main>
 <div id="modal-root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -991,9 +1064,10 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.6';
+const APP_VERSION='4.7';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.7','Nuova struttura come Acloset: quattro aree, Home, Guardaroba, Outfit e Wishlist, con il pulsante + al centro per aggiungere. La Home mostra il meteo del giorno, l\'outfit di oggi pensato per quel meteo (lo indossi con un tocco o chiedi un\'altra proposta), la tua settimana, idee per te e il guardaroba in breve. Dentro Outfit trovi Outfit, Valigia e Calendario; dentro Guardaroba i capi e le statistiche; le impostazioni sono nell\'icona in alto'],
   ['4.6','Aggiungere i capi come in Acloset: il pulsante Aggiungi apre tutte le strade. Foto di un capo, più foto insieme, più capi in una foto (Gemini li trova e li separa, e può ricrearli come foto da negozio), da un link del negozio (Gemini legge nome, marca, prezzo, colori e foto; anche per la wishlist), dai tuoi ordini online (screenshot dello storico ordini o delle email: legge foto, nome, prezzo, taglia e data). Nel modulo del capo “Foto da negozio” trasforma una foto qualsiasi in una foto da catalogo. Su Android puoi condividere foto e link al Diario dal menu Condividi'],
   ['4.5.3','Gemini: accettate anche le nuove chiavi di Google AI Studio che iniziano con “AQ.”'],
   ['4.5.2','Foto realistiche dei consigli: se Gemini non è attivo c\'è il pulsante “Attiva le foto realistiche” che spiega come creare la chiave gratuita e la inserisce direttamente, poi crea le foto'],
@@ -3320,7 +3394,7 @@ function viewArmadio(){
   const W = wearIndex();
   const all = Object.values(S.items);
   if(!all.length){
-    return `${demoBanner()}<div class="view-head"><div><h2>Armadio</h2><p>Il tuo catalogo personale di capi.</p></div></div>
+    return `${demoBanner()}<div class="view-head"><div><h2>Guardaroba</h2><p>Il tuo catalogo personale di capi.</p></div></div>
       <div class="empty"><h3>Il tuo armadio è vuoto</h3><p>Fotografa un capo alla volta: lo sfondo viene tolto da solo e il colore viene riconosciuto. Puoi selezionare anche più foto insieme.</p>
       <div class="row" style="justify-content:center"><button class="btn accent" data-act="add-item">${ico('plus')}Aggiungi il primo capo</button><button class="btn" data-act="add-multi">${ico('images')}Carica più foto</button><button class="btn ghost" data-act="enter-demo">Guarda un esempio</button></div></div>`;
   }
@@ -3353,7 +3427,7 @@ function viewArmadio(){
   if(UI.q) af.push(['q', '“'+UI.q+'”']);
   const selN = UI.sel ? UI.sel.size : 0;
   return `${demoBanner()}
-  <div class="view-head"><div><h2>Armadio</h2><p>${wornToday?'Oggi hai già registrato il tuo outfit.':'Il tuo catalogo personale, sempre a portata di mano.'}</p></div>
+  <div class="view-head"><div><h2>Guardaroba</h2><p>${wornToday?'Oggi hai già registrato il tuo outfit.':'Il tuo catalogo personale, sempre a portata di mano.'}</p></div>
     <div class="row acts"><button class="btn accent" data-act="wear-today">${ico('sparkles')}${wornToday?'Modifica l\'outfit di oggi':'Cosa indosso oggi?'}</button><button class="btn" data-act="add-item">${ico('plus')}Aggiungi capo</button><button class="btn" data-act="add-multi">${ico('images')}Carica più foto</button><button class="btn sel-btn ${UI.sel?'soft':'ghost'}" data-act="sel-mode" aria-pressed="${!!UI.sel}" aria-label="${UI.sel?'Fine selezione':'Seleziona più capi'}" title="${UI.sel?'Fine selezione':'Seleziona più capi'}">${ico('select')}<span class="lbl">${UI.sel?'Fine selezione':'Seleziona'}</span></button></div></div>
   ${armadioKpis(all, act, W)}
   <div class="catbar" id="arm-cats" role="tablist" aria-label="Categorie">${visibleCats().map(c=>{ const n=all.filter(i=>i.cat===c.id).length; return `<button class="cat ${UI.cat===c.id?'on':''} ${n?'':'zero'}" data-c="${c.id}" role="tab" aria-selected="${UI.cat===c.id}" title="${UI.cat===c.id?'Tocca di nuovo per vedere tutti i capi':esc(c.label)}"><span class="ci">${catIcon(c.id)}</span><b>${esc(c.label)}</b><span class="n">${n}</span></button>`; }).join('')}</div>
@@ -4307,13 +4381,13 @@ function mescolaBody(){
     <button class="btn" id="dm-try" ${ids.length?'':'disabled'}>Provalo addosso</button></div></div></div>`;
 }
 function viewVestimi(){
-  if(!activeItems().length) return `${demoBanner()}<div class="view-head"><div><h2>Vestimi</h2></div></div><div class="empty"><h3>Servono capi per creare outfit</h3><p>Aggiungi almeno un top e un paio di pantaloni o una gonna (oppure un vestito) e un paio di scarpe.</p><button class="btn accent" data-act="add-item">Aggiungi un capo</button></div>`;
+  if(!activeItems().length) return `${demoBanner()}<div class="view-head"><div><h2>Lo stilista</h2></div></div><div class="empty"><h3>Servono capi per creare outfit</h3><p>Aggiungi almeno un top e un paio di pantaloni o una gonna (oppure un vestito) e un paio di scarpe.</p><button class="btn accent" data-act="add-item">Aggiungi un capo</button></div>`;
   const mode=UI.dress.mode||'stilista';
   const d=UI.dress; const anyLock=SLOTS.some(s=>d.locks[s.id]&&d.slots[s.id]);
-  if(!d.availOk && !anyLock) return `${demoBanner()}<div class="view-head"><div><h2>Vestimi</h2><p>Prima di proporti gli outfit: quali capi hai a disposizione?</p></div></div>${availStep()}`;
+  if(!d.availOk && !anyLock) return `${demoBanner()}<div class="view-head"><div><h2>Lo stilista</h2><p>Prima di proporti gli outfit: quali capi hai a disposizione?</p></div></div>${availStep()}`;
   const act=activeItems().length, av=availItems().length;
   const bar=`<div class="availbar"><span class="small">Uso <b class="num">${av}</b> ${av===1?'capo disponibile':'capi disponibili'} su <b class="num">${act}</b>${av<act?` · ${act-av} non disponibili`:''}</span><button class="btn sm" id="dm-avail" type="button">Cambia i capi disponibili</button></div>`;
-  return `${demoBanner()}<div class="view-head"><div><h2>Vestimi</h2><p>${mode==='stilista'?'Abbinamenti scelti con criterio dal tuo armadio, con il motivo per cui funzionano.':'Un outfit pescato a caso. Blocca i capi che ti piacciono e mescola il resto.'}</p></div>
+  return `${demoBanner()}<div class="view-head"><div><h2>Lo stilista</h2><p>${mode==='stilista'?'Abbinamenti scelti con criterio dal tuo armadio, con il motivo per cui funzionano.':'Un outfit pescato a caso. Blocca i capi che ti piacciono e mescola il resto.'}</p></div>
     <div class="chips" id="dm-mode"><button class="chip ${mode==='stilista'?'on':''}" data-m="stilista">Proposte dello stilista</button><button class="chip ${mode==='caso'?'on':''}" data-m="caso">Mescola a caso</button></div></div>
     ${bar}${mode==='stilista'?stylistBody():mescolaBody()}`;
 }
@@ -5390,6 +5464,147 @@ async function makeShopPhoto(src){
 </script>
 <script>
 "use strict";
+/* ================= HOME (come in Acloset: poche cose, quelle di oggi) =================
+   Meteo del giorno → outfit di oggi pensato per quel meteo → la tua settimana → idee per te → armadio in breve. */
+
+/* ---------- Meteo (Open-Meteo: gratuito, senza chiave) ---------- */
+const WX = {
+  loc(){ try{ return JSON.parse(lsGet('armadio-meteo-loc')||'null'); }catch(e){ return null; } },
+  setLoc(l){ lsSet('armadio-meteo-loc', JSON.stringify(l)); lsSet('armadio-meteo-cache',''); this.data=null; },
+  data:null, loading:null, err:'',
+  cached(){ try{ const c=JSON.parse(lsGet('armadio-meteo-cache')||'null'); const l=this.loc(); if(c && l && c.lat===l.lat && c.lon===l.lon && Date.now()-c.t<45*60000 && c.day===todayStr()) return c; }catch(e){} return null; },
+  async get(){
+    const l=this.loc(); if(!l) return null;
+    const c=this.cached(); if(c){ this.data=c; return c; }
+    if(this.loading) return this.loading;
+    this.loading=(async()=>{
+      try{
+        const u=`https://api.open-meteo.com/v1/forecast?latitude=${l.lat.toFixed(3)}&longitude=${l.lon.toFixed(3)}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`;
+        const r=await fetch(u); if(!r.ok) throw new Error('HTTP '+r.status); const j=await r.json();
+        const d={lat:l.lat, lon:l.lon, t:Date.now(), day:todayStr(), now:Math.round(j.current.temperature_2m), code:j.current.weather_code, isDay:j.current.is_day!==0,
+          max:Math.round(j.daily.temperature_2m_max[0]), min:Math.round(j.daily.temperature_2m_min[0]), rain:j.daily.precipitation_probability_max[0]??0, dcode:j.daily.weather_code[0]};
+        lsSet('armadio-meteo-cache', JSON.stringify(d)); this.data=d; this.err=''; return d;
+      }catch(e){ this.err=navigator.onLine?'Meteo non disponibile in questo momento.':'Sei offline: niente meteo per ora.'; return null; }
+      finally{ this.loading=null; }
+    })();
+    return this.loading;
+  },
+  async fromGeo(){
+    const pos=await new Promise((res,rej)=>{ if(!navigator.geolocation) return rej(new Error('nogeo')); navigator.geolocation.getCurrentPosition(res,rej,{timeout:12000,maximumAge:3600000}); });
+    const lat=pos.coords.latitude, lon=pos.coords.longitude; let name='La tua posizione';
+    try{ const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=it`); const j=await r.json(); name=j.city||j.locality||j.principalSubdivision||name; }catch(e){}
+    this.setLoc({lat,lon,name});
+  },
+  async search(q){
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=it&format=json`); const j=await r.json();
+    return (j.results||[]).map(x=>({lat:x.latitude, lon:x.longitude, name:x.name, sub:[x.admin1,x.country].filter(Boolean).join(', ')}));
+  },
+  // codici meteo WMO → descrizione e icona
+  info(code, day=true){
+    const T=[[0,'Sereno',day?'sun':'moon'],[1,'Poco nuvoloso',day?'sun':'moon'],[2,'Parzialmente nuvoloso','cloudsun'],[3,'Nuvoloso','cloud'],[45,'Nebbia','fog'],[48,'Nebbia','fog'],[51,'Pioviggine','rain'],[53,'Pioviggine','rain'],[55,'Pioviggine','rain'],[56,'Pioggia gelata','rain'],[57,'Pioggia gelata','rain'],[61,'Pioggia debole','rain'],[63,'Pioggia','rain'],[65,'Pioggia forte','rain'],[66,'Pioggia gelata','rain'],[67,'Pioggia gelata','rain'],[71,'Neve debole','snow'],[73,'Neve','snow'],[75,'Neve forte','snow'],[77,'Neve','snow'],[80,'Rovesci','rain'],[81,'Rovesci','rain'],[82,'Rovesci forti','rain'],[85,'Neve','snow'],[86,'Neve','snow'],[95,'Temporale','storm'],[96,'Temporale','storm'],[99,'Temporale','storm']];
+    const f=T.find(t=>t[0]===code)||[0,'—','cloud']; return {label:f[1], icon:f[2]};
+  },
+  icon(n){ const P={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+    moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/>', cloud:'<path d="M7 18.5h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 18.5Z"/>',
+    cloudsun:'<path d="M8.5 6.5a3.5 3.5 0 0 1 6 1.4"/><path d="M5 4.5l.9.9M8.5 2.5v1.3M2.5 8.5h1.3"/><path d="M8 19.5h9a3.6 3.6 0 0 0 .5-7.2 5 5 0 0 0-9.6 1.4A3 3 0 0 0 8 19.5Z"/>',
+    rain:'<path d="M7 15h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 15Z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
+    snow:'<path d="M7 15h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 15Z"/><path d="M9 18.5h.01M12 20h.01M15 18.5h.01"/>',
+    fog:'<path d="M4 9h16M6 13h12M4 17h16"/>', storm:'<path d="M7 14h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 14Z"/><path d="m12.5 15-2 3.5h3l-2 3.5"/>'};
+    return `<svg class="wx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||P.cloud}</svg>`; },
+  // la temperatura di oggi decide la "stagione" da usare per l'outfit
+  season(d){ if(!d) return null; const t=(d.max+d.min)/2; return t>=22?'estate':t>=15?'primavera':t>=8?'autunno':'inverno'; },
+  tip(d){ if(!d) return ''; const t=[]; if(d.rain>=60) t.push('Probabile pioggia: meglio un impermeabile e scarpe chiuse'); else if(d.rain>=35) t.push('Possibile pioggia: tieni a portata un capospalla'); if(d.max-d.min>=9) t.push('Forte escursione termica: vestiti a strati'); if(d.max>=30) t.push('Molto caldo: tessuti leggeri e colori chiari'); if(d.max<=3) t.push('Freddo intenso: piumino, sciarpa e guanti'); return t[0]||''; }
+};
+
+/* ---------- Proposte di oggi (lo stilista con il meteo) ---------- */
+const RAIN_BAD = it => ['scamosciato','tela','seta','lino'].includes(it.material) || ['sandali','ciabatte','ballerine'].includes(typeOf(it));
+const RAIN_GOOD = it => ['impermeabile','trench','parka','piumino'].includes(typeOf(it)) || it.material==='tecnico';
+let HOME_CACHE=null;
+function homePicks(){
+  const wx=WX.data; const season=WX.season(wx)||currentSeason();
+  const key=[todayStr(), season, wx?wx.rain>=50:0, Object.keys(S.items).length, Object.values(S.items).reduce((a,i)=>a+(i.upd||0),0)].join('|');
+  if(HOME_CACHE && HOME_CACHE.key===key) return HOME_CACHE;
+  const saved=UI.dress; UI.dress={mode:'stilista', style:'', page:0, slots:{}, locks:{}, season, occasion:'', forgotten:false, prio:'', mixSeen:{}};
+  let list=[]; try{ list=curate(); }catch(e){ console.warn(e); } finally{ UI.dress=saved; }
+  if(wx && wx.rain>=50) list=list.map(g=>{ const its=g.ids.map(i=>S.items[i]).filter(Boolean); let s=g.score - its.filter(RAIN_BAD).length*2 + (its.some(RAIN_GOOD)?1.5:0); const why=its.some(RAIN_GOOD)?['Pronto per la pioggia', ...g.why]:g.why; return {...g, score:s, why}; }).sort((a,b)=>b.score-a.score);
+  HOME_CACHE={key, season, list}; return HOME_CACHE;
+}
+const HOME={ idx:0 };
+// idee a tema: con il capo appena aggiunto, con un capo che non metti da tanto
+function homeIdeas(list){
+  const act=activeItems(); const W=wearIndex(); const out=[]; const t=todayStr();
+  const recent=act.filter(i=>i.created && Date.now()-i.created<21*864e5).sort((a,b)=>b.created-a.created)[0];
+  if(recent){ const g=list.find(g=>g.ids.includes(recent.id)); if(g) out.push({title:'Con il capo nuovo', sub:recent.name, g}); }
+  const forgotten=act.filter(i=>{ const w=W[i.id]; return (!w||!w.last||daysBetween(w.last,t)>45) && list.some(g=>g.ids.includes(i.id)); }).sort((a,b)=>(usoOf(a)==='mai'?-1:0)-(usoOf(b)==='mai'?-1:0))[0];
+  if(forgotten && !out.some(o=>o.g.ids.includes(forgotten.id))){ const g=list.find(g=>g.ids.includes(forgotten.id)); out.push({title:'Riscopri', sub:forgotten.name+' · non lo metti da tanto', g}); }
+  const fav=act.filter(i=>i.fav)[0]; if(fav){ const g=list.find(g=>g.ids.includes(fav.id) && !out.some(o=>o.g===g)); if(g) out.push({title:'Con un preferito', sub:fav.name, g}); }
+  for(const g of list){ if(out.length>=3) break; if(!out.some(o=>o.g===g) && g!==list[HOME.idx%Math.max(1,list.length)]) out.push({title:g.arch[1], sub:'Un\'altra idea dallo stilista', g}); }
+  return out.slice(0,3);
+}
+function weekDays(){ const t=parseYmd(todayStr()); const dow=(t.getDay()+6)%7; const mon=addDays(todayStr(),-dow); return Array.from({length:7},(_,k)=>addDays(mon,k)); }
+
+function viewHome(){
+  const act=activeItems(); const prof=GSYNC.profile && GSYNC.profile(); const first=(prof&&prof.name||'').split(' ')[0];
+  const h=new Date().getHours(); const hi=h<5?'Buonanotte':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera';
+  const dateTxt=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  const head=`${demoBanner()}<div class="home-head"><div><p class="home-date">${esc(dateTxt)}</p><h2>${esc(hi)}${first?', '+esc(first):''}</h2></div></div>`;
+  if(!act.length) return `<div class="home">`+head+`<section class="home-card home-empty"><h3>Inizia dal tuo guardaroba</h3><p>Aggiungi i capi che hai: con una foto, più foto insieme, da un link del negozio o dagli screenshot dei tuoi ordini. Poi qui ogni mattina trovi l'outfit pensato per il meteo del giorno.</p><button class="btn accent" data-act="add-item">${ico('plus')}Aggiungi i primi capi</button></section></div>`;
+  // meteo
+  const L=WX.loc(), d=WX.data||WX.cached();
+  const wx = !L ? `<section class="home-card wx wx-ask"><div class="wx-main">${WX.icon('cloudsun')}<div><b>Outfit in base al meteo</b><span class="muted small">Dimmi dove sei e ogni giorno ti propongo cosa mettere con il tempo che fa.</span></div></div><div class="row"><button class="btn sm accent" data-wx="geo">Usa la mia posizione</button><button class="btn sm" data-wx="city">Scegli la città</button></div></section>`
+    : d ? `<section class="home-card wx"><div class="wx-main">${WX.icon(WX.info(d.code,d.isDay).icon)}<div><b class="wx-temp num">${d.now}°</b><span>${esc(WX.info(d.code,d.isDay).label)} · <span class="num">${d.min}° / ${d.max}°</span>${d.rain>=20?` · pioggia <span class="num">${d.rain}%</span>`:''}</span><span class="muted small">${esc(L.name)} <button type="button" class="linkbtn" data-wx="change">cambia</button></span></div></div>${WX.tip(d)?`<p class="wx-tip">${esc(WX.tip(d))}</p>`:''}</section>`
+    : `<section class="home-card wx"><div class="wx-main">${WX.icon('cloud')}<div><b>${esc(L.name)}</b><span class="muted small">${esc(WX.err||'Carico il meteo…')}</span></div></div></section>`;
+  // outfit di oggi
+  const t=todayStr(); const log=S.logs[t]; const P=homePicks(); const list=P.list; const n=list.length; const g=n?list[HOME.idx%n]:null;
+  let today;
+  if(log && (log.items||[]).length){
+    today=`<section class="home-card today"><div class="today-h"><div><span class="eyebrow">Oggi indossi</span><h3>${log.outfitId&&S.outfits[log.outfitId]?esc(S.outfits[log.outfitId].name):'Il tuo outfit di oggi'}</h3></div><button class="btn sm" data-day="${t}">Modifica</button></div><div class="today-body">${collage(log.items,'today-col')}</div></section>`;
+  } else if(g){
+    const sn=SEASONS.find(x=>x[0]===P.season)[1].toLowerCase();
+    today=`<section class="home-card today"><div class="today-h"><div><span class="eyebrow">L'outfit di oggi${d?' · '+d.max+'°':''}</span><h3>${esc(g.arch[1])}</h3></div><span class="stars small" title="Quanto sta bene">${starsFor(g.score)}</span></div>
+      <div class="today-body"><button class="today-colbtn" data-home="preview" aria-label="Guarda l'outfit">${collage(g.ids,'today-col')}</button>
+      <div class="today-side"><ul class="why">${g.why.slice(0,3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul><p class="small muted" style="margin:0">${d?`Pensato per ${d.min}°–${d.max}° (capi da ${sn})`:`Capi da ${sn}`}${n>1?` · proposta ${HOME.idx%n+1} di ${n}`:''}</p>
+      <div class="row"><button class="btn accent" data-home="wear">${ico('check')}Lo indosso oggi</button><button class="btn" data-home="next">Un'altra proposta</button><a class="btn ghost" href="#vestimi">${ico('sparkles')}Apri lo stilista</a></div></div></div></section>`;
+  } else {
+    today=`<section class="home-card today"><h3>Ancora niente da proporre</h3><p class="muted">Per un outfit completo servono almeno una parte sopra, una sotto (o un vestito) e delle scarpe adatte alla stagione.</p><button class="btn" data-act="add-item">${ico('plus')}Aggiungi capi</button></section>`;
+  }
+  // settimana
+  const wk=weekDays(); const names=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+  const week=`<section class="home-sec"><div class="home-sec-h"><h3>La tua settimana</h3><a href="#calendario" class="linkbtn">Calendario</a></div><div class="week">${wk.map((day,k)=>{ const l=S.logs[day]; const has=l&&(l.items||[]).length; return `<button class="wday ${day===t?'today':''} ${has?'has':''}" data-day="${day}" aria-label="${esc(fmtDateLong(day))}"><span class="wd">${names[k]}</span><span class="wn num">${+day.slice(8)}</span><span class="wimg">${has?collage(l.items,'mini'):(day<=t?'<i>+</i>':'')}</span></button>`; }).join('')}</div></section>`;
+  // idee per te
+  const ideas=homeIdeas(list);
+  const ideasH=ideas.length?`<section class="home-sec"><div class="home-sec-h"><h3>Idee per te</h3><a href="#vestimi" class="linkbtn">Tutte le proposte</a></div><div class="ideas">${ideas.map((x,k)=>`<button class="idea" data-idea="${k}">${collage(x.g.ids)}<b>${esc(x.title)}</b><span class="muted small">${esc(x.sub)}</span></button>`).join('')}</div></section>`:'';
+  HOME.ideas=ideas;
+  // in breve
+  const W=wearIndex(); const used30=act.filter(i=>{ const w=W[i.id]; return w&&w.last&&daysBetween(w.last,t)<=30; }).length;
+  const cp=(typeof cpPlan==='function' && act.length>=5) ? cpPlan().top[0] : null;
+  const brief=`<section class="home-sec home-brief"><a class="brief" href="#armadio"><b class="num">${act.length}</b><span>capi nel guardaroba</span></a><a class="brief" href="#outfit"><b class="num">${Object.keys(S.outfits).length}</b><span>outfit salvati</span></a><a class="brief" href="#statistiche"><b class="num">${act.length?Math.round(used30/act.length*100):0}%</b><span>capi messi negli ultimi 30 giorni</span></a>${cp?`<a class="brief brief-cp" href="#wishlist" data-cp-go><span class="brief-ico">${silhouette(cp.cand.cat,cp.cand.colors[0])}</span><span><b>Ti manca: ${esc(cp.name)}</b><span>${esc(cp.why[0]||'Come completare il tuo armadio')}</span></span></a>`:''}</section>`;
+  return `<div class="home">${head+wx+today+week+ideasH+brief}</div>`;
+}
+function bindHome(v){
+  if(WX.loc() && !WX.cached() && !WX.loading){ WX.get().then(d=>{ if(currentView()==='home'){ HOME_CACHE=null; render(); } }); }
+  v.querySelectorAll('[data-wx]').forEach(b=>b.onclick=async()=>{ const k=b.dataset.wx;
+    if(k==='geo'){ b.disabled=true; try{ await WX.fromGeo(); await WX.get(); HOME_CACHE=null; render(); toast('Meteo attivo'); }catch(e){ b.disabled=false; toast('Non ho il permesso per la posizione: scegli la città.'); openCityPicker(); } }
+    else openCityPicker();
+  });
+  const H=v.querySelector('[data-home="wear"]'); if(H) H.onclick=()=>{ const P=homePicks(); const g=P.list[HOME.idx%P.list.length]; if(isDemo()){ toast('Nella prova non si salva: aggiungi i tuoi capi'); return; } wearItemsOn(todayStr(), g.ids); toast('Segnato nel calendario di oggi'); };
+  const N=v.querySelector('[data-home="next"]'); if(N) N.onclick=()=>{ HOME.idx++; render(); };
+  const Pv=v.querySelector('[data-home="preview"]'); if(Pv) Pv.onclick=()=>{ const P=homePicks(); openOutfitPreview(P.list[HOME.idx%P.list.length]); };
+  v.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{ const x=(HOME.ideas||[])[+b.dataset.idea]; if(x) openOutfitPreview(x.g); });
+  const cg=v.querySelector('[data-cp-go]'); if(cg) cg.addEventListener('click',()=>lsSet('armadio-wish-tab','completa'));
+}
+function openCityPicker(){
+  const m=openModal(`<h3>Dove sei?</h3><p class="muted" style="margin-top:-6px">Scrivi la tua città: la uso solo per il meteo.</p>
+    <form id="cp-f" class="gem-key"><input class="input" id="cp-q" autocomplete="off" placeholder="Es. Bari" autofocus aria-label="Città"><button class="btn sm accent">Cerca</button></form><div id="cp-r" class="city-list"></div>`);
+  $('#cp-f',m).onsubmit=async e=>{ e.preventDefault(); const q=$('#cp-q',m).value.trim(); if(!q) return; const box=$('#cp-r',m); box.innerHTML='<p class="small muted">Cerco…</p>';
+    try{ const r=await WX.search(q); if(!r.length){ box.innerHTML='<p class="small muted">Non trovo questa città.</p>'; return; }
+      box.innerHTML=r.map((c,i)=>`<button type="button" class="city" data-i="${i}"><b>${esc(c.name)}</b><span class="muted small">${esc(c.sub)}</span></button>`).join('');
+      $$('.city',box).forEach(b=>b.onclick=async()=>{ const c=r[+b.dataset.i]; WX.setLoc({lat:c.lat,lon:c.lon,name:c.name}); closeModal(m); await WX.get(); HOME_CACHE=null; render(); toast('Meteo di '+c.name+' attivo'); });
+    }catch(err){ box.innerHTML=`<p class="small muted">${navigator.onLine?'Ricerca non disponibile ora: riprova.':'Sei offline.'}</p>`; } };
+}
+</script>
+<script>
+"use strict";
 /* ================= VISTA: CALENDARIO ================= */
 function viewCalendario(){
   const t=todayStr(); if(!UI.calMonth) UI.calMonth=t.slice(0,7);
@@ -5507,7 +5722,7 @@ function bindStatistiche(v){
 function tripStats(tr){ const all=(tr.items||[]).length+(tr.extras||[]).length; const done=(tr.packed||[]).filter(i=>(tr.items||[]).includes(i)).length+(tr.extras||[]).filter(x=>x.done).length; return {all,done}; }
 function viewValigie(){
   const trips=Object.values(S.trips).sort((a,b)=>String(a.start||'').localeCompare(String(b.start||'')));
-  const head=`${demoBanner()}<div class="view-head"><div><h2>Valigie</h2><p>Liste per i viaggi, con i capi presi dal tuo armadio.</p></div><button class="btn accent" data-act="new-trip">${ico('plus')}Nuovo viaggio</button></div>`;
+  const head=`${demoBanner()}<div class="view-head"><div><h2>Valigia</h2><p>Liste per i viaggi, con i capi presi dal tuo armadio.</p></div><button class="btn accent" data-act="new-trip">${ico('plus')}Nuovo viaggio</button></div>`;
   if(!trips.length) return head+`<div class="empty"><h3>Nessun viaggio in programma</h3><p>Crea una valigia, aggiungi capi e outfit e spunta quello che hai già messo dentro.</p><button class="btn accent" data-act="new-trip">Prepara una valigia</button></div>`;
   return head+`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${trips.map(tr=>{ const s=tripStats(tr); const days=tr.start&&tr.end?daysBetween(tr.start,tr.end)+1:null; return `<button class="trip" data-trip="${esc(tr.id)}"><h4>${esc(tr.name)}</h4><span class="small muted">${tr.start?fmtDate(tr.start):''}${tr.end?' → '+fmtDate(tr.end):''}${days?` · ${days} ${days===1?'giorno':'giorni'}`:''}</span>${collage((tr.items||[]).slice(0,6))}<div class="prog"><div style="width:${s.all?Math.round(s.done/s.all*100):0}%"></div></div><span class="small num">${s.done}/${s.all} in valigia</span></button>`; }).join('')}</div>`;
 }
@@ -5748,8 +5963,13 @@ function enterDemo(){ if(hasReal()){ toast('L\'esempio si apre solo con l\'armad
 function exitDemo(silent){ S=R; D=null; lsSet('armadio-demo-off','1'); UI.dress.slots={}; UI.dress.locks={}; if(!silent) render(); }
 
 /* ================= ROUTER ================= */
-const VIEWS={ armadio:[viewArmadio,bindArmadio], outfit:[viewOutfit,bindOutfit], vestimi:[viewVestimi,bindVestimi], calendario:[viewCalendario,bindCalendario], statistiche:[viewStatistiche,bindStatistiche], valigie:[viewValigie,()=>{}], wishlist:[viewWishlist,bindWishlist], impostazioni:[viewImpostazioni,bindImpostazioni] };
-function currentView(){ const h=location.hash.replace('#',''); return VIEWS[h]?h:'armadio'; }
+const VIEWS={ home:[viewHome,bindHome], armadio:[viewArmadio,bindArmadio], outfit:[viewOutfit,bindOutfit], vestimi:[viewVestimi,bindVestimi], calendario:[viewCalendario,bindCalendario], statistiche:[viewStatistiche,bindStatistiche], valigie:[viewValigie,()=>{}], wishlist:[viewWishlist,bindWishlist], impostazioni:[viewImpostazioni,bindImpostazioni] };
+function currentView(){ const h=location.hash.replace('#',''); return VIEWS[h]?h:'home'; }
+/* 4 aree come in Acloset: ogni vista appartiene a un'area; dentro l'area una barra con le sotto-sezioni */
+const AREAS={ home:['home','vestimi'], armadio:['armadio','statistiche'], outfit:['outfit','valigie','calendario'], wishlist:['wishlist'], impostazioni:['impostazioni'] };
+const SUBNAV={ armadio:[['armadio','Capi'],['statistiche','Statistiche']], outfit:[['outfit','Outfit'],['valigie','Valigia'],['calendario','Calendario']] };
+function areaOf(v){ for(const [a,l] of Object.entries(AREAS)) if(l.includes(v)) return a; return 'home'; }
+function subnavHTML(v){ const a=areaOf(v); const l=SUBNAV[a]; if(!l) return v==='vestimi'?'<a href="#home" class="backlink">← Home</a>':''; return `<nav class="subnav" aria-label="Sezioni di ${a==='armadio'?'Guardaroba':'Outfit'}">${l.map(([k,t])=>`<a href="#${k}" class="${k===v?'on':''}" ${k===v?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`; }
 let renderQueued=false;
 function scheduleRender(){ if(renderQueued) return; renderQueued=true; requestAnimationFrame(()=>{ renderQueued=false; render(); }); }
 let BOOTED=false;
@@ -5758,12 +5978,11 @@ function render(){
   if(!BOOTED) return;   /* finché i dati non sono pronti resta lo scheletro di caricamento */
   const name=currentView(); const v=$('#view');
   const ae=document.activeElement; const fid=ae&&ae.id&&v.contains(ae)?ae.id:null; const sel=fid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
-  v.innerHTML=VIEWS[name][0](); VIEWS[name][1](v);
-  $$('#tabs a, .bottombar a').forEach(a=>a.classList.toggle('on',a.dataset.v===name));
-  { const mb=$('#bb-more'); if(mb) mb.classList.toggle('on',['statistiche','valigie','wishlist','impostazioni'].includes(name)); }
+  v.innerHTML=subnavHTML(name)+VIEWS[name][0](); VIEWS[name][1](v);
+  const area=areaOf(name); $$('#tabs a[data-v], .bottombar a[data-v]').forEach(a=>{ const on=a.dataset.v===area; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(fid){ const el=document.getElementById(fid); if(el){ el.focus({preventScroll:true}); if(sel&&el.setSelectionRange) try{ el.setSelectionRange(sel[0],sel[1]); }catch(e){} } }
 }
-window.addEventListener('hashchange',()=>{ if(currentView()!=='armadio') UI.sel=null; render(); const tab=$('#tabs a.on'); if(tab) tab.scrollIntoView({block:'nearest',inline:'nearest'}); });
+window.addEventListener('hashchange',()=>{ if(currentView()!=='armadio') UI.sel=null; render(); window.scrollTo({top:0}); const tab=$('#tabs a.on'); if(tab) tab.scrollIntoView({block:'nearest',inline:'nearest'}); });
 
 /* Azioni globali */
 document.addEventListener('click',e=>{
@@ -5837,9 +6056,7 @@ Store.init().then(()=>{
   if(GSYNC.entryNeeded()) GSYNC.openEntry(afterEntry); else afterEntry();
   handleShared();
 });
-(function(){ const ic={"statistiche": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 19v-7M12 19V5M18 19v-10M3.5 19.5h17\"/></svg>", "valigie": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2.5\"/><path d=\"M9 7V5.5c0-.8.7-1.5 1.5-1.5h3c.8 0 1.5.7 1.5 1.5V7M8 7v12.5M16 7v12.5\"/></svg>", "wishlist": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19.5s-7.5-4.5-7.5-10A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.3c0 5.5-7.5 10-7.5 10Z\"/></svg>", "impostazioni": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/></svg>"}; const b=document.getElementById('bb-more'); if(!b) return;
-  b.addEventListener('click',()=>{ const m=openModal(`<h3>Altre sezioni</h3><div class="sheet-more">${[['statistiche','Statistiche'],['valigie','Valigie'],['wishlist','Wishlist'],['impostazioni','Impostazioni']].map(([k,l])=>`<a href="#${k}" data-go-more data-v="${k}">${ic[k]}${l}</a>`).join('')}</div>${GSYNC.sheetRow()}`);
-    $$('[data-go-more]',m).forEach(a=>a.addEventListener('click',()=>closeModal(m))); GSYNC.bindSheetRow(m, ()=>closeModal(m)); }); })();
+
 /* Salva un file sul dispositivo: dentro Claude passa dal sistema di download di Claude, altrimenti scarica direttamente */
 async function saveFile(name, blob, okMsg){
   if(Store.downloads){
