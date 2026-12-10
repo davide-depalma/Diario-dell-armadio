@@ -1,7 +1,7 @@
 /* Diario dell'Armadio — funziona anche senza internet e si aggiorna quando lo decidi tu.
    La pagina viene sempre presa dalla copia salvata ("armadio-app"); l'app controlla se su internet c'è una
    versione nuova e, quando premi "Aggiorna ora" in Impostazioni, la scarica e la mette al posto di quella salvata. */
-const SW_VERSION = 'armadio-sw-5';
+const SW_VERSION = 'armadio-sw-6';
 const APP = 'armadio-app';           // pagina, nome, icone (la versione in uso)
 const RUNTIME = 'armadio-risorse';   // caratteri, motore e modello del ritaglio
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
@@ -35,8 +35,25 @@ self.addEventListener('message', e => {
   }
 });
 
+// "Condividi" da un'altra app (Android): ricevo foto e link, li parcheggio e apro l'app
+const SHARED = 'diario-condivisi';
+async function receiveShare(req) {
+  const back = new URL('./?condiviso=1', self.registration.scope).href;
+  try {
+    const fd = await req.formData(); const c = await caches.open(SHARED);
+    for (const k of await c.keys()) await c.delete(k);
+    const files = fd.getAll('foto').filter(f => f && typeof f !== 'string' && f.size);
+    let n = 0;
+    for (const f of files.slice(0, 10)) { await c.put(new URL('./condiviso/file-' + (n++), self.registration.scope).href, new Response(f, { headers: { 'content-type': f.type || 'image/jpeg', 'x-name': encodeURIComponent(f.name || 'foto.jpg') } })); }
+    const meta = { title: String(fd.get('title') || ''), text: String(fd.get('text') || ''), url: String(fd.get('url') || ''), n, t: Date.now() };
+    await c.put(new URL('./condiviso/meta', self.registration.scope).href, new Response(JSON.stringify(meta), { headers: { 'content-type': 'application/json' } }));
+  } catch (_) {}
+  return Response.redirect(back, 303);
+}
 self.addEventListener('fetch', e => {
-  const req = e.request; if (req.method !== 'GET') return;
+  const req = e.request;
+  if (req.method === 'POST') { const u = new URL(req.url); if (u.origin === location.origin && u.searchParams.has('condividi')) e.respondWith(receiveShare(req)); return; }
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const same = url.origin === location.origin;
   // la pagina: sempre la copia salvata (così si aggiorna solo quando lo scegli); se non c'è, da internet

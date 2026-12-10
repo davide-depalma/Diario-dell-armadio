@@ -930,6 +930,37 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 .cp-gem>.btn .ico{width:16px;height:16px;margin-right:6px}
 .cp-enough{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 @media (max-width:720px){.cp-grid{grid-template-columns:1fr}.wtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px}.wtabs::-webkit-scrollbar{display:none}.wtabs button{margin-right:12px;font-size:13px;white-space:nowrap;flex:none}.cpick-img,.cpick.big .cpick-img{aspect-ratio:2/1}}
+/* ---- Aggiungi (come in Acloset) ---- */
+.addsheet{display:flex;flex-direction:column;gap:8px}
+.addopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--rc);padding:12px 14px;cursor:pointer;font:inherit;transition:border-color var(--t-fast),background var(--t-fast),transform var(--t-fast)}
+.addopt:hover{border-color:var(--ink);background:color-mix(in srgb,var(--accent) 4%,var(--surface))}
+.addopt:active{transform:scale(.99)}
+.addopt-ico{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--well);color:var(--accent)}
+.addopt-ico .ico{width:22px;height:22px}
+.addopt-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.addopt-txt b{font-size:15px}.addopt-txt span{font-size:13px;color:var(--muted)}
+.addopt-gem{align-self:flex-start;font-size:10.5px;font-style:normal;margin-top:4px}
+.li-found{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+.li-imgs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+.li-imgs img{height:130px;width:auto;border-radius:var(--r);border:1px solid var(--line);background:#fff;object-fit:contain}
+.ord-shots{display:flex;gap:8px;flex-wrap:wrap}
+.ord-shot{position:relative;width:86px;height:120px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--well)}
+.ord-shot img{width:100%;height:100%;object-fit:cover}
+.ord-shot .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;line-height:1}
+.imp-list{display:flex;flex-direction:column;gap:10px;max-height:min(60vh,640px);overflow:auto;padding-right:4px}
+.imp-row{display:grid;grid-template-columns:auto 96px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--rc);padding:10px 12px;background:var(--surface);transition:opacity var(--t-fast)}
+.imp-row.off{opacity:.5}
+.imp-chk input{width:20px;height:20px}
+.imp-img{width:96px;height:96px;border-radius:var(--r);background:#fff;display:grid;place-items:center;overflow:hidden;position:relative;border:1px solid var(--line)}
+.imp-img canvas{max-width:100%;max-height:100%;object-fit:contain}
+.imp-img svg{width:70%;height:70%}
+.imp-nophoto{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+.imp-fields{display:flex;flex-direction:column;gap:6px;min-width:0}
+.imp-sel{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.imp-fields .input{min-height:36px;padding:6px 10px;font-size:14px}
+.imp-meta{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.imp-meta .sw{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+@media (max-width:720px){.imp-row{grid-template-columns:auto 72px 1fr;gap:8px}.imp-img{width:72px;height:72px}.imp-sel{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -960,9 +991,10 @@ div.ai-fill .chip.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent2) 35%,t
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.5.3';
+const APP_VERSION='4.6';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.6','Aggiungere i capi come in Acloset: il pulsante Aggiungi apre tutte le strade. Foto di un capo, più foto insieme, più capi in una foto (Gemini li trova e li separa, e può ricrearli come foto da negozio), da un link del negozio (Gemini legge nome, marca, prezzo, colori e foto; anche per la wishlist), dai tuoi ordini online (screenshot dello storico ordini o delle email: legge foto, nome, prezzo, taglia e data). Nel modulo del capo “Foto da negozio” trasforma una foto qualsiasi in una foto da catalogo. Su Android puoi condividere foto e link al Diario dal menu Condividi'],
   ['4.5.3','Gemini: accettate anche le nuove chiavi di Google AI Studio che iniziano con “AQ.”'],
   ['4.5.2','Foto realistiche dei consigli: se Gemini non è attivo c\'è il pulsante “Attiva le foto realistiche” che spiega come creare la chiave gratuita e la inserisce direttamente, poi crea le foto'],
   ['4.5.1','Come completare il tuo armadio: pulsante “Crea le foto realistiche” che, con la tua chiave Gemini, crea una foto prodotto di ogni capo consigliato nel colore giusto (su sfondo bianco). Le foto restano salvate sul dispositivo e passano anche nella wishlist quando aggiungi il capo; senza Gemini restano i disegni'],
@@ -1750,6 +1782,10 @@ function aiAppHref(k){ const a=AI_APPS[k];
   return a.web; }
 /* ================= ICONE (tratto 1.7, griglia 24) ================= */
 const ICO_P = {
+  camera:'<path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/>',
+  layers:'<path d="M12 3.8 3.5 8.3 12 12.8l8.5-4.5L12 3.8Z"/><path d="m3.5 12.3 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/>',
+  link:'<path d="M10 14a4.2 4.2 0 0 0 6 .2l2.8-2.8a4.2 4.2 0 0 0-6-6l-1.2 1.2"/><path d="M14 10a4.2 4.2 0 0 0-6-.2l-2.8 2.8a4.2 4.2 0 0 0 6 6l1.2-1.2"/>',
+  receipt:'<path d="M6 3.5h12v17l-2.4-1.4-2.4 1.4-2.4-1.4-2.4 1.4L6 20.5z"/><path d="M9 8h6M9 11.5h6M9 15h4"/>',
   sparkles:'<path d="M11 3.5l1.5 4.2 4.2 1.5-4.2 1.5L11 14.9l-1.5-4.2-4.2-1.5 4.2-1.5L11 3.5Z"/><path d="M18 14l.7 1.8 1.8.7-1.8.7L18 19l-.7-1.8-1.8-.7 1.8-.7L18 14Z"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
   images:'<rect x="3.5" y="6.5" width="13.5" height="13" rx="2.2"/><path d="M7 3.5h11.3A2.2 2.2 0 0 1 20.5 5.7V17"/><path d="m3.8 16.5 3.6-3.6a1.4 1.4 0 0 1 2 0l4.4 4.4"/><circle cx="12.3" cy="10.6" r="1.3"/>',
@@ -1814,6 +1850,10 @@ const LOADER_PHRASES = {
   login:['Ti porto da Google per l\'accesso…','Apro la porta del tuo account…','Un attimo, ti accompagno all\'accesso…'],
   smart:['Riconosco il capo…','Guardo colori e tessuto…','Cerco la fantasia giusta…','Studio il taglio, cucitura per cucitura…','Distinguo il cotone dal lino…','Capisco se è da giorno o da sera…','Cerco un logo, se si vede…','Do un nome a ogni colore…','Valuto in che stagione indossarlo…','Confronto con migliaia di capi…','Lo guardo con l\'occhio di uno stilista…','Leggo i dettagli: colletto, tasche, bottoni…'],
   smartFirst:['Scarico il modello moda: solo la prima volta…','Porto un esperto di moda sul tuo dispositivo…','Imparo a riconoscere migliaia di capi…','Preparo l\'occhio dello stilista: dalla prossima volta è subito pronto…','Ultimi ritocchi al riconoscimento…','Ancora un attimo: poi funziona anche offline…'],
+  link:['Apro la pagina del negozio…','Leggo nome, marca e prezzo…','Cerco la foto del prodotto…','Guardo colori e materiale…','Sfoglio la scheda prodotto…'],
+  detect:['Cerco tutti i capi nella foto…','Separo un capo dall\'altro…','Riconosco scarpe, borse e accessori…','Conto i capi, uno per uno…','Guardo dalla testa ai piedi…'],
+  orders:['Leggo i tuoi ordini…','Cerco i capi che hai comprato…','Annoto prezzi, taglie e date…','Ritaglio le foto dei prodotti…','Sfoglio lo storico degli acquisti…'],
+  shop:['Preparo la foto da negozio…','Stiro il capo e lo metto in vetrina…','Luce da studio, sfondo bianco…','Tolgo pieghe e grucce…','Sistemo il capo come in catalogo…'],
   advice:['Studio il tuo armadio, capo per capo…','Cerco i pezzi che mancano…','Conto quanti outfit nascono da ogni capo…','Chiedo un parere a Gemini…','Ripasso i tuoi colori preferiti…','Penso a cosa ti serve per la prossima stagione…','Separo i desideri dalle vere necessità…'],
   gemini:['Chiedo un secondo parere a Gemini…','Gemini sta guardando il capo…','Un consulto rapido con Gemini…','Confronto il mio parere con quello di Gemini…','Gemini legge i dettagli più piccoli…'],
   update:['Installo la nuova versione…','Rinnovo la vetrina…','Cambio l\'allestimento…','Arrivano le novità di stagione…'],
@@ -1837,7 +1877,7 @@ const Loader = {
     el.querySelector('.loader-cancel').onclick=()=>{ const f=this.onCancel; this.onCancel=null; if(f) f(); };
     document.body.appendChild(el); this.el=el; return el;
   },
-  FALLBACK:{retry:'cut', cutFirst:'cut', cut:'general', outfit:'general', board:'general', sync:'general', backup:'general', import:'general', start:'general', login:'general', update:'general', smartFirst:'smart', smart:'general', gemini:'smart', advice:'general'},
+  FALLBACK:{retry:'cut', cutFirst:'cut', cut:'general', outfit:'general', board:'general', sync:'general', backup:'general', import:'general', start:'general', login:'general', update:'general', smartFirst:'smart', smart:'general', gemini:'smart', advice:'general', link:'general', detect:'general', orders:'import', shop:'general'},
   /* frase mai vista durante questa attesa: se il gruppo è finito passo a uno affine */
   fresh(ctx){
     const seen=this.seen||(this.seen=new Set()); let c=ctx, guard=0;
@@ -3421,7 +3461,7 @@ function openItemForm(id, file, preset){
     <div class="two">
       <div class="stack">
         <div class="photo-box checker" id="pb"><div class="drop" id="pb-drop"><b>Scegli, trascina o incolla una foto</b><span class="small">Hai catturato una parte dello schermo? Premi <b>${PASTE_HINT}</b> qui.</span></div><div class="busy hidden" id="pb-busy"><span class="spin"></span><span id="pb-busy-t">Ritaglio in corso…</span></div></div>
-        <div class="row"><button class="btn sm" id="pb-pick" type="button">Scegli foto</button><button class="btn sm" id="pb-paste" type="button">Incolla</button><button class="btn sm" id="pb-crop" type="button" disabled>Ritaglia foto ⬚</button><button class="btn sm" id="pb-ai" type="button" disabled>✨ Rifalla con l'AI</button><button class="btn sm" id="pb-rot" type="button">Ruota ↻</button><button class="btn sm ghost danger" id="pb-del" type="button">Togli foto</button></div>
+        <div class="row"><button class="btn sm" id="pb-pick" type="button">Scegli foto</button><button class="btn sm" id="pb-paste" type="button">Incolla</button><button class="btn sm" id="pb-crop" type="button" disabled>Ritaglia foto ⬚</button><button class="btn sm" id="pb-ai" type="button" disabled title="Trasforma la foto in una foto da catalogo">✨ Foto da negozio</button><button class="btn sm" id="pb-rot" type="button">Ruota ↻</button><button class="btn sm ghost danger" id="pb-del" type="button">Togli foto</button></div>
         <div><div class="flabel">Ritaglio dello sfondo</div><div class="chips" id="pb-method">${[['ai','Preciso (AI)'],['rapido','Rapido'],['nessuno','Nessuno']].map(([v,l])=>`<button type="button" class="chip ${ed.method===v?'on':''}" data-m="${v}">${l}</button>`).join('')}</div></div>
         <label class="f ${ed.method==='rapido'?'':'hidden'}" id="pb-tol-wrap">Precisione del ritaglio rapido <input type="range" id="pb-tol" min="10" max="110" value="42"></label>
         <div class="row"><button class="btn sm" id="pb-retouch" type="button" disabled>✎ Ritocca a mano</button>${id&&it.img?'<button class="btn sm" id="pb-recut" type="button">Ritaglia di nuovo questa foto</button>':''}</div>
@@ -3648,12 +3688,14 @@ function openItemForm(id, file, preset){
   const load=async (f, fromAI)=>{ let img; try{ msg.textContent=''; img=await loadImageFile(f); }catch(e){ msg.textContent='Non riesco ad aprire questo file. Prova con una foto JPG o PNG.'; return; }
     ed.token++; ed.img=img; ed.rot=0; ed.crop=null; ed.keepOld=false; ed.result=null; ed.base=null; showCurrent();
     const go=()=>{ if(!fromAI && lsGet('armadio-crop-ask')==='1') openCrop(fullSrc(), null, r=>{ ed.crop=r||null; process(); }, {auto:true}); else process(); };
-    if(fromAI){ msg.textContent='Foto rifatta con l\'AI: ora tolgo lo sfondo crema.'; go(); return; }
+    if(fromAI){ msg.textContent='Foto da negozio pronta: ora tolgo lo sfondo.'; go(); return; }
     go(); };
   $('#pb-ai',m).onclick=async()=>{
     let src=ed.img;
     if(!src && ed.keepOld && it.img){ try{ const img=new Image(); img.src=imgSrc(it.imgOrig||it.img); await img.decode(); src=img; }catch(e){ return; } }
-    if(!src) return; openCleanHelper(src, res=>{ if(res) load(res,true); });
+    if(!src) return;
+    if(GEMINI.on()){ try{ const f=await Loader.run('shop', ()=>makeShopPhoto(src)); load(f,true); }catch(e){ console.warn(e); toast(GEMINI.imgExplain(e)); } return; }
+    openCleanHelper(src, res=>{ if(res) load(res,true); });
   };
   $('#pb-crop',m).onclick=async()=>{
     let fresh=false;
@@ -4898,24 +4940,7 @@ const CPIMG = {
     const b=$('[data-cp-photos]',root); if(b) b.classList.toggle('hidden', !missing && !this.busy);
   },
   buttonHTML(){ return GEMINI.on() ? `<button type="button" class="btn sm" data-cp-photos ${this.busy?'disabled':''}>${ico('sparkles')}${this.busy?'Creo le foto…':'Crea le foto realistiche'}</button>` : `<button type="button" class="btn sm" data-cp-gemsetup>${ico('sparkles')}Attiva le foto realistiche</button>`; },
-  // finestra per inserire la chiave senza passare dalle Impostazioni
-  setup(root){
-    const m=openModal(`<h3>Foto realistiche dei consigli</h3>
-      <p>Le foto le crea Gemini di Google con una <b>tua chiave gratuita</b>. Si fa una volta sola:</p>
-      <ol class="cp-steps"><li>Apri <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e accedi con il tuo account Google.</li><li>Premi <b>Create API key</b> (o “Crea chiave API”) e premi <b>Copia chiave</b>: la chiave inizia con <b>AQ.</b> oppure <b>AIza</b>.</li><li>Incollala qui sotto e premi <b>Salva e crea le foto</b>.</li></ol>
-      <div class="gem-key"><input class="input" id="cg-key" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave (AQ.… oppure AIza…)" aria-label="Chiave Gemini API"><button type="button" class="btn sm ghost" id="cg-show">Mostra</button></div>
-      <p class="small muted" style="margin:0">La chiave resta solo su questo dispositivo. A Gemini mando solo la descrizione del capo (per esempio “trench beige da uomo”). Con il piano gratuito Google concede poche immagini al giorno e in alcuni paesi le immagini richiedono il piano a pagamento: se non sono disponibili te lo dico e restano i disegni. La stessa chiave serve anche per l'analisi avanzata delle foto dei capi.</p>
-      <p class="set-status" id="cg-st" role="status" style="margin:0"></p>
-      <div class="modal-foot"><button class="btn" data-close>Annulla</button><button class="btn accent" id="cg-ok">Salva e crea le foto</button></div>`);
-    const k=$('#cg-key',m), st=$('#cg-st',m);
-    $('#cg-show',m).onclick=()=>{ const sh=k.type==='password'; k.type=sh?'text':'password'; $('#cg-show',m).textContent=sh?'Nascondi':'Mostra'; };
-    $('#cg-ok',m).onclick=async()=>{ const val=k.value.trim();
-      if(!/^[A-Za-z0-9_.\-]{20,200}$/.test(val)){ st.className='set-status err'; st.textContent='Incolla la chiave completa (inizia con AQ. oppure AIza).'; k.focus(); return; }
-      const btn=$('#cg-ok',m); btn.disabled=true; st.className='set-status'; st.textContent='Provo la chiave…';
-      lsSet('armadio-gemini-key',val); lsSet('armadio-gemini-on','1'); lsSet('armadio-gemini-model-auto','');
-      try{ await GEMINI.test(); closeModal(m); toast('Chiave valida: creo le foto'); render(); const r=$('#cp-root'); if(r) this.generateAll(r); }
-      catch(e){ if(e.status===400||e.status===401||e.status===403){ try{ localStorage.removeItem('armadio-gemini-key'); }catch(_){} } st.className='set-status err'; st.textContent=GEMINI.explain(e); btn.disabled=false; } };
-  },
+  setup(root){ geminiSetup('Le foto realistiche dei consigli le crea Gemini.', ()=>{ render(); const r=$('#cp-root'); if(r) this.generateAll(r); }); },
   prompt(c){
     const t=CP_EN_TYPE[c.cat+'/'+c.type]||((CAT[c.cat]||{}).short||'garment'); const id=(c.colors||[])[0]; const col=CP_EN_COL[id] || (COL[id]?'colour '+COL[id].hex:'neutral');
     const fit=c.fit?({baggy:'baggy loose',larghi:'wide leg',balloon:'balloon barrel leg',dritti:'straight leg',slim:'slim',skinny:'skinny',tapered:'tapered',oversize:'oversized',boxy:'boxy',comoda:'relaxed',aderente:'slim fit',crop:'cropped'}[c.fit]||'')+' ':'';
@@ -4923,27 +4948,10 @@ const CPIMG = {
     const art=(c.cat==='scarpe'||c.cat==='pantaloni'||['guanti','calze','occhiali'].includes(c.type))?'one pair of':'one single';
     return `Professional e-commerce product photo of ${art} ${col} ${fit}${who}${t}, shown alone as a flat lay or on an invisible ghost mannequin, centered, entire item visible, plain pure white background, soft even studio lighting, realistic fabric texture, no person, no text, no logo, no brand, no watermark. Square image.`;
   },
-  async gen(c){
-    const pref=lsGet('armadio-gemini-imgmodel'); const models=[...new Set([pref,...this.MODELS].filter(Boolean))]; let last;
-    for(const m of models){
-      try{
-        const body=gc=>({contents:[{role:'user',parts:[{text:this.prompt(c)}]}], generationConfig:gc});
-        let j; try{ j=await GEMINI.req('models/'+m+':generateContent', body({responseModalities:['IMAGE'], imageConfig:{aspectRatio:'1:1'}}), 90000); }
-        catch(e){ if(e.status===400 && /imageConfig|aspect|Unknown name/i.test(e.message)) j=await GEMINI.req('models/'+m+':generateContent', body({responseModalities:['TEXT','IMAGE']}), 90000); else throw e; }
-        const part=((j.candidates||[])[0]?.content?.parts||[]).find(p=>(p.inlineData||p.inline_data));
-        if(!part) throw new Error('nessuna immagine nella risposta');
-        const d=part.inlineData||part.inline_data; lsSet('armadio-gemini-imgmodel',m);
-        const bin=atob(d.data); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
-        return await this.shrink(new Blob([u],{type:d.mimeType||d.mime_type||'image/png'}));
-      }catch(e){ last=e; if(e.status===404 || (e.status===400 && /model|modalit/i.test(e.message))) continue; throw e; }
-    }
-    throw last||new Error('nessun modello per le immagini');
-  },
+  async gen(c){ return this.shrink(await GEMINI.image([{text:this.prompt(c)}])); },
   // riduco la foto (max 640 px, JPEG) per non occupare spazio
   async shrink(b){ try{ const im=await createImageBitmap(b); const s=Math.min(1,640/Math.max(im.width,im.height)); const cv=document.createElement('canvas'); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height); return await canvasToBlob(cv,'image/jpeg',0.86) || b; }catch(e){ return b; } },
-  explain(e){ if(e&&e.status===429) return 'La tua chiave Gemini ha finito le immagini disponibili per ora (con il piano gratuito sono poche al giorno): riprova più tardi.';
-    if(e&&(e.status===403||(e.status===400&&/billing|paid|free tier|not available/i.test(e.message)))) return 'La tua chiave Gemini non permette di creare immagini (in alcuni paesi serve il piano a pagamento di Google AI Studio).';
-    return GEMINI.explain(e); },
+  explain(e){ return GEMINI.imgExplain(e); },
   async generateAll(root){
     if(this.busy || !GEMINI.on()) return;
     const seen=new Set(); const list=[];
@@ -5041,6 +5049,343 @@ function bindCompleta(v){
       try{ CP_GEM=await Loader.run('advice', ()=>cpAskGemini()); if(!CP_GEM.recs.length) toast('Gemini non ha proposto capi nuovi validi: riprova più tardi.'); render(); }
       catch(err){ console.warn(err); gb.disabled=false; toast(GEMINI.explain(err)); } }
   });
+}
+</script>
+<script>
+"use strict";
+/* ================= AGGIUNGERE I CAPI COME IN ACLOSET =================
+   Un solo pulsante "Aggiungi" con tutte le strade: foto di un capo, più foto insieme, più capi in una foto,
+   link del negozio, screenshot degli ordini online. Le ultime tre usano Gemini con la chiave dell'utente. */
+
+/* ---------- Gemini: testo/JSON (con strumenti) e immagini ---------- */
+GEMINI.json = async function(parts, opts={}){
+  const body={contents:[{role:'user',parts}]};
+  if(opts.tools) body.tools=opts.tools; else body.generationConfig={responseMimeType:'application/json'};
+  let j;
+  try{ j=await this.req('models/'+this.model()+':generateContent', body, opts.timeout||90000); }
+  catch(e){ if(e.status===404){ lsSet('armadio-gemini-model-auto',''); const m=await this.pickModel(); if(!m) throw e; j=await this.req('models/'+m+':generateContent', body, opts.timeout||90000); } else throw e; }
+  const txt=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+  const s=txt.indexOf('{'), e=txt.lastIndexOf('}');
+  if(s<0||e<s) throw new Error('risposta non leggibile');
+  try{ return JSON.parse(txt.slice(s,e+1)); }catch(err){ throw new Error('risposta non leggibile'); }
+};
+GEMINI.IMG_MODELS=['gemini-nano-banana-2.1','gemini-3.1-flash-image','gemini-3.1-flash-lite-image','gemini-2.5-flash-image'];
+// crea o modifica un'immagine: parts può contenere una foto (inline_data) e il testo della richiesta
+GEMINI.image = async function(parts){
+  const pref=lsGet('armadio-gemini-imgmodel'); const models=[...new Set([pref,...this.IMG_MODELS].filter(Boolean))]; let last;
+  for(const m of models){
+    try{
+      const body=gc=>({contents:[{role:'user',parts}], generationConfig:gc});
+      let j; try{ j=await this.req('models/'+m+':generateContent', body({responseModalities:['IMAGE'], imageConfig:{aspectRatio:'1:1'}}), 120000); }
+      catch(e){ if(e.status===400 && /imageConfig|aspect|Unknown name/i.test(e.message)) j=await this.req('models/'+m+':generateContent', body({responseModalities:['TEXT','IMAGE']}), 120000); else throw e; }
+      const part=((j.candidates||[])[0]?.content?.parts||[]).find(p=>(p.inlineData||p.inline_data));
+      if(!part) throw new Error('nessuna immagine nella risposta');
+      const d=part.inlineData||part.inline_data; lsSet('armadio-gemini-imgmodel',m);
+      const bin=atob(d.data); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+      return new Blob([u],{type:d.mimeType||d.mime_type||'image/png'});
+    }catch(e){ last=e; if(e.status===404 || (e.status===400 && /model|modalit/i.test(e.message))) continue; throw e; }
+  }
+  throw last||new Error('nessun modello per le immagini');
+};
+GEMINI.imgExplain = e => (e&&e.status===429) ? 'Gemini ha finito le immagini disponibili per ora (con il piano gratuito sono poche al giorno): riprova più tardi.'
+  : (e&&(e.status===403||(e.status===400&&/billing|paid|free tier|not available/i.test(e.message)))) ? 'La tua chiave Gemini non permette di creare immagini (in alcuni paesi serve il piano a pagamento di Google AI Studio).' : GEMINI.explain(e);
+// foto → parte "inline_data" (JPEG su sfondo bianco, lato massimo N)
+async function geminiImagePart(src, N=1280){
+  const w=src.naturalWidth||src.width, h=src.naturalHeight||src.height; const s=Math.min(1,N/Math.max(w,h));
+  const c=document.createElement('canvas'); c.width=Math.round(w*s); c.height=Math.round(h*s); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(src,0,0,c.width,c.height);
+  return {inline_data:{mime_type:'image/jpeg', data:c.toDataURL('image/jpeg',0.88).split(',')[1]}};
+}
+// valori ammessi, scritti per Gemini
+function geminiEnums(){
+  const uomo=G()==='uomo';
+  return `Allowed "category" and "type" ids (category: types):
+${Object.entries(TYPES).filter(([c])=>!(uomo&&c==='gonne')).map(([c,l])=>c+': '+l.filter(t=>!(uomo&&t[2]==='d')).map(t=>t[0]).join(', ')).join('\n')}
+Allowed colour ids: ${Object.keys(COL).filter(c=>c!=='fantasia'&&!COL[c].custom).join(', ')}
+Allowed "pattern" ids: ${PATTERNS.map(p=>p[0]).join(', ')}
+Allowed "material" ids: ${MATERIALS.map(p=>p[0]).join(', ')}`;
+}
+// un capo descritto da Gemini → campi dell'app (scarta tutto ciò che non è ammesso)
+function geminiItemFields(o){
+  const F=GEMINI.normalize({category:o.category, type:o.type, primary_color:o.primary_color||o.color, secondary_colors:o.secondary_colors||[], pattern:o.pattern, material:o.material});
+  const out={}; for(const [k,v] of Object.entries(F)) if(k!=='notGarment') out[k]=v.v;
+  const price=num(o.price); if(price!=null && price>0 && price<100000) out.price=Math.round(price*100)/100;
+  if(typeof o.brand==='string' && o.brand.trim() && o.brand.length<40 && !/^(null|none|unknown)$/i.test(o.brand.trim())) out.brand=o.brand.trim();
+  if(typeof o.size==='string' && o.size.trim() && o.size.length<16) out.size=o.size.trim();
+  if(typeof o.order_date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(o.order_date) && o.order_date<=todayStr()) out.bought=o.order_date;
+  if(typeof o.name==='string' && o.name.trim()){ let n=o.name.trim().slice(0,70); if(n===n.toUpperCase() && /[A-ZÀ-Ý]/.test(n)) n=n.charAt(0)+n.slice(1).toLowerCase(); out.label=n; }
+  return out;
+}
+
+/* ---------- Chiave Gemini: finestra unica (usata da foto, link, ordini) ---------- */
+function geminiSetup(purpose, onDone){
+  const m=openModal(`<h3>Attiva Gemini</h3>
+    <p>${esc(purpose)} Serve una <b>tua chiave gratuita</b> di Google, da creare una volta sola:</p>
+    <ol class="cp-steps"><li>Apri <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e accedi con il tuo account Google.</li><li>Premi <b>Create API key</b> (o “Crea chiave API”), poi <b>Copia chiave</b>: inizia con <b>AQ.</b> oppure <b>AIza</b>.</li><li>Incollala qui sotto e premi <b>Salva e continua</b>.</li></ol>
+    <div class="gem-key"><input class="input" id="gs-key" type="password" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave (AQ.… oppure AIza…)" aria-label="Chiave Gemini API"><button type="button" class="btn sm ghost" id="gs-show">Mostra</button></div>
+    <p class="small muted" style="margin:0">La chiave resta solo su questo dispositivo. A Gemini mando soltanto quello che serve per questa funzione (la foto, il link o lo screenshot), mai i tuoi dati di accesso. Con il piano gratuito ci sono limiti giornalieri.</p>
+    <p class="set-status" id="gs-st" role="status" style="margin:0"></p>
+    <div class="modal-foot"><button class="btn" data-close>Annulla</button><button class="btn accent" id="gs-ok">Salva e continua</button></div>`);
+  const k=$('#gs-key',m), st=$('#gs-st',m);
+  $('#gs-show',m).onclick=()=>{ const sh=k.type==='password'; k.type=sh?'text':'password'; $('#gs-show',m).textContent=sh?'Nascondi':'Mostra'; };
+  $('#gs-ok',m).onclick=async()=>{ const val=k.value.trim();
+    if(!/^[A-Za-z0-9_.\-]{20,200}$/.test(val)){ st.className='set-status err'; st.textContent='Incolla la chiave completa (inizia con AQ. oppure AIza).'; k.focus(); return; }
+    const btn=$('#gs-ok',m); btn.disabled=true; st.className='set-status'; st.textContent='Provo la chiave…';
+    lsSet('armadio-gemini-key',val); lsSet('armadio-gemini-on','1'); lsSet('armadio-gemini-model-auto','');
+    try{ await GEMINI.test(); closeModal(m); toast('Gemini è attivo'); onDone && onDone(); }
+    catch(e){ if([400,401,403].includes(e.status)){ try{ localStorage.removeItem('armadio-gemini-key'); }catch(_){} } st.className='set-status err'; st.textContent=GEMINI.explain(e); btn.disabled=false; } };
+}
+const needGemini = (purpose, go) => GEMINI.on() ? go() : geminiSetup(purpose, go);
+
+/* ---------- "Aggiungi": tutte le strade ---------- */
+function openAddSheet(){
+  if(isDemo()){ exitDemo(); location.hash='armadio'; }
+  const gem=GEMINI.on();
+  const opts=[
+    ['photo','camera','Foto di un capo','Scatta o scegli una foto: tolgo lo sfondo e, se vuoi, riconosco il capo.',false],
+    ['multi','images','Più foto insieme','Scegli tante foto dalla galleria: una scheda per ogni capo.',false],
+    ['detect','layers','Più capi in una foto','Un outfit indossato o capi stesi sul letto: li trovo e li separo uno per uno.',true],
+    ['link','link','Da un link del negozio','Incolla il link del prodotto: leggo nome, marca, prezzo, colori e foto.',true],
+    ['orders','receipt','Dai tuoi ordini online','Screenshot dello storico ordini o delle email di conferma (Zara, Shein, Amazon…).',true],
+  ];
+  const m=openModal(`<h3>Aggiungi all'armadio</h3><div class="addsheet">${opts.map(([k,ic,t,d,g])=>`<button type="button" class="addopt" data-add="${k}"><span class="addopt-ico">${ico(ic)}</span><span class="addopt-txt"><b>${t}</b><span>${d}</span>${g?`<em class="pill addopt-gem">${gem?'Gemini':'Gemini · da attivare'}</em>`:''}</span></button>`).join('')}</div>`);
+  m.classList.add('addsheet-modal');
+  $$('[data-add]',m).forEach(b=>b.onclick=()=>{ const k=b.dataset.add; closeModal(m);
+    if(k==='photo') openItemForm(null);
+    else if(k==='multi') $('#file-multi').click();
+    else if(k==='detect') needGemini('Per trovare più capi in una foto uso Gemini.', ()=>pickImages(false, fs=>openDetectImport(fs[0])));
+    else if(k==='link') needGemini('Per leggere la pagina del negozio uso Gemini.', ()=>openLinkImport({target:'armadio'}));
+    else if(k==='orders') needGemini('Per leggere gli screenshot degli ordini uso Gemini.', ()=>openOrderImport());
+  });
+}
+function pickImages(multiple, cb){
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; if(multiple) inp.multiple=true;
+  inp.onchange=()=>{ const fs=Array.from(inp.files||[]).filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|heic)$/i.test(f.name)); if(fs.length) cb(fs); };
+  inp.click();
+}
+const cropCanvasBox = (src, box, pad=0.04) => {
+  const W=src.width, H=src.height; let [y0,x0,y1,x1]=box.map(v=>Math.max(0,Math.min(1000,+v||0))/1000);
+  if(y1<y0) [y0,y1]=[y1,y0]; if(x1<x0) [x0,x1]=[x1,x0];
+  const pw=(x1-x0)*pad, ph=(y1-y0)*pad; x0=Math.max(0,x0-pw); x1=Math.min(1,x1+pw); y0=Math.max(0,y0-ph); y1=Math.min(1,y1+ph);
+  const cw=Math.max(8,Math.round((x1-x0)*W)), ch=Math.max(8,Math.round((y1-y0)*H));
+  const c=document.createElement('canvas'); c.width=cw; c.height=ch; c.getContext('2d').drawImage(src, Math.round(x0*W), Math.round(y0*H), cw, ch, 0, 0, cw, ch); return c;
+};
+const validBox = b => Array.isArray(b) && b.length===4 && b.every(v=>isFinite(+v)) && Math.abs(b[2]-b[0])>15 && Math.abs(b[3]-b[1])>15;
+
+/* ---------- Da un link del negozio ---------- */
+function firstURL(t){ const m=String(t||'').match(/https?:\/\/[^\s<>"']+/i); return m ? m[0].replace(/[),.;]+$/,'') : ''; }
+async function fetchImageBlob(urls){
+  for(const u of urls){
+    if(!/^https:\/\//i.test(u)) continue;
+    try{ const r=await fetch(u,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer'}); if(!r.ok) continue; const b=await r.blob(); if(b.size>3000 && /^image\//.test(b.type||'image/')) return b; }catch(e){}
+  }
+  return null;
+}
+function openLinkImport(opts={}){
+  let target=opts.target||'armadio';
+  const m=openModal(`<h3>Aggiungi da un link</h3>
+    <p class="muted" style="margin-top:-6px">Nel negozio copia il link della pagina del prodotto e incollalo qui.</p>
+    <div class="gem-key"><input class="input" id="li-url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.negozio.it/prodotto…" value="${esc(opts.url||'')}" aria-label="Link del prodotto"><button type="button" class="btn sm" id="li-paste">Incolla</button></div>
+    <div><div class="flabel">Dove lo metto</div><div class="chips" id="li-tg">${[['armadio','Nell\'armadio (ce l\'ho)'],['wish','Nella wishlist (lo vorrei)']].map(([v,l])=>`<button type="button" class="chip ${target===v?'on':''}" data-v="${v}">${l}</button>`).join('')}</div></div>
+    <div id="li-res"></div>
+    <div class="modal-foot"><button class="btn" data-close>Annulla</button><button class="btn accent" id="li-go">Leggi la pagina</button></div>`);
+  const res=$('#li-res',m);
+  $('#li-tg',m).onclick=e=>{ const b=e.target.closest('.chip'); if(!b) return; target=b.dataset.v; $$('#li-tg .chip',m).forEach(x=>x.classList.toggle('on',x===b)); };
+  $('#li-paste',m).onclick=async()=>{ try{ const t=await navigator.clipboard.readText(); const u=firstURL(t)||t.trim(); if(u) $('#li-url',m).value=u; }catch(e){ toast('Tieni premuto nel campo e scegli Incolla'); $('#li-url',m).focus(); } };
+  let data=null;
+  const finish=async(blob)=>{
+    closeModal(m);
+    const fields=data.fields, url=data.url;
+    const name = fields.label || '';
+    if(target==='wish'){
+      const preset={name:name||'Desiderio', cat:fields.cat||'top', type:fields.type||'', colors:fields.colors||[], brand:fields.brand||'', price:fields.price??'', url, notes:''};
+      openWishForm(null, preset, blob ? new File([blob],'prodotto.jpg',{type:blob.type||'image/jpeg'}) : null);
+    } else {
+      if(isDemo()) exitDemo(true);
+      const preset={name, autoName:false, cat:fields.cat||'top', type:fields.type||'', colors:fields.colors||[], brand:fields.brand||'', price:fields.price??'', pattern:fields.pattern||'', material:fields.material||'', notes:'Dal negozio: '+url};
+      if(!name){ delete preset.name; }
+      openItemForm(null, blob ? new File([blob],'prodotto.jpg',{type:blob.type||'image/jpeg'}) : null, preset);
+    }
+  };
+  $('#li-go',m).onclick=async()=>{
+    const url=firstURL($('#li-url',m).value)||'';
+    if(!/^https?:\/\/[^\s]+\.[^\s]+/i.test(url)){ toast('Incolla un link completo, che inizia con https://'); $('#li-url',m).focus(); return; }
+    const btn=$('#li-go',m); btn.disabled=true; res.innerHTML='';
+    try{
+      const o=await Loader.run('link', ()=>GEMINI.json([{text:`Open this online-shop product page and read the product shown: ${url}
+Return ONLY a JSON object (no other text) with these keys:
+{"found": true/false (false if the page is not a fashion product or cannot be read), "name": product name as on the page, "brand": brand, "price": current price as a number, "currency": "EUR"/..., "category": id, "type": id, "primary_color": id, "secondary_colors": [ids], "pattern": id, "material": id, "image_urls": [up to 4 absolute https URLs of the main product photos, the photo of the item alone first]}
+Use null when unknown. Never invent data that is not on the page.
+${geminiEnums()}`}], {tools:[{url_context:{}},{google_search:{}}]}));
+      if(!o || o.found===false){ res.innerHTML=`<div class="banner warn"><span>Non riesco a leggere questa pagina (alcuni negozi bloccano la lettura automatica). Puoi aggiungere il capo con una foto o uno screenshot.</span></div>`; btn.disabled=false; return; }
+      data={url, fields:geminiItemFields(o)};
+      const imgs=(Array.isArray(o.image_urls)?o.image_urls:[]).filter(u=>typeof u==='string' && /^https:\/\//i.test(u)).slice(0,4);
+      const blob=await Loader.run('link', ()=>fetchImageBlob(imgs));
+      if(blob) return finish(blob);
+      // il negozio non lascia scaricare la foto: la fai copiare all'utente
+      const f=data.fields;
+      res.innerHTML=`<div class="li-found"><b>${esc(f.label||'Prodotto trovato')}</b><span class="muted small">${esc([f.brand, f.price!=null?money(f.price):'', f.cat&&CAT[f.cat]?CAT[f.cat].label:''].filter(Boolean).join(' · '))}</span></div>
+        ${imgs.length?`<div class="li-imgs">${imgs.map(u=>`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" loading="lazy">`).join('')}</div>`:''}
+        <p class="small" style="margin:8px 0 0">Questo negozio non mi lascia scaricare la foto. ${imgs.length?'Tieni premuto su una foto qui sopra (o tasto destro) → <b>Copia immagine</b>, poi premi <b>Incolla foto</b>.':'Salvala dal sito o fai uno screenshot, poi premi <b>Scegli foto</b>.'}</p>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="li-pastei">Incolla foto</button><button type="button" class="btn sm" id="li-pick">Scegli foto</button><button type="button" class="btn sm ghost" id="li-skip">Continua senza foto</button></div>`;
+      $$('.li-imgs img',res).forEach(im=>im.onerror=()=>im.remove());
+      const useFile=f=>finish(f);
+      m.parentElement._onPaste=f=>useFile(f);
+      $('#li-pastei',m).onclick=()=>pasteButton(useFile);
+      $('#li-pick',m).onclick=()=>pickImages(false, fs=>useFile(fs[0]));
+      $('#li-skip',m).onclick=()=>finish(null);
+      btn.textContent='Rileggi la pagina'; btn.disabled=false;
+    }catch(e){ console.warn(e); res.innerHTML=`<div class="banner warn"><span>${esc(GEMINI.explain(e))}</span></div>`; btn.disabled=false; }
+  };
+  if(opts.url && opts.auto) setTimeout(()=>$('#li-go',m).click(),50);
+}
+
+/* ---------- Revisione comune (più capi in una foto, ordini) ---------- */
+// cands: [{crop:canvas, fields:{cat,type,colors,…,label}, on:true, worn}]
+function importReview(cands, opts){
+  const types=cat=>typesFor(cat).map(t=>[t[0],t[1]]);
+  const m=openModal(`<h3>${esc(opts.title)}</h3><p class="muted" style="margin-top:-6px">${esc(opts.sub)}</p>
+    <div class="imp-list">${cands.map((c,i)=>`<div class="imp-row ${c.on?'':'off'}" data-i="${i}">
+      <label class="imp-chk"><input type="checkbox" ${c.on?'checked':''} aria-label="Aggiungi questo capo"></label>
+      <div class="imp-img"></div>
+      <div class="imp-fields">
+        <input class="input imp-name" value="${esc(c.fields.label||'')}" placeholder="Nome (facoltativo)">
+        <div class="imp-sel"><select class="input imp-cat"><option value="">Categoria…</option>${visibleCats(c.fields.cat).map(x=>`<option value="${x.id}" ${c.fields.cat===x.id?'selected':''}>${x.label}</option>`).join('')}</select>
+        <select class="input imp-type"><option value="">Tipo…</option>${(c.fields.cat?types(c.fields.cat):[]).map(([v,l])=>`<option value="${v}" ${c.fields.type===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>
+        <div class="imp-meta small muted">${(c.fields.colors||[]).map(k=>colorSw(k)).join('')} ${esc([(c.fields.colors||[]).map(k=>COL[k]?COL[k].label:'').filter(Boolean).join(', '), c.fields.brand, c.fields.price!=null?money(c.fields.price):'', c.fields.size&&('taglia '+c.fields.size), c.fields.bought&&fmtDate(c.fields.bought)].filter(Boolean).join(' · '))}</div>
+      </div></div>`).join('')}</div>
+    ${opts.regen!=null?`<label class="check" style="margin-top:12px"><input type="checkbox" id="imp-regen" ${opts.regen?'checked':''}> Ricrea ogni capo come foto da negozio con Gemini <span class="muted small">(consigliato per i capi indossati; usa le immagini del tuo piano)</span></label>`:''}
+    <div class="modal-foot"><button class="btn" data-close>Annulla</button><button class="btn accent" id="imp-go">Aggiungi</button></div>`, {wide:true});
+  $$('.imp-row',m).forEach(r=>{ const c=cands[+r.dataset.i]; const t=c.crop;
+    if(t){ const im=document.createElement('canvas'); const s=Math.min(1,160/Math.max(t.width,t.height)); im.width=Math.round(t.width*s); im.height=Math.round(t.height*s); im.getContext('2d').drawImage(t,0,0,im.width,im.height); $('.imp-img',r).appendChild(im); }
+    else $('.imp-img',r).innerHTML=silhouette(c.fields.cat||'top',(c.fields.colors||[])[0])+'<span class="imp-nophoto">senza foto</span>';
+    $('input[type=checkbox]',r).onchange=e=>{ c.on=e.target.checked; r.classList.toggle('off',!c.on); upd(); };
+    $('.imp-cat',r).onchange=e=>{ c.fields.cat=e.target.value; c.fields.type=''; $('.imp-type',r).innerHTML='<option value="">Tipo…</option>'+(c.fields.cat?types(c.fields.cat):[]).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join(''); };
+    $('.imp-type',r).onchange=e=>{ c.fields.type=e.target.value; };
+    $('.imp-name',r).oninput=e=>{ c.fields.label=e.target.value; };
+  });
+  const upd=()=>{ const n=cands.filter(c=>c.on).length; const b=$('#imp-go',m); b.textContent=n?`Aggiungi ${n} ${n===1?'capo':'capi'}`:'Aggiungi'; b.disabled=!n; };
+  upd();
+  $('#imp-go',m).onclick=async()=>{
+    const sel=cands.filter(c=>c.on);
+    const miss=sel.filter(c=>!c.fields.cat); if(miss.length){ toast('Scegli la categoria per tutti i capi selezionati'); return; }
+    const regen=!!($('#imp-regen',m)&&$('#imp-regen',m).checked);
+    closeModal(m); if(isDemo()) exitDemo(true);
+    let done=0, failImg=null; const total=sel.length;
+    const cancel={stop:false};
+    Loader.show(regen?'shop':'import',{onCancel:()=>{ cancel.stop=true; }});
+    for(const c of sel){
+      if(cancel.stop) break;
+      Loader.progress(done/total, `Capo ${done+1} di ${total}`);
+      try{
+        if(c.noPhoto){ const f=c.fields; const it={id:uid(), kind:'item', cat:f.cat, type:f.type||'', colors:f.colors||[], brand:f.brand||'', size:f.size||'', price:f.price??'', bought:f.bought||'', seasons:[], occasions:[], status:'attivo', notes:opts.notes||'', fav:false, pattern:f.pattern||'', material:f.material||'', uso:'qualche', img:null, created:Date.now()};
+          const nm=(f.label||'').trim(); if(nm && opts.keepNames){ it.name=nm; it.autoName=false; } else { it.name=autoItemName(it); it.autoName=true; }
+          Store.put('item', it); done++; continue; }
+        let base=drawScaled(c.crop, 1200, 0, 480), method=opts.method||lsGet('armadio-cut')||'ai';
+        if(regen && !failImg){
+          try{ const b=await GEMINI.image([await geminiImagePart(c.crop,1024), {text:`From this photo, recreate ONLY the ${CP_EN_TYPE[c.fields.cat+'/'+c.fields.type]||((CAT[c.fields.cat]||{}).short||'clothing item')}${c.fields.colors&&c.fields.colors[0]&&CP_EN_COL[c.fields.colors[0]]?' ('+CP_EN_COL[c.fields.colors[0]]+')':''} as a clean e-commerce product photo: the exact same item (same colours, pattern, logos, details and proportions), shown alone as a flat lay or on an invisible ghost mannequin, no person, no other items, plain pure white background, soft studio light, square image.`}]);
+            base=drawScaled(await loadImageFile(new File([b],'g.png',{type:b.type})), 1200, 0, 480); method='rapido'; }
+          catch(e){ failImg=e; }
+        }
+        await nextFrame();
+        const r=await cutout(base, method, 30, null);
+        const res=composeCut(base, r.alpha, r.rgb);
+        const f=c.fields; const it={id:uid(), kind:'item', cat:f.cat, type:f.type||'', colors:(f.colors&&f.colors.length)?f.colors:((analyzeColors(res,!!r.alpha)||{}).primary?[analyzeColors(res,!!r.alpha).primary]:[]), brand:f.brand||'', size:f.size||'', price:f.price??'', bought:f.bought||'', seasons:[], occasions:[], status:'attivo', notes:opts.notes||'', fav:false, pattern:f.pattern||'', material:f.material||'', uso:'qualche', created:Date.now()};
+        const blob=await exportItemImage(res, !!r.alpha); it.img=await Store.saveImage(blob); it.cut=!!r.alpha;
+        const nm=(f.label||'').trim(); if(nm && opts.keepNames){ it.name=nm; it.autoName=false; } else { it.name=autoItemName(it); it.autoName=true; }
+        Store.put('item', it); done++;
+      }catch(e){ console.warn('import', e); }
+      await nextFrame();
+    }
+    Loader.progress(1,''); await Loader.hide(); location.hash='armadio'; render();
+    toast(done===1?'1 capo aggiunto all\'armadio':`${done} capi aggiunti all'armadio`);
+    if(failImg) setTimeout(()=>toast(GEMINI.imgExplain(failImg)+' Ho usato le foto originali.'), 2800);
+  };
+}
+
+/* ---------- Più capi in una foto ---------- */
+async function openDetectImport(file){
+  let img; try{ img=await loadImageFile(file); }catch(e){ toast('Non riesco ad aprire questa foto.'); return; }
+  const src=drawScaled(img, 2000);
+  try{
+    const o=await Loader.run('detect', async()=>GEMINI.json([await geminiImagePart(src,1600), {text:`Find every distinct clothing item, pair of shoes, bag and accessory visible in this photo (worn by a person, on a hanger or laid out). Ignore tiny or heavily hidden items.
+Return ONLY JSON: {"items":[{"name":"short Italian name, e.g. Jeans blu","category":id,"type":id,"primary_color":id,"secondary_colors":[ids],"pattern":id,"material":id,"worn":true/false,"box_2d":[ymin,xmin,ymax,xmax] tight around the item, normalised 0-1000}]}
+${geminiEnums()}`}]));
+    const cands=(o.items||[]).filter(x=>validBox(x.box_2d)).slice(0,12).map(x=>({crop:cropCanvasBox(src,x.box_2d,0.05), fields:geminiItemFields(x), worn:!!x.worn, on:true}));
+    if(!cands.length){ toast('Non ho trovato capi in questa foto: prova con una foto più nitida.'); return; }
+    importReview(cands, {title:`Ho trovato ${cands.length} ${cands.length===1?'capo':'capi'}`, sub:'Togli la spunta a quelli che non vuoi aggiungere e correggi categoria e tipo se serve.', regen:cands.some(c=>c.worn), keepNames:true});
+  }catch(e){ console.warn(e); toast(GEMINI.explain(e)); }
+}
+
+/* ---------- Dai tuoi ordini online (screenshot) ---------- */
+function openOrderImport(files){
+  const shots=[];
+  const m=openModal(`<h3>Importa dai tuoi ordini</h3>
+    <ol class="cp-steps"><li>Apri lo <b>storico ordini</b> del negozio (app o sito di Zara, Shein, Amazon, H&amp;M…) oppure l'<b>email di conferma</b> dell'ordine.</li><li>Fai uno o più <b>screenshot</b> in cui si vedono le foto e i nomi dei capi.</li><li>Aggiungili qui: leggo ogni capo con foto, nome, prezzo, taglia e data, poi scegli tu cosa aggiungere.</li></ol>
+    <div class="ord-shots" id="ord-shots"></div>
+    <div class="row"><button type="button" class="btn" id="ord-pick">${ico('images')}Scegli screenshot</button><button type="button" class="btn" id="ord-paste">Incolla</button></div>
+    <p class="small muted" style="margin:0">Gli screenshot vengono inviati a Gemini solo per leggere gli articoli. Se nello screenshot si vedono indirizzo o dati di pagamento, ritaglialo prima.</p>
+    <div class="modal-foot"><button class="btn" data-close>Annulla</button><button class="btn accent" id="ord-go" disabled>Leggi gli ordini</button></div>`);
+  const paint=()=>{ $('#ord-shots',m).innerHTML=shots.map((s,i)=>`<div class="ord-shot"><img src="${s.url}" alt=""><button type="button" class="x" data-rm="${i}" aria-label="Togli">×</button></div>`).join(''); $('#ord-go',m).disabled=!shots.length; $('#ord-go',m).textContent=shots.length>1?`Leggi ${shots.length} screenshot`:'Leggi gli ordini'; };
+  const add=fs=>{ for(const f of fs){ if(shots.length>=8) break; shots.push({file:f, url:URL.createObjectURL(f)}); } paint(); };
+  $('#ord-shots',m).onclick=e=>{ const b=e.target.closest('[data-rm]'); if(!b) return; shots.splice(+b.dataset.rm,1); paint(); };
+  $('#ord-pick',m).onclick=()=>pickImages(true, add);
+  $('#ord-paste',m).onclick=()=>pasteButton(f=>add([f]));
+  m.parentElement._onPaste=f=>add([f]);
+  if(files && files.length) add(files);
+  $('#ord-go',m).onclick=async()=>{
+    const cands=[]; let err=null, k=0;
+    Loader.show('orders');
+    for(const s of shots){
+      Loader.progress(k/shots.length, shots.length>1?`Screenshot ${k+1} di ${shots.length}`:''); k++;
+      try{
+        const img=await loadImageFile(s.file); const src=drawScaled(img, 2400);
+        const o=await GEMINI.json([await geminiImagePart(src,2000), {text:`This is a screenshot of an online-shop order history, receipt or order confirmation email. List every purchased clothing item, pair of shoes, bag or fashion accessory (skip anything else, skip returned or cancelled items if clearly marked).
+Return ONLY JSON: {"items":[{"name":"product name as shown","brand":"brand or shop name","price":number (price of one item),"currency":"EUR","size":"size as shown","order_date":"YYYY-MM-DD or null","category":id,"type":id,"primary_color":id,"secondary_colors":[ids],"pattern":id,"material":id,"box_2d":[ymin,xmin,ymax,xmax] of the product photo thumbnail normalised 0-1000, or null if there is no photo}]}
+Read only what is written or visible; use null when unknown.
+${geminiEnums()}`}]);
+        for(const x of (o.items||[]).slice(0,30)){ const f=geminiItemFields(x); if(!f.cat) continue;
+          cands.push(validBox(x.box_2d) ? {crop:cropCanvasBox(src,x.box_2d,0.02), fields:f, on:true} : {crop:null, noPhoto:true, fields:f, on:false}); }
+      }catch(e){ console.warn(e); err=e; }
+    }
+    await Loader.hide();
+    if(!cands.length){ toast(err?GEMINI.explain(err):'Non ho trovato capi in questi screenshot.'); return; }
+    closeModal(m);
+    importReview(cands, {title:`Ho trovato ${cands.length} ${cands.length===1?'articolo':'articoli'}`, sub:'Togli la spunta a quelli che non vuoi aggiungere. Quelli senza foto restano senza spunta: puoi aggiungerli lo stesso.', regen:false, keepNames:true, method:'rapido', notes:'Importato dagli ordini online'});
+  };
+}
+
+/* ---------- Condividi verso il Diario (Android, app installata) ---------- */
+async function handleShared(){
+  if(!/[?&]condiviso=/.test(location.search)) return;
+  history.replaceState(null,'',location.pathname+location.hash);
+  let meta=null; const files=[];
+  try{ const c=await caches.open('diario-condivisi'); const r=await c.match(new URL('condiviso/meta',location.href).href); if(r) meta=await r.json();
+    for(let i=0;i<((meta&&meta.n)||0);i++){ const fr=await c.match(new URL('condiviso/file-'+i,location.href).href); if(fr){ const b=await fr.blob(); files.push(new File([b], decodeURIComponent(fr.headers.get('x-name')||'foto.jpg'), {type:b.type||'image/jpeg'})); } }
+    for(const k of await c.keys()) await c.delete(k);
+  }catch(e){ console.warn(e); }
+  if(!meta) return;
+  const url=firstURL(meta.url)||firstURL(meta.text)||firstURL(meta.title);
+  if(files.length){
+    const m=openModal(`<h3>Cosa vuoi fare con ${files.length===1?'questa immagine':'queste immagini'}?</h3><div class="addsheet">${[
+      ['item','camera','Aggiungere '+(files.length===1?'il capo':'i capi')+' all\'armadio','Una scheda per ogni foto.'],
+      ['detect','layers','Trovare più capi nella foto','Un outfit o più capi insieme (Gemini).'],
+      ['orders','receipt','È uno screenshot di un ordine','Leggo gli articoli acquistati (Gemini).'],
+      ['wish','heart','Metterlo nella wishlist','Un desiderio con questa foto.']].map(([k,ic,t,d])=>`<button type="button" class="addopt" data-sh="${k}"><span class="addopt-ico">${ico(ic)}</span><span class="addopt-txt"><b>${t}</b><span>${d}</span></span></button>`).join('')}</div>`);
+    $$('[data-sh]',m).forEach(b=>b.onclick=()=>{ const k=b.dataset.sh; closeModal(m); if(isDemo()) exitDemo(true);
+      if(k==='item') startAddFromFiles(files);
+      else if(k==='detect') needGemini('Per trovare più capi in una foto uso Gemini.', ()=>openDetectImport(files[0]));
+      else if(k==='orders') needGemini('Per leggere gli screenshot degli ordini uso Gemini.', ()=>openOrderImport(files));
+      else if(k==='wish') openWishForm(null, {url:url||''}, files[0]);
+    });
+  } else if(url){
+    needGemini('Per leggere la pagina del negozio uso Gemini.', ()=>openLinkImport({url, auto:true, target:'armadio'}));
+  }
+}
+
+/* ---------- Foto da negozio (nel modulo del capo) ---------- */
+async function makeShopPhoto(src){
+  const b=await GEMINI.image([await geminiImagePart(src,1280), {text:'Turn this photo into a clean e-commerce product photo of the same clothing item: keep exactly the same garment (colours, pattern, logos, texture, details and proportions), remove any person, hanger, hands and background, show it alone as a flat lay or on an invisible ghost mannequin, centered, plain pure white background, soft even studio lighting, no text, square image.'}]);
+  return new File([b],'foto-negozio.png',{type:b.type||'image/png'});
 }
 </script>
 <script>
@@ -5224,8 +5569,8 @@ function bindWishlist(v){
   $$('[data-wtab]',v).forEach(b=>b.onclick=()=>{ lsSet('armadio-wish-tab',b.dataset.wtab); render(); window.scrollTo({top:0}); });
   if(wishTab()==='completa') bindCompleta(v);
 }
-function openWishForm(id){
-  const w=id?clone(S.wish[id]):{id:uid(),name:'',cat:'top',colors:[],brand:'',price:'',url:'',priority:2,notes:'',img:null};
+function openWishForm(id, preset, file){
+  const w=id?clone(S.wish[id]):Object.assign({id:uid(),name:'',cat:'top',colors:[],brand:'',price:'',url:'',priority:2,notes:'',img:null},preset||{});
   let blob=null, removed=false;
   const c=id?wishCheck(w):null;
   const m=openModal(`<h3>${id?esc(w.name):'Nuovo desiderio'}</h3>
@@ -5248,6 +5593,7 @@ function openWishForm(id){
   $('#w-file',m).onchange=e=>{ const f=e.target.files[0]; if(f) wload(f); };
   m.parentElement._onPaste = f => wload(f);
   $('#w-paste',m).onclick=()=>pasteButton(wload);
+  if(file) wload(file);
   if($('#w-rm',m)) $('#w-rm',m).onclick=()=>{ removed=true; blob=null; $('#w-pb',m).innerHTML=silhouette($('#w-cat',m).value,chipVals(m,'colors')[0]); };
   const collect=async()=>{ w.name=$('#w-name',m).value.trim()||'Desiderio'; w.cat=$('#w-cat',m).value; const p=num($('#w-price',m).value); w.price=p==null?'':p; w.brand=$('#w-brand',m).value.trim(); w.priority=+$('#w-pr',m).value; w.url=$('#w-url',m).value.trim(); w.colors=chipVals(m,'colors'); w.notes=$('#w-notes',m).value.trim();
     if(blob){ const old=w.img; w.img=await Store.saveImage(blob); if(old) Store.dropImage(old); } else if(removed && w.img){ Store.dropImage(w.img); w.img=null; }
@@ -5434,7 +5780,7 @@ document.addEventListener('click',e=>{
   if(act==='view-mode'){ UI.view=a.dataset.v; lsSet('armadio-view', UI.view); render(); return; }
   if(act==='clear-filters'){ clearArmadioFilters(); render(); return; }
   if(act==='rm-filter'){ const f=a.dataset.f; if(f==='cat'){ UI.cat='all'; UI.type=''; UI.fit=''; } else if(f==='type'){ UI.type=''; UI.fit=''; } else if(f==='fit') UI.fit=''; else if(f==='uso') UI.uso=''; else if(f==='status') UI.status='attivo'; else if(f==='q') UI.q=''; render(); if(f==='q'){ const q=$('#arm-q'); if(q) q.focus(); } return; }
-  if(act==='add-item'){ if(isDemo()) { exitDemo(); location.hash='armadio'; } openItemForm(null); }
+  if(act==='add-item'){ openAddSheet(); }
   else if(act==='add-multi'){ $('#file-multi').click(); }
   else if(act==='item'){ if(UI.sel){ UI.sel.has(id)?UI.sel.delete(id):UI.sel.add(id); render(); } else openItem(id); }
   else if(act==='batch-cut'){ batchRecut(); }
@@ -5445,7 +5791,7 @@ document.addEventListener('click',e=>{
   else if(act==='outfit') openOutfit(id);
   else if(act==='new-outfit') openOutfitForm(null);
   else if(act==='new-trip') openTripForm(null);
-  else if(act==='new-wish') openWishForm(null);
+  else if(act==='new-wish'){ openMenu(a,[{icon:'plus',label:'Nuovo desiderio',run:()=>openWishForm(null)},{icon:'link',label:'Da un link del negozio',run:()=>needGemini('Per leggere la pagina del negozio uso Gemini.', ()=>openLinkImport({target:'wish'}))}],'Aggiungi alla wishlist'); }
   else if(act==='wear-today') openDay(todayStr());
   else if(act==='enter-demo') enterDemo();
   else if(act==='exit-demo') exitDemo();
@@ -5489,6 +5835,7 @@ Store.init().then(()=>{
   GSYNC.boot();
   const afterEntry=()=>GSYNC.afterFirst(()=>{ if(!G()) openGenderPicker(true); });
   if(GSYNC.entryNeeded()) GSYNC.openEntry(afterEntry); else afterEntry();
+  handleShared();
 });
 (function(){ const ic={"statistiche": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 19v-7M12 19V5M18 19v-10M3.5 19.5h17\"/></svg>", "valigie": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"7\" width=\"17\" height=\"12.5\" rx=\"2.5\"/><path d=\"M9 7V5.5c0-.8.7-1.5 1.5-1.5h3c.8 0 1.5.7 1.5 1.5V7M8 7v12.5M16 7v12.5\"/></svg>", "wishlist": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 19.5s-7.5-4.5-7.5-10A4.1 4.1 0 0 1 12 7.2a4.1 4.1 0 0 1 7.5 2.3c0 5.5-7.5 10-7.5 10Z\"/></svg>", "impostazioni": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/></svg>"}; const b=document.getElementById('bb-more'); if(!b) return;
   b.addEventListener('click',()=>{ const m=openModal(`<h3>Altre sezioni</h3><div class="sheet-more">${[['statistiche','Statistiche'],['valigie','Valigie'],['wishlist','Wishlist'],['impostazioni','Impostazioni']].map(([k,l])=>`<a href="#${k}" data-go-more data-v="${k}">${ic[k]}${l}</a>`).join('')}</div>${GSYNC.sheetRow()}`);
