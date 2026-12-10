@@ -978,7 +978,31 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
   .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:0 20px}.subnav::-webkit-scrollbar{display:none}.subnav a{flex:none}
 }
 /* ---- Home ---- */
-.home{max-width:1120px}
+.home{max-width:none}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:28px;align-items:start}
+.home-col{display:flex;flex-direction:column;min-width:0}
+@media (min-width:1101px){
+.home-col>.home-sec:first-child,.home-col>.home-card:first-child{margin-top:0}
+.home-side .home-sec{margin:22px 0 0}
+.home-side .home-card{margin-bottom:0}
+.home-side .week{gap:6px}
+.home-side .wday{padding:7px 2px;border-radius:12px}
+.home-side .wday .wimg{max-height:none}
+.home-side .home-brief{grid-template-columns:repeat(3,1fr);gap:10px}
+.home-side .brief{padding:12px}
+.home-side .brief b{font-size:22px}
+.home-side .brief>span{font-size:11.5px}
+.home-side .brief-cp{grid-column:1/-1}
+.home-side .wx{flex-direction:column;align-items:stretch}
+.home-side .wx .row{justify-content:flex-start}
+.home-main .today{margin-bottom:0}
+.home-main .today-body{grid-template-columns:minmax(260px,420px) 1fr}
+}
+@media (max-width:1100px){
+  .home-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .home-col{display:contents}
+  .o-wx{order:1;margin-bottom:16px!important}.o-today{order:2}.o-week{order:3}.o-ideas{order:4}.o-brief{order:5}
+}
 .home-head{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 18px}
 .home-head h2{margin:0}
 .home-date{margin:0 0 4px;color:var(--muted);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
@@ -1064,9 +1088,10 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.7';
+const APP_VERSION='4.7.1';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.7.1','Home riorganizzata sul computer: su schermi larghi è su due colonne, con l\'outfit di oggi e le idee a sinistra e meteo, settimana e guardaroba in breve a destra, senza spazi vuoti. Sul telefono resta com\'era'],
   ['4.7','Nuova struttura come Acloset: quattro aree, Home, Guardaroba, Outfit e Wishlist, con il pulsante + al centro per aggiungere. La Home mostra il meteo del giorno, l\'outfit di oggi pensato per quel meteo (lo indossi con un tocco o chiedi un\'altra proposta), la tua settimana, idee per te e il guardaroba in breve. Dentro Outfit trovi Outfit, Valigia e Calendario; dentro Guardaroba i capi e le statistiche; le impostazioni sono nell\'icona in alto'],
   ['4.6','Aggiungere i capi come in Acloset: il pulsante Aggiungi apre tutte le strade. Foto di un capo, più foto insieme, più capi in una foto (Gemini li trova e li separa, e può ricrearli come foto da negozio), da un link del negozio (Gemini legge nome, marca, prezzo, colori e foto; anche per la wishlist), dai tuoi ordini online (screenshot dello storico ordini o delle email: legge foto, nome, prezzo, taglia e data). Nel modulo del capo “Foto da negozio” trasforma una foto qualsiasi in una foto da catalogo. Su Android puoi condividere foto e link al Diario dal menu Condividi'],
   ['4.5.3','Gemini: accettate anche le nuove chiavi di Google AI Studio che iniziano con “AQ.”'],
@@ -5551,35 +5576,35 @@ function viewHome(){
   if(!act.length) return `<div class="home">`+head+`<section class="home-card home-empty"><h3>Inizia dal tuo guardaroba</h3><p>Aggiungi i capi che hai: con una foto, più foto insieme, da un link del negozio o dagli screenshot dei tuoi ordini. Poi qui ogni mattina trovi l'outfit pensato per il meteo del giorno.</p><button class="btn accent" data-act="add-item">${ico('plus')}Aggiungi i primi capi</button></section></div>`;
   // meteo
   const L=WX.loc(), d=WX.data||WX.cached();
-  const wx = !L ? `<section class="home-card wx wx-ask"><div class="wx-main">${WX.icon('cloudsun')}<div><b>Outfit in base al meteo</b><span class="muted small">Dimmi dove sei e ogni giorno ti propongo cosa mettere con il tempo che fa.</span></div></div><div class="row"><button class="btn sm accent" data-wx="geo">Usa la mia posizione</button><button class="btn sm" data-wx="city">Scegli la città</button></div></section>`
-    : d ? `<section class="home-card wx"><div class="wx-main">${WX.icon(WX.info(d.code,d.isDay).icon)}<div><b class="wx-temp num">${d.now}°</b><span>${esc(WX.info(d.code,d.isDay).label)} · <span class="num">${d.min}° / ${d.max}°</span>${d.rain>=20?` · pioggia <span class="num">${d.rain}%</span>`:''}</span><span class="muted small">${esc(L.name)} <button type="button" class="linkbtn" data-wx="change">cambia</button></span></div></div>${WX.tip(d)?`<p class="wx-tip">${esc(WX.tip(d))}</p>`:''}</section>`
-    : `<section class="home-card wx"><div class="wx-main">${WX.icon('cloud')}<div><b>${esc(L.name)}</b><span class="muted small">${esc(WX.err||'Carico il meteo…')}</span></div></div></section>`;
+  const wx = !L ? `<section class="home-card wx wx-ask o-wx"><div class="wx-main">${WX.icon('cloudsun')}<div><b>Outfit in base al meteo</b><span class="muted small">Dimmi dove sei e ogni giorno ti propongo cosa mettere con il tempo che fa.</span></div></div><div class="row"><button class="btn sm accent" data-wx="geo">Usa la mia posizione</button><button class="btn sm" data-wx="city">Scegli la città</button></div></section>`
+    : d ? `<section class="home-card wx o-wx"><div class="wx-main">${WX.icon(WX.info(d.code,d.isDay).icon)}<div><b class="wx-temp num">${d.now}°</b><span>${esc(WX.info(d.code,d.isDay).label)} · <span class="num">${d.min}° / ${d.max}°</span>${d.rain>=20?` · pioggia <span class="num">${d.rain}%</span>`:''}</span><span class="muted small">${esc(L.name)} <button type="button" class="linkbtn" data-wx="change">cambia</button></span></div></div>${WX.tip(d)?`<p class="wx-tip">${esc(WX.tip(d))}</p>`:''}</section>`
+    : `<section class="home-card wx o-wx"><div class="wx-main">${WX.icon('cloud')}<div><b>${esc(L.name)}</b><span class="muted small">${esc(WX.err||'Carico il meteo…')}</span></div></div></section>`;
   // outfit di oggi
   const t=todayStr(); const log=S.logs[t]; const P=homePicks(); const list=P.list; const n=list.length; const g=n?list[HOME.idx%n]:null;
   let today;
   if(log && (log.items||[]).length){
-    today=`<section class="home-card today"><div class="today-h"><div><span class="eyebrow">Oggi indossi</span><h3>${log.outfitId&&S.outfits[log.outfitId]?esc(S.outfits[log.outfitId].name):'Il tuo outfit di oggi'}</h3></div><button class="btn sm" data-day="${t}">Modifica</button></div><div class="today-body">${collage(log.items,'today-col')}</div></section>`;
+    today=`<section class="home-card today o-today"><div class="today-h"><div><span class="eyebrow">Oggi indossi</span><h3>${log.outfitId&&S.outfits[log.outfitId]?esc(S.outfits[log.outfitId].name):'Il tuo outfit di oggi'}</h3></div><button class="btn sm" data-day="${t}">Modifica</button></div><div class="today-body">${collage(log.items,'today-col')}</div></section>`;
   } else if(g){
     const sn=SEASONS.find(x=>x[0]===P.season)[1].toLowerCase();
-    today=`<section class="home-card today"><div class="today-h"><div><span class="eyebrow">L'outfit di oggi${d?' · '+d.max+'°':''}</span><h3>${esc(g.arch[1])}</h3></div><span class="stars small" title="Quanto sta bene">${starsFor(g.score)}</span></div>
+    today=`<section class="home-card today o-today"><div class="today-h"><div><span class="eyebrow">L'outfit di oggi${d?' · '+d.max+'°':''}</span><h3>${esc(g.arch[1])}</h3></div><span class="stars small" title="Quanto sta bene">${starsFor(g.score)}</span></div>
       <div class="today-body"><button class="today-colbtn" data-home="preview" aria-label="Guarda l'outfit">${collage(g.ids,'today-col')}</button>
       <div class="today-side"><ul class="why">${g.why.slice(0,3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul><p class="small muted" style="margin:0">${d?`Pensato per ${d.min}°–${d.max}° (capi da ${sn})`:`Capi da ${sn}`}${n>1?` · proposta ${HOME.idx%n+1} di ${n}`:''}</p>
       <div class="row"><button class="btn accent" data-home="wear">${ico('check')}Lo indosso oggi</button><button class="btn" data-home="next">Un'altra proposta</button><a class="btn ghost" href="#vestimi">${ico('sparkles')}Apri lo stilista</a></div></div></div></section>`;
   } else {
-    today=`<section class="home-card today"><h3>Ancora niente da proporre</h3><p class="muted">Per un outfit completo servono almeno una parte sopra, una sotto (o un vestito) e delle scarpe adatte alla stagione.</p><button class="btn" data-act="add-item">${ico('plus')}Aggiungi capi</button></section>`;
+    today=`<section class="home-card today o-today"><h3>Ancora niente da proporre</h3><p class="muted">Per un outfit completo servono almeno una parte sopra, una sotto (o un vestito) e delle scarpe adatte alla stagione.</p><button class="btn" data-act="add-item">${ico('plus')}Aggiungi capi</button></section>`;
   }
   // settimana
   const wk=weekDays(); const names=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
-  const week=`<section class="home-sec"><div class="home-sec-h"><h3>La tua settimana</h3><a href="#calendario" class="linkbtn">Calendario</a></div><div class="week">${wk.map((day,k)=>{ const l=S.logs[day]; const has=l&&(l.items||[]).length; return `<button class="wday ${day===t?'today':''} ${has?'has':''}" data-day="${day}" aria-label="${esc(fmtDateLong(day))}"><span class="wd">${names[k]}</span><span class="wn num">${+day.slice(8)}</span><span class="wimg">${has?collage(l.items,'mini'):(day<=t?'<i>+</i>':'')}</span></button>`; }).join('')}</div></section>`;
+  const week=`<section class="home-sec o-week"><div class="home-sec-h"><h3>La tua settimana</h3><a href="#calendario" class="linkbtn">Calendario</a></div><div class="week">${wk.map((day,k)=>{ const l=S.logs[day]; const has=l&&(l.items||[]).length; return `<button class="wday ${day===t?'today':''} ${has?'has':''}" data-day="${day}" aria-label="${esc(fmtDateLong(day))}"><span class="wd">${names[k]}</span><span class="wn num">${+day.slice(8)}</span><span class="wimg">${has?collage(l.items,'mini'):(day<=t?'<i>+</i>':'')}</span></button>`; }).join('')}</div></section>`;
   // idee per te
   const ideas=homeIdeas(list);
-  const ideasH=ideas.length?`<section class="home-sec"><div class="home-sec-h"><h3>Idee per te</h3><a href="#vestimi" class="linkbtn">Tutte le proposte</a></div><div class="ideas">${ideas.map((x,k)=>`<button class="idea" data-idea="${k}">${collage(x.g.ids)}<b>${esc(x.title)}</b><span class="muted small">${esc(x.sub)}</span></button>`).join('')}</div></section>`:'';
+  const ideasH=ideas.length?`<section class="home-sec o-ideas"><div class="home-sec-h"><h3>Idee per te</h3><a href="#vestimi" class="linkbtn">Tutte le proposte</a></div><div class="ideas">${ideas.map((x,k)=>`<button class="idea" data-idea="${k}">${collage(x.g.ids)}<b>${esc(x.title)}</b><span class="muted small">${esc(x.sub)}</span></button>`).join('')}</div></section>`:'';
   HOME.ideas=ideas;
   // in breve
   const W=wearIndex(); const used30=act.filter(i=>{ const w=W[i.id]; return w&&w.last&&daysBetween(w.last,t)<=30; }).length;
   const cp=(typeof cpPlan==='function' && act.length>=5) ? cpPlan().top[0] : null;
-  const brief=`<section class="home-sec home-brief"><a class="brief" href="#armadio"><b class="num">${act.length}</b><span>capi nel guardaroba</span></a><a class="brief" href="#outfit"><b class="num">${Object.keys(S.outfits).length}</b><span>outfit salvati</span></a><a class="brief" href="#statistiche"><b class="num">${act.length?Math.round(used30/act.length*100):0}%</b><span>capi messi negli ultimi 30 giorni</span></a>${cp?`<a class="brief brief-cp" href="#wishlist" data-cp-go><span class="brief-ico">${silhouette(cp.cand.cat,cp.cand.colors[0])}</span><span><b>Ti manca: ${esc(cp.name)}</b><span>${esc(cp.why[0]||'Come completare il tuo armadio')}</span></span></a>`:''}</section>`;
-  return `<div class="home">${head+wx+today+week+ideasH+brief}</div>`;
+  const brief=`<section class="home-sec home-brief o-brief"><a class="brief" href="#armadio"><b class="num">${act.length}</b><span>capi nel guardaroba</span></a><a class="brief" href="#outfit"><b class="num">${Object.keys(S.outfits).length}</b><span>outfit salvati</span></a><a class="brief" href="#statistiche"><b class="num">${act.length?Math.round(used30/act.length*100):0}%</b><span>capi messi negli ultimi 30 giorni</span></a>${cp?`<a class="brief brief-cp" href="#wishlist" data-cp-go><span class="brief-ico">${silhouette(cp.cand.cat,cp.cand.colors[0])}</span><span><b>Ti manca: ${esc(cp.name)}</b><span>${esc(cp.why[0]||'Come completare il tuo armadio')}</span></span></a>`:''}</section>`;
+  return `<div class="home">${head}<div class="home-grid"><div class="home-col home-main">${today}${ideasH}</div><div class="home-col home-side">${wx}${week}${brief}</div></div></div>`;
 }
 function bindHome(v){
   if(WX.loc() && !WX.cached() && !WX.loading){ WX.get().then(d=>{ if(currentView()==='home'){ HOME_CACHE=null; render(); } }); }
