@@ -561,8 +561,9 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .day .th > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .day .th .collage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;padding:4px;gap:2px}
 .day .th.none{background:transparent}
-.day .th .wfl{position:absolute;inset:0;padding:22% 8% 6%;gap:2%;display:none}
-@media (max-width:720px){ .day .th .wfl{display:flex} .day .th .th-col{display:none} }
+.day .th .wfl,.day .th .wfl2{position:absolute;inset:0;padding:20% 7% 6%}
+.day .th .wfl{gap:2%}
+@media (max-width:720px){ .day .th .wfl,.day .th .wfl2{padding:30% 5% 5%} }
 .day .pl{position:absolute;bottom:5px;right:6px;z-index:2}
 
 /* ---------- Statistiche ---------- */
@@ -1005,8 +1006,9 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 .miss-img.cpick-img{aspect-ratio:1;padding:0;border-radius:12px;overflow:hidden}
 .miss-b{display:flex;flex-direction:column;gap:3px;min-width:0}.miss-b>b{font-size:15px}
 .miss-b .row{margin-top:6px;gap:6px}
-.cpimg-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;min-height:80px;text-align:center;color:var(--muted);padding:8px}
-.cpimg-ph .ico{width:20px;height:20px;opacity:.6}.cpimg-ph small{font-size:11px;line-height:1.25;max-width:14ch}
+.cpimg-ph{border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;min-height:80px;text-align:center;color:var(--muted);padding:8px}
+.cpimg-ph .ico{width:20px;height:20px;opacity:.6}.cpimg-ph:hover{color:var(--ink)}
+.cpm-steps li{margin-bottom:12px}.cpm-txt{width:100%;margin:6px 0;font-size:13px;resize:none}.cpimg-ph small{font-size:11px;line-height:1.25;max-width:14ch}
 .cpick-img.loading .cpimg-ph small{visibility:hidden}
 .home-main .today-body{grid-template-columns:minmax(260px,420px) 1fr}
 }
@@ -1047,6 +1049,12 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 .wfl{display:flex;flex-direction:column;width:100%;height:100%;padding:6% 7%;gap:2%}
 .wfl .wp{position:relative;flex:4 1 0;min-height:0}.wfl .wp.sh{flex:1.7 1 0}.wfl.dress .wp:first-child{flex:7 1 0}
 .wfl .wp img,.wfl .wp svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(40,30,20,.14))}
+.wfl2{display:grid;grid-template-columns:60% 1fr;width:100%;height:100%;padding:6% 5%;gap:4%}
+.wfl2 .wcol{display:flex;flex-direction:column;gap:3%;min-height:0;min-width:0}
+.wfl2 .wcol .wp{position:relative;flex:4 1 0;min-height:0}.wfl2 .wcol .wp.sh{flex:1.7 1 0}.wfl2 .wcol.dress .wp:first-child{flex:7 1 0}
+.wfl2 .wcol.side{justify-content:center}.wfl2 .wcol.side .wp{flex:0 1 auto;aspect-ratio:1;max-height:25%}
+.wfl2 .wp img,.wfl2 .wp svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(40,30,20,.14))}
+.wfl2 .wmore{display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted);background:var(--surface);border-radius:8px}
 .wday .wcount{font-size:10.5px;color:var(--muted);white-space:nowrap}
 .wday .wimg i{font-style:normal;color:var(--muted);font-size:18px}
 .wday .wimg .collage{width:100%;height:100%;border-radius:0}
@@ -1205,9 +1213,11 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.9.3';
+const APP_VERSION='4.9.5';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.9.5','La tua settimana e il calendario mostrano tutti i capi del giorno: sopra, sotto e scarpe grandi a sinistra, giacca, maglia sotto, borsa e accessori in una colonna accanto (oltre 7 capi compare “+N”). Vale sul telefono e sul computer'],
+  ['4.9.4','Foto dei capi che ti mancano anche gratis: Google ha reso a pagamento le immagini di Gemini via chiave, quindi ora tocchi il riquadro della foto, copi la descrizione, la crei con l\'app ChatGPT o Gemini e la carichi qui. In Impostazioni → Foto dei capi consigliati “Creale gratis con ChatGPT o Gemini” ti porta da un capo all\'altro; poi il pacchetto per GitHub le mette su tutti i dispositivi. Con la chiave gratuita l\'app non riprova più a crearle da sola e lo spiega chiaramente'],
   ['4.9.3','Capi che ti mancano: “Altri modelli su Google” apre Google Immagini con la ricerca già fatta (sul telefono si apre nel browser, per esempio Chrome), accanto a “Idee su Pinterest”. Foto pre-caricate: in Impostazioni → Foto dei capi consigliati crei con Gemini, una volta sola, le foto di tutti i capi che l\'app può consigliarti, poi scarichi il pacchetto e carichi la cartella foto-consigli su GitHub: da quel momento le foto sono già pronte su ogni dispositivo, anche senza Gemini'],
   ['4.9.2','La tua settimana e il calendario si leggono meglio: ogni giorno mostra i capi principali uno sopra l\'altro (sopra, sotto e scarpe), grandi abbastanza da riconoscerli, con il numero di capi. Sul telefono la settimana scorre di lato e parte da oggi; sul computer è nella colonna grande e il riquadro di Dario è a destra, sotto il meteo. “Ti manca” ora ha il suo riquadro nella Home, con i 3 capi da comprare per primi: al posto dei disegni ci sono foto realistiche create da Gemini (partono da sole e restano salvate), più il pulsante “Idee su Pinterest” per vedere come abbinarli. Le foto realistiche partono da sole anche in Wishlist → Come completare il tuo armadio'],
   ['4.9.1','Dario: quando Gemini è sovraccarico (“high demand”) prova da solo un altro modello Gemini, così risponde lo stesso; se sono tutti occupati te lo dice in italiano e c\'è il pulsante “Riprova con l\'AI”. Senza AI riconosce meglio i saluti («ciaoo») e, se non capisce una domanda, lo dice e ti suggerisce cosa chiedere invece di proporre outfit a caso'],
@@ -5123,7 +5133,7 @@ function cpPlan(){
 
 /* ---------- Vista ---------- */
 // al posto del disegno: un riquadro neutro finché Gemini non crea la foto realistica
-function cpPhotoPH(){ return `<span class="cpimg-ph">${ico('sparkles')}<small>${GEMINI.on()?'Foto realistica in arrivo…':'Foto realistica con Gemini'}</small></span>`; }
+function cpPhotoPH(){ const api=GEMINI.on() && !CPIMG.noApi(); return `<button type="button" class="cpimg-ph" data-cp-manual>${ico(api?'sparkles':'camera')}<small>${api?'Foto realistica in arrivo…':'Tocca per creare la foto'}</small></button>`; }
 function cpGoogleURL(r){ const g=G(); return 'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(r.name+(g==='uomo'?' uomo':g==='donna'?' donna':'')); }
 function cpPinURL(r){ const g=G(); return 'https://www.pinterest.it/search/pins/?q='+encodeURIComponent(r.name+(g==='uomo'?' uomo':g==='donna'?' donna':'')+' outfit'); }
 function cpCard(r, big){
@@ -5167,6 +5177,12 @@ const CPIMG = {
     for(const k of keys){ if(!(await this.show(k,root))) missing++; if(this.pending.has(k)) $$(`[data-cpimg="${CSS.escape(k)}"]`,root).forEach(el=>el.classList.add('loading')); }
     const b=$('[data-cp-photos]',root); if(b) b.classList.toggle('hidden', !missing && !this.busy);
   },
+  /* la chiave gratuita non crea immagini: me lo ricordo (per quella chiave) e non riprovo da solo */
+  noApi(){ const k=GEMINI.key(); return !!k && lsGet('armadio-img-noapi')===k.slice(-8); },
+  setNoApi(v){ lsSet('armadio-img-noapi', v?GEMINI.key().slice(-8):''); },
+  /* salva una foto fatta a mano (ChatGPT, app Gemini…) per un capo consigliato */
+  async saveManual(k, blob){ const b=await this.shrink(blob); const c=await this.cache(); if(c) await c.put(this.url(k), new Response(b,{headers:{'content-type':b.type||'image/jpeg'}})); if(this.mem[k]) URL.revokeObjectURL(this.mem[k]); this.mem[k]=URL.createObjectURL(b); await this.show(k); },
+  promptIT(c, name){ const g=G(); return `Crea una foto realistica da catalogo e-commerce di questo capo: ${name||autoItemName(c)}${g==='uomo'?' da uomo':g==='donna'?' da donna':''}. Il capo da solo, intero e centrato, steso in piano o su un manichino invisibile, su sfondo bianco puro, con luce da studio morbida e tessuto realistico. Nessuna persona, nessuna scritta, nessun logo. Immagine quadrata.`; },
   /* ---- foto pre-caricate: la cartella foto-consigli/ pubblicata sul sito accanto a index.html ---- */
   _idx:null,
   async siteIndex(){ if(this._idx) return this._idx; this._idx=(async()=>{ if(!/^https?:/.test(location.protocol)) return new Set(); try{ const r=await fetch(new URL('foto-consigli/indice.json', location.href), {cache:'no-cache'}); if(!r.ok) return new Set(); const j=await r.json(); return new Set(Array.isArray(j.foto)?j.foto:[]); }catch(e){ return new Set(); } })(); return this._idx; },
@@ -5196,7 +5212,7 @@ const CPIMG = {
     files.push(['foto-consigli/indice.json', new TextEncoder().encode(JSON.stringify({creato:new Date().toISOString(), stile:G()||'n', foto:keys}))]);
     return {blob:zipStore(files), n:keys.length};
   },
-  buttonHTML(){ return GEMINI.on() ? `<button type="button" class="btn sm" data-cp-photos ${this.busy?'disabled':''}>${ico('sparkles')}${this.busy?'Creo le foto…':'Crea le foto realistiche'}</button>` : `<button type="button" class="btn sm" data-cp-gemsetup>${ico('sparkles')}Attiva le foto realistiche</button>`; },
+  buttonHTML(){ if(GEMINI.on() && this.noApi()) return ''; return GEMINI.on() ? `<button type="button" class="btn sm" data-cp-photos ${this.busy?'disabled':''}>${ico('sparkles')}${this.busy?'Creo le foto…':'Crea le foto realistiche'}</button>` : `<button type="button" class="btn sm" data-cp-gemsetup>${ico('sparkles')}Attiva le foto realistiche</button>`; },
   setup(root){ geminiSetup('Le foto realistiche dei consigli le crea Gemini.', ()=>{ render(); const r=$('#cp-root'); if(r) this.generateAll(r); }); },
   prompt(c){
     const t=CP_EN_TYPE[c.cat+'/'+c.type]||((CAT[c.cat]||{}).short||'garment'); const id=(c.colors||[])[0]; const col=CP_EN_COL[id] || (COL[id]?'colour '+COL[id].hex:'neutral');
@@ -5211,7 +5227,7 @@ const CPIMG = {
   explain(e){ return GEMINI.imgExplain(e); },
   // silent: parte da sola (Home, consigli) e non avvisa se è tutto pronto; dopo un errore di limite non riprova fino al prossimo avvio
   async generateAll(root, silent){
-    if(this.busy || !GEMINI.on() || (silent && this.blocked)) return;
+    if(this.busy || !GEMINI.on() || (silent && (this.blocked || this.noApi()))) return;
     this.busy=true;  // subito: due chiamate ravvicinate non devono creare la stessa foto due volte
     const seen=new Set(); const list=[];
     for(const el of $$('[data-cpimg]',root)){ const k=el.dataset.cpimg; if(seen.has(k)) continue; seen.add(k); if(this.mem[k] || await this.blobByKey(k)) continue; const key=el.closest('[data-cp]').dataset.cp; const r=cpFind(key); if(r) list.push([k,r.cand]); }
@@ -5227,9 +5243,10 @@ const CPIMG = {
     }
     this.pending.clear(); this.busy=false;
     const b=$('[data-cp-photos]'); if(b){ b.disabled=false; b.innerHTML=ico('sparkles')+'Crea le foto realistiche'; }
+    if(err && !ok && (err.status===429||err.status===403)) this.setNoApi(true);
     if(err){ if(err.status===429||err.status===403||err.status===400) this.blocked=this.explain(err); if(!silent || !this._warned){ this._warned=true; toast(this.explain(err)); } }
     else if(!silent) toast(ok===1?'Foto creata':`${ok} foto create`);
-    $$('.cpimg-ph small').forEach(s=>{ if(this.blocked) s.textContent='Foto non disponibile ora'; });
+    $$('.cpimg-ph small').forEach(s=>{ if(this.blocked) s.textContent='Tocca per creare la foto'; });
     const r2=$('#cp-root'); if(r2) this.fill(r2);
   }
 };
@@ -5248,6 +5265,36 @@ function zipStore(files){
   const e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csize,true); e.setUint32(16,off,true);
   return new Blob([...parts, ...cent, e.buffer], {type:'application/zip'});
 }
+
+/* foto fatta con l'app ChatGPT o Gemini (gratis): copio la descrizione, la crei lì, la carichi qui */
+function openCpManual(cand, name, next){
+  const k=CPIMG.key(cand); const txt=CPIMG.promptIT(cand, name);
+  const m=openModal(`<h3>Foto di: ${esc(name||autoItemName(cand))}</h3>
+    <ol class="cp-steps cpm-steps">
+      <li><b>Copia la descrizione</b> qui sotto.<textarea class="input cpm-txt" readonly rows="4">${esc(txt)}</textarea><button type="button" class="btn sm accent" id="cpm-copy">Copia la descrizione</button></li>
+      <li><b>Apri ChatGPT o Gemini</b>, incolla la descrizione nella chat e invia.${aiAppButtons()}</li>
+      <li><b>Salva la foto</b> che ti crea (sul telefono tienila premuta → <b>Salva immagine</b>; sul computer tasto destro → <b>Salva immagine con nome</b>) e <b>caricala qui</b>:<div class="row" style="margin-top:6px"><button type="button" class="btn accent" id="cpm-up">${ico('camera')}Carica la foto</button>${devKind()==='desktop'?'<span class="small muted">oppure incollala con Ctrl+V</span>':''}</div></li>
+    </ol>
+    <p class="small muted" style="margin:0">Gratis: l'app Gemini ne crea una ventina al giorno, ChatGPT 2 o 3. La foto resta salvata sul dispositivo; con il pacchetto in Impostazioni la metti anche sul sito.</p>
+    <p class="set-status" id="cpm-st" role="status" style="margin:0"></p>`);
+  const st=$('#cpm-st',m);
+  $('#cpm-copy',m).onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); }catch(e){ const t=$('.cpm-txt',m); t.select(); try{ document.execCommand('copy'); }catch(_){} } toast('Descrizione copiata: incollala in ChatGPT o Gemini'); };
+  const take=async f=>{ if(!f || !/^image\//.test(f.type||'')){ st.className='set-status err'; st.textContent='Serve un\'immagine (JPEG, PNG o WebP).'; return; }
+    st.className='set-status'; st.textContent='Salvo la foto…';
+    try{ await CPIMG.saveManual(k, f); closeModal(m); document.removeEventListener('paste', onPaste); toast('Foto salvata'); if(next) next(); }
+    catch(e){ st.className='set-status err'; st.textContent='Non riesco a leggere questa immagine: prova a salvarla di nuovo.'; } };
+  $('#cpm-up',m).onclick=()=>pickImages(false, fs=>take(fs[0]));
+  const onPaste=e=>{ const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(x=>x.type.startsWith('image/')); if(it){ e.preventDefault(); take(it.getAsFile()); } };
+  document.addEventListener('paste', onPaste);
+  m.parentElement._onClose=()=>document.removeEventListener('paste', onPaste);
+}
+/* il prossimo capo senza foto: prima quelli consigliati adesso, poi tutti gli altri del catalogo */
+async function cpNextMissing(){
+  const plan=CP_LAST || (activeItems().length>=5 ? cpPlan() : null); const first=plan?[...plan.top, ...plan.more, ...plan.occ].map(r=>[r.cand, r.name]):[];
+  const seen=new Set(); for(const [c,n] of [...first, ...CPIMG.allCands().map(c=>[c, autoItemName(c)])]){ const k=CPIMG.key(c); if(seen.has(k)) continue; seen.add(k); if(CPIMG.mem[k] || await CPIMG.blobByKey(k) || await CPIMG.fromSite(k)) continue; return [c,n]; }
+  return null;
+}
+function cpManualChain(onEach){ cpNextMissing().then(x=>{ if(!x){ toast('Tutte le foto sono pronte'); return; } openCpManual(x[0], x[1], ()=>{ onEach&&onEach(); setTimeout(()=>cpManualChain(onEach), 400); }); }); }
 
 let CP_LAST=null, CP_GEM=null;
 function viewCompleta(){
@@ -5321,6 +5368,7 @@ function bindCompleta(v){
     if(e.target.closest('[data-cp-unhide]')){ cpUnhide(); return; }
     if(e.target.closest('[data-cp-photos]')){ CPIMG.generateAll(root); return; }
     if(e.target.closest('[data-cp-gemsetup]')){ CPIMG.setup(root); return; }
+    const mn=e.target.closest('[data-cp-manual]'); if(mn){ const r=cpFind(mn.closest('[data-cp]').dataset.cp); if(r) openCpManual(r.cand, r.name); return; }
     const gb=e.target.closest('[data-cp-gem]'); if(gb){ gb.disabled=true;
       try{ CP_GEM=await Loader.run('advice', ()=>cpAskGemini()); if(!CP_GEM.recs.length) toast('Gemini non ha proposto capi nuovi validi: riprova più tardi.'); render(); }
       catch(err){ console.warn(err); gb.disabled=false; toast(GEMINI.explain(err)); } }
@@ -5361,7 +5409,8 @@ GEMINI.image = async function(parts){
   }
   throw last||new Error('nessun modello per le immagini');
 };
-GEMINI.imgExplain = e => (e&&e.status===429) ? 'Gemini ha finito le immagini disponibili per ora (con il piano gratuito sono poche al giorno): riprova più tardi.'
+GEMINI.imgExplain = e => (e&&e.status===429&&/limit:\s*0\b|free.?tier/i.test(String(e.message||''))) ? 'Con la chiave gratuita Gemini non crea immagini: Google le ha rese a pagamento. Puoi crearle gratis con l\'app ChatGPT o Gemini: tocca il riquadro della foto.'
+  : (e&&e.status===429) ? 'Gemini ha finito le immagini disponibili per ora (con la chiave gratuita spesso non ne crea proprio): riprova più tardi, oppure creale gratis con l\'app ChatGPT o Gemini toccando il riquadro della foto.'
   : (e&&(e.status===403||(e.status===400&&/billing|paid|free tier|not available/i.test(e.message)))) ? 'La tua chiave Gemini non permette di creare immagini (in alcuni paesi serve il piano a pagamento di Google AI Studio).' : GEMINI.explain(e);
 // foto → parte "inline_data" (JPEG su sfondo bianco, lato massimo N)
 async function geminiImagePart(src, N=1280){
@@ -5747,7 +5796,14 @@ function weekThumb(ids){
   const f=cats=>its.find(i=>cats.includes(i.cat));
   const dress=f(['vestiti']); const up=dress||f(['maglieria'])||f(['top'])||f(['capispalla']); const lo=dress?null:f(['pantaloni','gonne']); const sh=f(['scarpe']);
   let P=[up,lo,sh].filter(Boolean); if(P.length<2) P=[...new Set([...P,...its])].slice(0,3);
-  return `<span class="wfl ${dress?'dress':''}">${P.map(it=>`<span class="wp ${it.cat==='scarpe'?'sh':''}">${itemVisual(it)}</span>`).join('')}</span>`;
+  const piece=it=>`<span class="wp ${it.cat==='scarpe'?'sh':''}">${itemVisual(it)}</span>`;
+  const mainCol=P.map(piece).join('');
+  // gli altri capi (giacca, maglia sotto, borsa, accessori) in una colonna accanto: si vedono tutti
+  const ORD=['capispalla','maglieria','top','vestiti','pantaloni','gonne','scarpe','borse','accessori'];
+  const rest=its.filter(i=>!P.includes(i)).sort((a,b)=>ORD.indexOf(a.cat)-ORD.indexOf(b.cat));
+  if(!rest.length) return `<span class="wfl ${dress?'dress':''}">${mainCol}</span>`;
+  const MAX=4, shown=rest.length>MAX?rest.slice(0,MAX-1):rest;
+  return `<span class="wfl2"><span class="wcol ${dress?'dress':''}">${mainCol}</span><span class="wcol side">${shown.map(it=>`<span class="wp">${itemVisual(it)}</span>`).join('')}${rest.length>MAX?`<span class="wp wmore">+${rest.length-shown.length}</span>`:''}</span></span>`;
 }
 function weekDays(){ const t=parseYmd(todayStr()); const dow=(t.getDay()+6)%7; const mon=addDays(todayStr(),-dow); return Array.from({length:7},(_,k)=>addDays(mon,k)); }
 
@@ -5790,7 +5846,7 @@ function viewHome(){
   const plan=(typeof cpPlan==='function' && act.length>=5) ? cpPlan() : null; if(plan) CP_LAST=plan;
   const miss=plan && plan.top.length ? `<section class="home-card home-miss o-miss" id="hm-root"><div class="home-sec-h"><h3>Ti manca</h3><a href="#wishlist" class="linkbtn" data-cp-go>Tutti i consigli</a></div>
     <div class="miss-list">${plan.top.map(r=>`<article class="miss" data-cp="${esc(r.key)}"><div class="miss-img cpick-img" data-cpimg="${esc(CPIMG.key(r.cand))}">${cpPhotoPH()}</div><div class="miss-b"><b>${esc(r.name)}</b>${r.outfits?`<span class="small muted num">${r.outfits>99?'oltre 99':'+'+r.outfits} outfit nuovi</span>`:''}${r.why[0]?`<span class="small">${esc(r.why[0])}</span>`:''}<div class="row"><button type="button" class="btn sm" data-cp-add="${esc(r.key)}">${ico('plus')}In wishlist</button><a class="btn sm" href="${esc(cpGoogleURL(r))}" target="_blank" rel="noopener">${ico('search')}Altri modelli ↗</a><a class="btn sm ghost" href="${esc(cpPinURL(r))}" target="_blank" rel="noopener">Pinterest ↗</a></div></div></article>`).join('')}</div>
-    ${GEMINI.on()?'':`<p class="small muted" style="margin:12px 0 0">Le foto realistiche le crea Gemini con la tua chiave. <button type="button" class="linkbtn" data-cp-gemsetup>Attivalo</button></p>`}</section>` : '';
+    ${GEMINI.on()&&!CPIMG.noApi()?'':`<p class="small muted" style="margin:12px 0 0">Tocca il riquadro di un capo per crearne la foto realistica, gratis, con ChatGPT o l'app Gemini.</p>`}</section>` : '';
   return `<div class="home">${head}<div class="home-grid"><div class="home-col home-main">${today}${week}${ideasH}</div><div class="home-col home-side">${wx}${styHomeHTML()}${brief}${miss}</div></div></div>`;
 }
 function bindHome(v){
@@ -5809,6 +5865,7 @@ function bindHome(v){
   const hm=v.querySelector('#hm-root'); if(hm){
     CPIMG.fill(hm).then(()=>{ if(GEMINI.on()) CPIMG.generateAll(hm, true); });
     hm.addEventListener('click', e=>{ const a=e.target.closest('[data-cp-add]'); if(a){ cpAddToWish(a.dataset.cpAdd); return; }
+      const mn=e.target.closest('[data-cp-manual]'); if(mn){ const r=cpFind(mn.closest('[data-cp]').dataset.cp); if(r) openCpManual(r.cand, r.name); return; }
       if(e.target.closest('[data-cp-gemsetup]')) geminiSetup('Le foto realistiche dei capi che ti mancano le crea Gemini.', ()=>render()); }); }
 }
 function openCityPicker(){
@@ -6745,7 +6802,7 @@ function viewCalendario(){
   <div class="cal">${DOW.map(d=>`<div class="dow">${d}</div>`).join('')}
   ${cells.map(ds=>{ if(!ds) return '<div></div>'; const l=S.logs[ds]; const fut=ds>t;
     let th='<div class="th none"></div>';
-    if(l){ const s=imgSrc(l.selfie); th = s ? `<div class="th"><img src="${esc(s)}" alt=""></div>` : `<div class="th">${collage((l.items||[]).slice(0,4),'th-col')}${weekThumb(l.items)}</div>`; }
+    if(l){ const s=imgSrc(l.selfie); th = s ? `<div class="th"><img src="${esc(s)}" alt=""></div>` : `<div class="th">${weekThumb(l.items)||collage(l.items||[])}</div>`; }
     return `<button class="day ${ds===t?'today':''} ${l&&fut?'plan':''}" data-day="${ds}" aria-label="${esc(fmtDateLong(ds))}${l?(fut?', pianificato':', registrato'):''}"><span class="dn">${+ds.slice(8)}</span>${th}${l&&fut?'<span class="pl pill accent">piano</span>':''}</button>`; }).join('')}</div>`;
 }
 function bindCalendario(v){
@@ -6968,7 +7025,8 @@ function viewImpostazioni(){
     <div class="panel stack" id="pack-panel"><div class="flabel">Foto dei capi consigliati</div>
       <p class="small" style="margin:0">Le foto realistiche di “Ti manca” e “Come completare il tuo armadio”. Puoi crearle tutte una volta sola con Gemini e poi metterle sul sito: da lì sono <b>già pronte su ogni dispositivo</b>, anche senza Gemini.</p>
       <p class="small muted" id="pack-st" style="margin:0">Controllo…</p>
-      <div class="row"><button class="btn" id="pack-make" type="button">${ico('sparkles')}Crea quelle che mancano</button><button class="btn" id="pack-zip" type="button">Scarica il pacchetto (.zip)</button></div>
+      <div class="row"><button class="btn accent" id="pack-manual" type="button">${ico('camera')}Creale gratis con ChatGPT o Gemini</button><button class="btn" id="pack-make" type="button">${ico('sparkles')}Crea in automatico (Gemini a pagamento)</button><button class="btn" id="pack-zip" type="button">Scarica il pacchetto (.zip)</button></div>
+      <p class="small muted" style="margin:0">Gratis: una foto alla volta con l'app ChatGPT o Gemini (prima quelle dei capi che ti consiglio adesso). In automatico: serve la fatturazione attiva su Google AI Studio, perché con la chiave gratuita Gemini non crea immagini.</p>
       <details class="small"><summary>Come metterle sul sito GitHub</summary><ol class="cp-steps" style="margin:8px 0 0"><li>Premi <b>Scarica il pacchetto</b> e apri lo zip: dentro c'è la cartella <b>foto-consigli</b>.</li><li>Nel repository su GitHub premi <b>Add file → Upload files</b> e trascina la <b>cartella</b> intera (accanto a index.html).</li><li>Premi <b>Commit changes</b>. Dopo un paio di minuti le foto compaiono da sole sull'app, su tutti i dispositivi.</li></ol></details></div>
     <div class="panel stack"><div class="flabel">Ritaglio preciso (AI)</div><p style="margin:0" class="small muted">Se il ritaglio preciso non parte, premi qui: provo il ritaglio su una foto di esempio e ti mostro cosa succede.</p>
       <div class="row"><button class="btn" id="ai-test" type="button">Verifica il ritaglio preciso</button></div><pre id="ai-log" class="small" style="white-space:pre-wrap;margin:0;max-height:260px;overflow:auto;${AI.log.length?'':'display:none'}">${esc(AI.log.join('\n'))}</pre></div>
@@ -7012,9 +7070,10 @@ function bindImpostazioni(v){
     if(!ok){ const o=$('#set-out',v); o.value=data; o.classList.remove('hidden'); }
   };
   if($('#pack-panel',v)){ const st=$('#pack-st',v), mk=$('#pack-make',v), zp=$('#pack-zip',v);
-    const upd=async()=>{ const s=await CPIMG.packStatus(); st.innerHTML=`Pronte <b class="num">${s.have}</b> foto su <b class="num">${s.total}</b> (stile ${G()==='uomo'?'uomo':G()==='donna'?'donna':'neutro'})${s.site?` · <b class="num">${s.site}</b> già sul sito`:''}.${CPIMG.blocked?' '+esc(CPIMG.blocked):''}`; zp.disabled=!s.local; mk.disabled=s.have>=s.total&&!CPIMG.busy; if(s.have>=s.total) mk.innerHTML=ico('check')+'Tutte pronte'; };
+    const upd=async()=>{ const s=await CPIMG.packStatus(); st.innerHTML=`Pronte <b class="num">${s.have}</b> foto su <b class="num">${s.total}</b> (stile ${G()==='uomo'?'uomo':G()==='donna'?'donna':'neutro'})${s.site?` · <b class="num">${s.site}</b> già sul sito`:''}.${CPIMG.noApi()?' La tua chiave gratuita non crea immagini in automatico: usa «Creale gratis con ChatGPT o Gemini».':CPIMG.blocked?' '+esc(CPIMG.blocked):''}`; zp.disabled=!s.local; mk.disabled=s.have>=s.total&&!CPIMG.busy; if(s.have>=s.total) mk.innerHTML=ico('check')+'Tutte pronte'; };
     upd();
-    mk.onclick=()=>{ if(CPIMG.busy){ CPIMG.stopPack=true; mk.disabled=true; return; } needGemini('Le foto realistiche le crea Gemini con la tua chiave.', async()=>{ CPIMG.blocked=''; mk.innerHTML='Interrompi'; const r=await CPIMG.packFill(async n=>{ st.textContent=`Creo le foto… ${n} fatte`; }); mk.innerHTML=ico('sparkles')+'Crea quelle che mancano'; await upd(); toast(r.err?CPIMG.explain(r.err):r.ok?`${r.ok} foto create`:'Nessuna foto nuova da creare'); }); };
+    $('#pack-manual',v).onclick=()=>cpManualChain(()=>upd());
+    mk.onclick=()=>{ if(CPIMG.busy){ CPIMG.stopPack=true; mk.disabled=true; return; } needGemini('Le foto realistiche le crea Gemini con la tua chiave.', async()=>{ CPIMG.blocked=''; CPIMG.setNoApi(false); mk.innerHTML='Interrompi'; const r=await CPIMG.packFill(async n=>{ st.textContent=`Creo le foto… ${n} fatte`; }); mk.innerHTML=ico('sparkles')+'Crea in automatico (Gemini a pagamento)'; await upd(); toast(r.err?CPIMG.explain(r.err):r.ok?`${r.ok} foto create`:'Nessuna foto nuova da creare'); }); };
     zp.onclick=async()=>{ zp.disabled=true; const {blob,n}=await CPIMG.packZip(); zp.disabled=false; if(!n){ toast('Non ci sono ancora foto da scaricare'); return; } await saveFile('foto-consigli.zip', blob, `Pacchetto con ${n} foto salvato`); };
   }
   $('#set-imp',v).onclick=()=>$('#set-file',v).click();
