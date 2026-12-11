@@ -1008,7 +1008,10 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 .miss-b .row{margin-top:6px;gap:6px}
 .cpimg-ph{border:0;background:none;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;min-height:80px;text-align:center;color:var(--muted);padding:8px}
 .cpimg-ph .ico{width:20px;height:20px;opacity:.6}.cpimg-ph:hover{color:var(--ink)}
-.cpm-steps li{margin-bottom:12px}.cpm-txt{width:100%;margin:6px 0;font-size:13px;resize:none}.cpimg-ph small{font-size:11px;line-height:1.25;max-width:14ch}
+.cpm-steps li{margin-bottom:12px}
+.sheets{display:flex;flex-direction:column;gap:10px}.sheet{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sheet.done{background:color-mix(in srgb,var(--good) 6%,var(--surface))}
+.sheet-h{display:flex;justify-content:space-between;gap:8px}.sheet-h .ok{color:var(--good);font-weight:700}
+.sheet-prev{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sheet-prev:empty{display:none}.sheet-prev img{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}.cpm-txt{width:100%;margin:6px 0;font-size:13px;resize:none}.cpimg-ph small{font-size:11px;line-height:1.25;max-width:14ch}
 .cpick-img.loading .cpimg-ph small{visibility:hidden}
 .home-main .today-body{grid-template-columns:minmax(260px,420px) 1fr}
 }
@@ -1213,9 +1216,10 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.9.5';
+const APP_VERSION='4.9.6';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.9.6','Foto dei capi consigliati “a fogli”: in Impostazioni → Foto dei capi consigliati → “A fogli da 9” copi il testo di un foglio, lo incolli in ChatGPT o nell\'app Gemini e carichi l\'immagine che ti crea: l\'app la divide da sola in 9 foto separate, già al posto giusto. Per tutti gli 86 capi bastano 10 immagini; i primi fogli sono quelli dei capi che ti consiglio adesso'],
   ['4.9.5','La tua settimana e il calendario mostrano tutti i capi del giorno: sopra, sotto e scarpe grandi a sinistra, giacca, maglia sotto, borsa e accessori in una colonna accanto (oltre 7 capi compare “+N”). Vale sul telefono e sul computer'],
   ['4.9.4','Foto dei capi che ti mancano anche gratis: Google ha reso a pagamento le immagini di Gemini via chiave, quindi ora tocchi il riquadro della foto, copi la descrizione, la crei con l\'app ChatGPT o Gemini e la carichi qui. In Impostazioni → Foto dei capi consigliati “Creale gratis con ChatGPT o Gemini” ti porta da un capo all\'altro; poi il pacchetto per GitHub le mette su tutti i dispositivi. Con la chiave gratuita l\'app non riprova più a crearle da sola e lo spiega chiaramente'],
   ['4.9.3','Capi che ti mancano: “Altri modelli su Google” apre Google Immagini con la ricerca già fatta (sul telefono si apre nel browser, per esempio Chrome), accanto a “Idee su Pinterest”. Foto pre-caricate: in Impostazioni → Foto dei capi consigliati crei con Gemini, una volta sola, le foto di tutti i capi che l\'app può consigliarti, poi scarichi il pacchetto e carichi la cartella foto-consigli su GitHub: da quel momento le foto sono già pronte su ogni dispositivo, anche senza Gemini'],
@@ -5288,9 +5292,71 @@ function openCpManual(cand, name, next){
   document.addEventListener('paste', onPaste);
   m.parentElement._onClose=()=>document.removeEventListener('paste', onPaste);
 }
+/* ---------- Fogli da 9: una sola immagine di ChatGPT o Gemini con 9 capi in griglia 3×3, l'app la divide ---------- */
+// l'ordine dei fogli si decide una volta (prima i capi che ti consiglio adesso) e poi resta fisso, così testo e immagine combaciano sempre
+function cpSheets(){
+  const all=CPIMG.allCands(); const byKey=new Map(all.map(c=>[CPIMG.key(c),c])); const LS='armadio-cp-fogli-'+(G()||'n');
+  let order=[]; try{ order=JSON.parse(lsGet(LS)||'[]').filter(k=>byKey.has(k)); }catch(e){ order=[]; }
+  if(!order.length){ const plan=activeItems().length>=5 ? cpPlan() : null; const first=plan?[...plan.top, ...plan.more, ...plan.occ].map(r=>CPIMG.key(r.cand)).filter(k=>byKey.has(k)):[]; order=[...new Set([...first, ...all.map(c=>CPIMG.key(c))])]; }
+  else for(const c of all){ const k=CPIMG.key(c); if(!order.includes(k)) order.push(k); }
+  if(!isDemo()) lsSet(LS, JSON.stringify(order));
+  const list=order.map(k=>byKey.get(k)); const out=[]; for(let i=0;i<list.length;i+=9) out.push(list.slice(i,i+9)); return out;
+}
+function cpSheetPrompt(list, n, tot){
+  const g=G(), who=g==='uomo'?' da uomo':g==='donna'?' da donna':'';
+  const en=c=>{ const t=CP_EN_TYPE[c.cat+'/'+c.type]; const col=CP_EN_COL[(c.colors||[])[0]]; return t?` (${col?col+' ':''}${t})`:''; };
+  const rows=list.map((c,i)=>`${i+1}. ${autoItemName(c)}${who}${en(c)}`).join('\n');
+  const empty=list.length<9?`\nI riquadri dal ${list.length+1} al 9 lasciali completamente bianchi.`:'';
+  return `Crea UNA sola immagine quadrata divisa in una griglia invisibile 3×3 di 9 riquadri uguali (foglio ${n} di ${tot}). Sfondo bianco puro ovunque, senza linee, bordi, numeri o scritte.
+In ogni riquadro metti UN solo capo d'abbigliamento: foto prodotto realistica da catalogo e-commerce, capo intero e centrato nel suo riquadro con un po' di margine, steso in piano o su manichino invisibile, luce da studio morbida, tessuto realistico, nessuna persona, nessun logo. I capi non devono toccarsi né uscire dal proprio riquadro.
+Ordine esatto, da sinistra a destra e dall'alto in basso:
+${rows}${empty}
+Rispetta esattamente ordine, tipo e colore di ogni capo.`;
+}
+/* divide la griglia: ogni riquadro viene ritagliato attorno al capo (tolgo il bianco intorno) e salvato come foto a sé */
+async function cpSliceSheet(file, list){
+  const url=URL.createObjectURL(file); let img; try{ img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; }); } finally{ setTimeout(()=>URL.revokeObjectURL(url),3000); }
+  const W=img.naturalWidth, H=img.naturalHeight, cw=W/3, ch=H/3; let saved=0;
+  for(let i=0;i<list.length;i++){
+    const r=Math.floor(i/3), c=i%3; const ins=0.015;
+    const sx=Math.round((c+ins)*cw), sy=Math.round((r+ins)*ch), sw=Math.round(cw*(1-2*ins)), sh=Math.round(ch*(1-2*ins));
+    const cell=document.createElement('canvas'); cell.width=sw; cell.height=sh; const x=cell.getContext('2d',{willReadFrequently:true}); x.fillStyle='#fff'; x.fillRect(0,0,sw,sh); x.drawImage(img,sx,sy,sw,sh,0,0,sw,sh);
+    const d=x.getImageData(0,0,sw,sh).data; let x0=sw,y0=sh,x1=-1,y1=-1;
+    for(let yy=0;yy<sh;yy+=2) for(let xx=0;xx<sw;xx+=2){ const p=(yy*sw+xx)*4; if(Math.min(d[p],d[p+1],d[p+2])<232){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy; } }
+    if(x1<0 || (x1-x0)*(y1-y0)<sw*sh*0.01) continue;   // riquadro vuoto
+    const bw=x1-x0, bh=y1-y0, side=Math.round(Math.max(bw,bh)*1.16);
+    const out=document.createElement('canvas'); out.width=out.height=Math.min(640,side); const s=out.width/side; const o=out.getContext('2d'); o.fillStyle='#fff'; o.fillRect(0,0,out.width,out.height);
+    o.drawImage(cell, x0, y0, bw, bh, (side-bw)/2*s, (side-bh)/2*s, bw*s, bh*s);
+    const b=await canvasToBlob(out,'image/jpeg',0.88); if(!b) continue;
+    await CPIMG.saveManual(CPIMG.key(list[i]), b); saved++;
+  }
+  return saved;
+}
+async function openCpSheets(onChange){
+  const sheets=cpSheets(), tot=sheets.length;
+  const m=openModal(`<h3>Foto a fogli: 9 capi per immagine</h3>
+    <p class="small" style="margin-top:-4px">Per ogni foglio: <b>copia il testo</b>, incollalo in ChatGPT o nell'app Gemini, <b>salva l'immagine</b> che ti crea e <b>caricala qui</b>: la divido io in 9 foto separate, già al posto giusto.</p>${aiAppButtons()}
+    <p class="small muted" style="margin:6px 0 10px">Gratis l'app Gemini fa una ventina di immagini al giorno (tutti i ${tot} fogli in una volta), ChatGPT 2 o 3 al giorno (qualche giorno). Puoi fermarti e riprendere quando vuoi.</p>
+    <div class="sheets" id="sh-list"></div>`, {wide:true});
+  const paint=async()=>{ const box=$('#sh-list',m); const rows=[];
+    for(let n=0;n<tot;n++){ const list=sheets[n]; let have=0; for(const c of list){ const k=CPIMG.key(c); if(CPIMG.mem[k] || await CPIMG.blobByKey(k) || await CPIMG.fromSite(k)) have++; }
+      rows.push(`<div class="sheet ${have===list.length?'done':''}" data-sh="${n}"><div class="sheet-h"><b>Foglio ${n+1} di ${tot}</b><span class="small ${have===list.length?'ok':'muted'}">${have===list.length?'✓ ':''}${have}/${list.length} pronte</span></div>
+        <p class="small muted" style="margin:2px 0 8px">${list.map(c=>esc(autoItemName(c))).join(' · ')}</p>
+        <div class="row"><button type="button" class="btn sm ${have?'':'accent'}" data-sh-copy="${n}">Copia il testo</button><button type="button" class="btn sm" data-sh-up="${n}">${ico('camera')}${have?'Ricarica':'Carica'} l'immagine</button></div>
+        <div class="sheet-prev" data-sh-prev="${n}"></div></div>`); }
+    box.innerHTML=rows.join('');
+    for(let n=0;n<tot;n++){ const pv=$(`[data-sh-prev="${n}"]`,m); const parts=[]; for(const c of sheets[n]){ const k=CPIMG.key(c); if(!CPIMG.mem[k]){ const b=await CPIMG.blobByKey(k); if(b) CPIMG.mem[k]=URL.createObjectURL(b); } if(CPIMG.mem[k]) parts.push(`<img src="${CPIMG.mem[k]}" alt="${esc(autoItemName(c))}" title="${esc(autoItemName(c))}">`); } pv.innerHTML=parts.join(''); }
+  };
+  m.addEventListener('click', async e=>{
+    const cp=e.target.closest('[data-sh-copy]'); if(cp){ const n=+cp.dataset.shCopy; const t=cpSheetPrompt(sheets[n], n+1, tot); try{ await navigator.clipboard.writeText(t); toast(`Testo del foglio ${n+1} copiato: incollalo in ChatGPT o Gemini`); }catch(err){ openModal(`<h3>Foglio ${n+1}</h3><p class="small">Seleziona e copia il testo:</p><textarea class="input" rows="12" readonly style="width:100%">${esc(t)}</textarea>`); } return; }
+    const up=e.target.closest('[data-sh-up]'); if(up){ const n=+up.dataset.shUp; pickImages(false, async fs=>{ up.disabled=true; up.textContent='Divido l\'immagine…'; try{ const k=await cpSliceSheet(fs[0], sheets[n]); toast(k?`Foglio ${n+1}: ${k} foto salvate`:'Non trovo capi in questa immagine: controlla di aver caricato quella giusta'); }catch(err){ toast('Non riesco a leggere questa immagine'); } await paint(); onChange&&onChange(); }); return; }
+  });
+  await paint();
+}
+
 /* il prossimo capo senza foto: prima quelli consigliati adesso, poi tutti gli altri del catalogo */
 async function cpNextMissing(){
-  const plan=CP_LAST || (activeItems().length>=5 ? cpPlan() : null); const first=plan?[...plan.top, ...plan.more, ...plan.occ].map(r=>[r.cand, r.name]):[];
+  const plan=activeItems().length>=5 ? cpPlan() : null; const first=plan?[...plan.top, ...plan.more, ...plan.occ].map(r=>[r.cand, r.name]):[];
   const seen=new Set(); for(const [c,n] of [...first, ...CPIMG.allCands().map(c=>[c, autoItemName(c)])]){ const k=CPIMG.key(c); if(seen.has(k)) continue; seen.add(k); if(CPIMG.mem[k] || await CPIMG.blobByKey(k) || await CPIMG.fromSite(k)) continue; return [c,n]; }
   return null;
 }
@@ -7025,8 +7091,8 @@ function viewImpostazioni(){
     <div class="panel stack" id="pack-panel"><div class="flabel">Foto dei capi consigliati</div>
       <p class="small" style="margin:0">Le foto realistiche di “Ti manca” e “Come completare il tuo armadio”. Puoi crearle tutte una volta sola con Gemini e poi metterle sul sito: da lì sono <b>già pronte su ogni dispositivo</b>, anche senza Gemini.</p>
       <p class="small muted" id="pack-st" style="margin:0">Controllo…</p>
-      <div class="row"><button class="btn accent" id="pack-manual" type="button">${ico('camera')}Creale gratis con ChatGPT o Gemini</button><button class="btn" id="pack-make" type="button">${ico('sparkles')}Crea in automatico (Gemini a pagamento)</button><button class="btn" id="pack-zip" type="button">Scarica il pacchetto (.zip)</button></div>
-      <p class="small muted" style="margin:0">Gratis: una foto alla volta con l'app ChatGPT o Gemini (prima quelle dei capi che ti consiglio adesso). In automatico: serve la fatturazione attiva su Google AI Studio, perché con la chiave gratuita Gemini non crea immagini.</p>
+      <div class="row"><button class="btn accent" id="pack-sheets" type="button">${ico('grid')}A fogli da 9 (gratis, più veloce)</button><button class="btn" id="pack-manual" type="button">${ico('camera')}Una alla volta (gratis)</button><button class="btn" id="pack-make" type="button">${ico('sparkles')}Crea in automatico (Gemini a pagamento)</button><button class="btn" id="pack-zip" type="button">Scarica il pacchetto (.zip)</button></div>
+      <p class="small muted" style="margin:0">Gratis con l'app ChatGPT o Gemini: <b>a fogli</b> ogni immagine contiene 9 capi e l'app la divide da sola in foto separate; <b>una alla volta</b> parte dai capi che ti consiglio adesso. In automatico: serve la fatturazione attiva su Google AI Studio, perché con la chiave gratuita Gemini non crea immagini.</p>
       <details class="small"><summary>Come metterle sul sito GitHub</summary><ol class="cp-steps" style="margin:8px 0 0"><li>Premi <b>Scarica il pacchetto</b> e apri lo zip: dentro c'è la cartella <b>foto-consigli</b>.</li><li>Nel repository su GitHub premi <b>Add file → Upload files</b> e trascina la <b>cartella</b> intera (accanto a index.html).</li><li>Premi <b>Commit changes</b>. Dopo un paio di minuti le foto compaiono da sole sull'app, su tutti i dispositivi.</li></ol></details></div>
     <div class="panel stack"><div class="flabel">Ritaglio preciso (AI)</div><p style="margin:0" class="small muted">Se il ritaglio preciso non parte, premi qui: provo il ritaglio su una foto di esempio e ti mostro cosa succede.</p>
       <div class="row"><button class="btn" id="ai-test" type="button">Verifica il ritaglio preciso</button></div><pre id="ai-log" class="small" style="white-space:pre-wrap;margin:0;max-height:260px;overflow:auto;${AI.log.length?'':'display:none'}">${esc(AI.log.join('\n'))}</pre></div>
@@ -7073,6 +7139,7 @@ function bindImpostazioni(v){
     const upd=async()=>{ const s=await CPIMG.packStatus(); st.innerHTML=`Pronte <b class="num">${s.have}</b> foto su <b class="num">${s.total}</b> (stile ${G()==='uomo'?'uomo':G()==='donna'?'donna':'neutro'})${s.site?` · <b class="num">${s.site}</b> già sul sito`:''}.${CPIMG.noApi()?' La tua chiave gratuita non crea immagini in automatico: usa «Creale gratis con ChatGPT o Gemini».':CPIMG.blocked?' '+esc(CPIMG.blocked):''}`; zp.disabled=!s.local; mk.disabled=s.have>=s.total&&!CPIMG.busy; if(s.have>=s.total) mk.innerHTML=ico('check')+'Tutte pronte'; };
     upd();
     $('#pack-manual',v).onclick=()=>cpManualChain(()=>upd());
+    $('#pack-sheets',v).onclick=()=>openCpSheets(()=>upd());
     mk.onclick=()=>{ if(CPIMG.busy){ CPIMG.stopPack=true; mk.disabled=true; return; } needGemini('Le foto realistiche le crea Gemini con la tua chiave.', async()=>{ CPIMG.blocked=''; CPIMG.setNoApi(false); mk.innerHTML='Interrompi'; const r=await CPIMG.packFill(async n=>{ st.textContent=`Creo le foto… ${n} fatte`; }); mk.innerHTML=ico('sparkles')+'Crea in automatico (Gemini a pagamento)'; await upd(); toast(r.err?CPIMG.explain(r.err):r.ok?`${r.ok} foto create`:'Nessuna foto nuova da creare'); }); };
     zp.onclick=async()=>{ zp.disabled=true; const {blob,n}=await CPIMG.packZip(); zp.disabled=false; if(!n){ toast('Non ci sono ancora foto da scaricare'); return; } await saveFile('foto-consigli.zip', blob, `Pacchetto con ${n} foto salvato`); };
   }
