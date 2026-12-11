@@ -561,6 +561,8 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .day .th > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .day .th .collage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;padding:4px;gap:2px}
 .day .th.none{background:transparent}
+.day .th .wfl{position:absolute;inset:0;padding:22% 8% 6%;gap:2%;display:none}
+@media (max-width:720px){ .day .th .wfl{display:flex} .day .th .th-col{display:none} }
 .day .pl{position:absolute;bottom:5px;right:6px;z-index:2}
 
 /* ---------- Statistiche ---------- */
@@ -985,9 +987,6 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 .home-col>.home-sec:first-child,.home-col>.home-card:first-child{margin-top:0}
 .home-side .home-sec{margin:22px 0 0}
 .home-side .home-card{margin-bottom:0}
-.home-side .week{gap:6px}
-.home-side .wday{padding:7px 2px;border-radius:12px}
-.home-side .wday .wimg{max-height:none}
 .home-side .home-brief{grid-template-columns:repeat(3,1fr);gap:10px}
 .home-side .brief{padding:12px}
 .home-side .brief b{font-size:22px}
@@ -996,13 +995,25 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 .home-side .wx{flex-direction:column;align-items:stretch}
 .home-side .wx .row{justify-content:flex-start}
 .home-main .today{margin-bottom:0}
-.home-main .home-sty{margin:22px 0 0}
+.home-side .home-sty{margin:16px 0 0}
+.home-side .home-sty .sty-quick{flex-wrap:wrap;overflow:visible}
+.home-side .home-miss{margin:16px 0 0}
+.home-miss .home-sec-h{margin-bottom:12px}
+.miss-list{display:flex;flex-direction:column;gap:12px}
+.miss{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}
+.miss+.miss{border-top:1px solid var(--line);padding-top:12px}
+.miss-img.cpick-img{aspect-ratio:1;padding:0;border-radius:12px;overflow:hidden}
+.miss-b{display:flex;flex-direction:column;gap:3px;min-width:0}.miss-b>b{font-size:15px}
+.miss-b .row{margin-top:6px;gap:6px}
+.cpimg-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;min-height:80px;text-align:center;color:var(--muted);padding:8px}
+.cpimg-ph .ico{width:20px;height:20px;opacity:.6}.cpimg-ph small{font-size:11px;line-height:1.25;max-width:14ch}
+.cpick-img.loading .cpimg-ph small{visibility:hidden}
 .home-main .today-body{grid-template-columns:minmax(260px,420px) 1fr}
 }
 @media (max-width:1100px){
   .home-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .home-col{display:contents}
-  .o-wx{order:1;margin-bottom:16px!important}.o-today{order:2}.o-sty{order:3}.o-week{order:4}.o-ideas{order:5}.o-brief{order:6}
+  .o-wx{order:1;margin-bottom:16px!important}.o-today{order:2}.o-sty{order:3}.o-week{order:4}.o-ideas{order:5}.o-miss{order:6;margin-top:22px}.o-brief{order:7}
 }
 .home-head{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 18px}
 .home-head h2{margin:0}
@@ -1031,7 +1042,12 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 .wday{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:var(--rc);padding:8px 4px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
 .wday .wd{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .wday .wn{font-weight:700;font-size:15px}
-.wday .wimg{width:100%;aspect-ratio:1;max-height:84px;border-radius:10px;background:var(--well);display:grid;place-items:center;overflow:hidden}
+.wday .wimg{width:100%;aspect-ratio:3/4;border-radius:10px;background:var(--photo);display:grid;place-items:center;overflow:hidden}
+.wday:not(.has) .wimg{background:var(--well)}
+.wfl{display:flex;flex-direction:column;width:100%;height:100%;padding:6% 7%;gap:2%}
+.wfl .wp{position:relative;flex:4 1 0;min-height:0}.wfl .wp.sh{flex:1.7 1 0}.wfl.dress .wp:first-child{flex:7 1 0}
+.wfl .wp img,.wfl .wp svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(40,30,20,.14))}
+.wday .wcount{font-size:10.5px;color:var(--muted);white-space:nowrap}
 .wday .wimg i{font-style:normal;color:var(--muted);font-size:18px}
 .wday .wimg .collage{width:100%;height:100%;border-radius:0}
 .wday.today{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -1057,7 +1073,8 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 @media (max-width:720px){
   .today-body{grid-template-columns:1fr;gap:14px}
   .ideas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}.ideas::-webkit-scrollbar{display:none}
-  .week{gap:5px}.wday{padding:6px 2px}.wday .wn{font-size:13px}
+  .week{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:29%;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 -20px;padding:2px 20px 4px;scroll-padding:0 20px}.week::-webkit-scrollbar{display:none}
+  .wday{padding:8px 6px;scroll-snap-align:start}.wday .wn{font-size:15px}
   .home-brief{grid-template-columns:repeat(3,1fr);gap:8px}.brief{padding:10px}.brief b{font-size:20px}.brief>span{font-size:11px}
   .home-card{padding:16px}
   .today-side .row .btn{flex:1 1 auto}
@@ -1188,9 +1205,12 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.9';
+const APP_VERSION='4.9.3';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.9.3','Capi che ti mancano: “Altri modelli su Google” apre Google Immagini con la ricerca già fatta (sul telefono si apre nel browser, per esempio Chrome), accanto a “Idee su Pinterest”. Foto pre-caricate: in Impostazioni → Foto dei capi consigliati crei con Gemini, una volta sola, le foto di tutti i capi che l\'app può consigliarti, poi scarichi il pacchetto e carichi la cartella foto-consigli su GitHub: da quel momento le foto sono già pronte su ogni dispositivo, anche senza Gemini'],
+  ['4.9.2','La tua settimana e il calendario si leggono meglio: ogni giorno mostra i capi principali uno sopra l\'altro (sopra, sotto e scarpe), grandi abbastanza da riconoscerli, con il numero di capi. Sul telefono la settimana scorre di lato e parte da oggi; sul computer è nella colonna grande e il riquadro di Dario è a destra, sotto il meteo. “Ti manca” ora ha il suo riquadro nella Home, con i 3 capi da comprare per primi: al posto dei disegni ci sono foto realistiche create da Gemini (partono da sole e restano salvate), più il pulsante “Idee su Pinterest” per vedere come abbinarli. Le foto realistiche partono da sole anche in Wishlist → Come completare il tuo armadio'],
+  ['4.9.1','Dario: quando Gemini è sovraccarico (“high demand”) prova da solo un altro modello Gemini, così risponde lo stesso; se sono tutti occupati te lo dice in italiano e c\'è il pulsante “Riprova con l\'AI”. Senza AI riconosce meglio i saluti («ciaoo») e, se non capisce una domanda, lo dice e ti suggerisce cosa chiedere invece di proporre outfit a caso'],
   ['4.9','Arriva Dario, il tuo stilista e la tua guida all\'app (come Leo in Acloset). Con Gemini è una vera conversazione: la risposta si scrive mentre arriva, ricorda tutta la chat e i tuoi gusti, ti fa domande se qualcosa non è chiaro e risponde a tutto sull\'app («come faccio il backup?», «dove cambio il tema?»), sui tuoi dati («quanto ho speso?», «qual è il capo che metto di più?») e sullo stile, con i pulsanti per aprire la sezione giusta. Senza Gemini risponde lo stesso alle domande più comuni e ti dice chiaramente che sta rispondendo senza AI. Lo trovi nella Home, nella pagina Dario e in Impostazioni con «Hai un dubbio? Chiedi a Dario»'],
   ['4.8.1','Lo stilista ha il suo riquadro nella Home, sotto l\'outfit di oggi: scrivi la tua domanda o tocca un\'azione rapida (i tuoi colori, le proporzioni, il voto al look, vale l\'acquisto, la rubrica) e si apre la sua pagina con la risposta'],
   ['4.8','Nuovo stilista AI, dentro Outfit e dalla Home con “Chiedi allo stilista”. Gli chiedi un outfit a parole tue («cena di lavoro giovedì, niente nero», «domani con i jeans», «oggi voglio sentirmi sicuro») e risponde con i capi che hai davvero, guardando il meteo di quel giorno. Scopre i tuoi colori (armocromia, con un selfie o 5 domande) e le tue proporzioni, dà un voto al tuo look da una foto allo specchio, ti dice se un capo vale l\'acquisto e ogni settimana ti scrive la sua rubrica. Funziona anche senza Gemini e offline; con Gemini capisce qualunque richiesta e si ricorda i tuoi gusti'],
@@ -3413,6 +3433,7 @@ const GEMINI = {
     if(s===401) return 'La chiave di Gemini non è valida: controlla di averla copiata tutta.';
     if(s===403) return 'La chiave non ha accesso a Gemini API (o il servizio non è attivo per il tuo progetto).';
     if(s===429) return 'Hai raggiunto il limite gratuito di Gemini per ora: riprova più tardi.';
+    if(s===503 || s===500 || /high demand|overloaded|unavailable/i.test(m)) return 'Gemini è molto richiesto in questo momento e non ha risposto: riprova tra qualche minuto.';
     if(!navigator.onLine) return 'Sei offline: Gemini funziona solo con internet.';
     if(e instanceof TypeError) return 'Non riesco a collegarmi a Gemini (rete o blocco del browser).';
     return 'Gemini non è riuscito ad analizzare la foto ('+m.slice(0,80)+').';
@@ -5101,15 +5122,18 @@ function cpPlan(){
 }
 
 /* ---------- Vista ---------- */
+// al posto del disegno: un riquadro neutro finché Gemini non crea la foto realistica
+function cpPhotoPH(){ return `<span class="cpimg-ph">${ico('sparkles')}<small>${GEMINI.on()?'Foto realistica in arrivo…':'Foto realistica con Gemini'}</small></span>`; }
+function cpGoogleURL(r){ const g=G(); return 'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(r.name+(g==='uomo'?' uomo':g==='donna'?' donna':'')); }
+function cpPinURL(r){ const g=G(); return 'https://www.pinterest.it/search/pins/?q='+encodeURIComponent(r.name+(g==='uomo'?' uomo':g==='donna'?' donna':'')+' outfit'); }
 function cpCard(r, big){
-  const g=G(); const q=encodeURIComponent(r.name+(g==='uomo'?' uomo':g==='donna'?' donna':''));
   return `<article class="cpick ${big?'big':''}" data-cp="${esc(r.key)}">
-    <div class="cpick-img" data-cpimg="${esc(CPIMG.key(r.cand))}">${silhouette(r.cand.cat, r.cand.colors[0])}${r.src==='gemini'?'<span class="pill cpick-src">Gemini</span>':''}</div>
+    <div class="cpick-img" data-cpimg="${esc(CPIMG.key(r.cand))}">${cpPhotoPH()}${r.src==='gemini'?'<span class="pill cpick-src">Gemini</span>':''}</div>
     <div class="cpick-body">
       <h4>${esc(r.name)}</h4>
       <p class="cpick-num num">${r.outfits?(r.outfits>99?'oltre <b>99</b> outfit nuovi':`<b>+${r.outfits}</b> ${r.outfits===1?'outfit nuovo':'outfit nuovi'}`):''}${r.outfits&&r.partners?' · ':''}${r.partners?`si abbina con <b>${r.partners}</b> ${r.partners===1?'capo tuo':'capi tuoi'}`:''}</p>
       ${r.why.length?`<ul class="cpick-why">${r.why.slice(0,3).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-      <div class="cpick-act"><button type="button" class="btn sm accent" data-cp-add="${esc(r.key)}">${ico('plus')}In wishlist</button><a class="btn sm" href="https://www.google.com/search?tbm=shop&q=${q}" target="_blank" rel="noopener">Cerca online ↗</a>${r.src==='gemini'?'':`<button type="button" class="btn sm ghost" data-cp-hide="${esc(r.key)}" title="Non mostrarmelo più">Non mi interessa</button>`}</div>
+      <div class="cpick-act"><button type="button" class="btn sm accent" data-cp-add="${esc(r.key)}">${ico('plus')}In wishlist</button><a class="btn sm" href="${esc(cpGoogleURL(r))}" target="_blank" rel="noopener">${ico('search')}Altri modelli su Google ↗</a><a class="btn sm ghost" href="${esc(cpPinURL(r))}" target="_blank" rel="noopener">Idee su Pinterest ↗</a>${r.src==='gemini'?'':`<button type="button" class="btn sm ghost" data-cp-hide="${esc(r.key)}" title="Non mostrarmelo più">Non mi interessa</button>`}</div>
     </div></article>`;
 }
 
@@ -5134,14 +5158,43 @@ const CPIMG = {
   blob(c){ return this.blobByKey(this.key(c)); },
   async show(k, root){
     let u=this.mem[k];
-    if(!u){ const b=await this.blobByKey(k); if(!b) return false; u=this.mem[k]=URL.createObjectURL(b); }
-    (root||document).querySelectorAll(`[data-cpimg="${CSS.escape(k)}"]`).forEach(el=>{ el.classList.remove('loading'); el.classList.add('photo'); const old=el.querySelector('svg,img,.cpimg-wait'); const img=document.createElement('img'); img.src=u; img.alt=''; img.decoding='async'; if(old) old.replaceWith(img); else el.prepend(img); });
+    if(!u){ let b=await this.blobByKey(k); if(!b) b=await this.fromSite(k); if(!b) return false; u=this.mem[k]=URL.createObjectURL(b); }
+    (root||document).querySelectorAll(`[data-cpimg="${CSS.escape(k)}"]`).forEach(el=>{ el.classList.remove('loading'); el.classList.add('photo'); const old=el.querySelector('.cpimg-ph,svg,img,.cpimg-wait'); const img=document.createElement('img'); img.src=u; img.alt=''; img.decoding='async'; if(old) old.replaceWith(img); else el.prepend(img); });
     return true;
   },
   // dopo ogni disegno della pagina: mette le foto già pronte
   async fill(root){ const keys=[...new Set($$('[data-cpimg]',root).map(e=>e.dataset.cpimg))]; let missing=0;
     for(const k of keys){ if(!(await this.show(k,root))) missing++; if(this.pending.has(k)) $$(`[data-cpimg="${CSS.escape(k)}"]`,root).forEach(el=>el.classList.add('loading')); }
     const b=$('[data-cp-photos]',root); if(b) b.classList.toggle('hidden', !missing && !this.busy);
+  },
+  /* ---- foto pre-caricate: la cartella foto-consigli/ pubblicata sul sito accanto a index.html ---- */
+  _idx:null,
+  async siteIndex(){ if(this._idx) return this._idx; this._idx=(async()=>{ if(!/^https?:/.test(location.protocol)) return new Set(); try{ const r=await fetch(new URL('foto-consigli/indice.json', location.href), {cache:'no-cache'}); if(!r.ok) return new Set(); const j=await r.json(); return new Set(Array.isArray(j.foto)?j.foto:[]); }catch(e){ return new Set(); } })(); return this._idx; },
+  baseKey(k){ const p=k.split('-'); if(p.length>=5) p[3]=''; return p.join('-'); },
+  async fromSite(k){
+    const idx=await this.siteIndex(); const kk=idx.has(k)?k:idx.has(this.baseKey(k))?this.baseKey(k):null; if(!kk) return null;
+    try{ const r=await fetch(new URL('foto-consigli/'+encodeURIComponent(kk)+'.jpg', location.href)); if(!r.ok) return null; const b=await r.blob(); if(!/^image\//.test(b.type)&&b.size<500) return null;
+      const c=await this.cache(); if(c) await c.put(this.url(k), new Response(b,{headers:{'content-type':b.type||'image/jpeg'}})); return b; }catch(e){ return null; }
+  },
+  /* tutti i capi del catalogo per lo stile scelto (uomo, donna o neutro) */
+  allCands(){ const g=G(); const out=[]; for(const [, cat, type, cols, only] of CP_CATALOG){ if(only==='u'&&g==='donna') continue; if(only==='d'&&g==='uomo') continue; for(const c of cols){ out.push({cat,type,colors:[c],name:'',fit:''}); } } return out; },
+  async packStatus(){ const all=this.allCands(), idx=await this.siteIndex(); let have=0, site=0, local=0; for(const c of all){ const k=this.key(c); const onSite=idx.has(k)||idx.has(this.baseKey(k)); const here=!!(this.mem[k] || await this.blobByKey(k)); if(onSite) site++; if(here) local++; if(onSite||here) have++; } return {have, site, local, total:all.length}; },
+  /* crea con Gemini le foto che mancano, una alla volta (si può interrompere e riprendere) */
+  async packFill(onStep){
+    for(let i=0;i<240 && this.busy;i++) await new Promise(r=>setTimeout(r,250));  // aspetto le foto della Home già in corso
+    const all=this.allCands(); let ok=0, err=null; this.busy=true;
+    try{ for(const c of all){ const k=this.key(c); if(this.mem[k] || await this.blobByKey(k) || await this.fromSite(k)) continue; if(this.stopPack) break;
+        try{ const b=await this.gen(c); const cache=await this.cache(); if(cache) await cache.put(this.url(k), new Response(b,{headers:{'content-type':b.type}})); else this.mem[k]=URL.createObjectURL(b); ok++; onStep&&onStep(ok, c); }
+        catch(e){ err=e; if(e.status===429||e.status===403||e.status===400){ this.blocked=this.explain(e); break; } } } }
+    finally{ this.busy=false; this.stopPack=false; }
+    return {ok, err};
+  },
+  /* pacchetto .zip con la cartella foto-consigli/ e il suo indice, da caricare su GitHub */
+  async packZip(){
+    const files=[], keys=[];
+    for(const c of this.allCands()){ const k=this.key(c); let b=await this.blobByKey(k); if(!b) continue; keys.push(k); files.push(['foto-consigli/'+k+'.jpg', new Uint8Array(await b.arrayBuffer())]); }
+    files.push(['foto-consigli/indice.json', new TextEncoder().encode(JSON.stringify({creato:new Date().toISOString(), stile:G()||'n', foto:keys}))]);
+    return {blob:zipStore(files), n:keys.length};
   },
   buttonHTML(){ return GEMINI.on() ? `<button type="button" class="btn sm" data-cp-photos ${this.busy?'disabled':''}>${ico('sparkles')}${this.busy?'Creo le foto…':'Crea le foto realistiche'}</button>` : `<button type="button" class="btn sm" data-cp-gemsetup>${ico('sparkles')}Attiva le foto realistiche</button>`; },
   setup(root){ geminiSetup('Le foto realistiche dei consigli le crea Gemini.', ()=>{ render(); const r=$('#cp-root'); if(r) this.generateAll(r); }); },
@@ -5156,12 +5209,14 @@ const CPIMG = {
   // riduco la foto (max 640 px, JPEG) per non occupare spazio
   async shrink(b){ try{ const im=await createImageBitmap(b); const s=Math.min(1,640/Math.max(im.width,im.height)); const cv=document.createElement('canvas'); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height); return await canvasToBlob(cv,'image/jpeg',0.86) || b; }catch(e){ return b; } },
   explain(e){ return GEMINI.imgExplain(e); },
-  async generateAll(root){
-    if(this.busy || !GEMINI.on()) return;
+  // silent: parte da sola (Home, consigli) e non avvisa se è tutto pronto; dopo un errore di limite non riprova fino al prossimo avvio
+  async generateAll(root, silent){
+    if(this.busy || !GEMINI.on() || (silent && this.blocked)) return;
+    this.busy=true;  // subito: due chiamate ravvicinate non devono creare la stessa foto due volte
     const seen=new Set(); const list=[];
     for(const el of $$('[data-cpimg]',root)){ const k=el.dataset.cpimg; if(seen.has(k)) continue; seen.add(k); if(this.mem[k] || await this.blobByKey(k)) continue; const key=el.closest('[data-cp]').dataset.cp; const r=cpFind(key); if(r) list.push([k,r.cand]); }
-    if(!list.length){ toast('Le foto sono già pronte'); return; }
-    this.busy=true; list.forEach(([k])=>this.pending.add(k)); this.fill(root);
+    if(!list.length){ this.busy=false; if(!silent) toast('Le foto sono già pronte'); return; }
+    list.forEach(([k])=>this.pending.add(k)); this.fill(root);
     let ok=0, err=null;
     for(const [k,c] of list){
       $$(`[data-cpimg="${CSS.escape(k)}"]`).forEach(el=>el.classList.add('loading'));
@@ -5172,10 +5227,27 @@ const CPIMG = {
     }
     this.pending.clear(); this.busy=false;
     const b=$('[data-cp-photos]'); if(b){ b.disabled=false; b.innerHTML=ico('sparkles')+'Crea le foto realistiche'; }
-    if(err) toast(this.explain(err)); else toast(ok===1?'Foto creata':`${ok} foto create`);
+    if(err){ if(err.status===429||err.status===403||err.status===400) this.blocked=this.explain(err); if(!silent || !this._warned){ this._warned=true; toast(this.explain(err)); } }
+    else if(!silent) toast(ok===1?'Foto creata':`${ok} foto create`);
+    $$('.cpimg-ph small').forEach(s=>{ if(this.blocked) s.textContent='Foto non disponibile ora'; });
     const r2=$('#cp-root'); if(r2) this.fill(r2);
   }
 };
+
+/* zip senza compressione (le foto JPEG sono già compresse) */
+function zipStore(files){
+  const T=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; T[n]=c>>>0; }
+  const crc=d=>{ let c=0xFFFFFFFF; for(let i=0;i<d.length;i++) c=T[(c^d[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; };
+  const parts=[], cent=[]; let off=0;
+  for(const [name,data] of files){ const nm=new TextEncoder().encode(name), cr=crc(data);
+    const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(8,0,true); h.setUint32(14,cr,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true); h.setUint16(26,nm.length,true);
+    parts.push(h.buffer, nm, data);
+    const c=new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint32(16,cr,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    cent.push(c.buffer, nm); off+=30+nm.length+data.length; }
+  const csize=cent.reduce((a,b)=>a+(b.byteLength||b.length),0);
+  const e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,csize,true); e.setUint32(16,off,true);
+  return new Blob([...parts, ...cent, e.buffer], {type:'application/zip'});
+}
 
 let CP_LAST=null, CP_GEM=null;
 function viewCompleta(){
@@ -5242,7 +5314,7 @@ Allowed colours: ${Object.keys(COL).filter(c=>c!=='fantasia').join(', ')}`;
 }
 function bindCompleta(v){
   const root=$('#cp-root',v); if(!root) return;
-  CPIMG.fill(root);
+  CPIMG.fill(root).then(()=>{ if(GEMINI.on()) CPIMG.generateAll(root, true); });
   root.addEventListener('click', async e=>{
     const a=e.target.closest('[data-cp-add]'); if(a){ cpAddToWish(a.dataset.cpAdd); return; }
     const h=e.target.closest('[data-cp-hide]'); if(h){ cpHide(h.dataset.cpHide); return; }
@@ -5265,9 +5337,7 @@ function bindCompleta(v){
 GEMINI.json = async function(parts, opts={}){
   const body={contents:[{role:'user',parts}]};
   if(opts.tools) body.tools=opts.tools; else body.generationConfig={responseMimeType:'application/json'};
-  let j;
-  try{ j=await this.req('models/'+this.model()+':generateContent', body, opts.timeout||90000); }
-  catch(e){ if(e.status===404){ lsSet('armadio-gemini-model-auto',''); const m=await this.pickModel(); if(!m) throw e; j=await this.req('models/'+m+':generateContent', body, opts.timeout||90000); } else throw e; }
+  const j=await this.tryModels(m=>this.req('models/'+m+':generateContent', body, opts.timeout||90000));
   const txt=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('');
   const s=txt.indexOf('{'), e=txt.lastIndexOf('}');
   if(s<0||e<s) throw new Error('risposta non leggibile');
@@ -5671,6 +5741,14 @@ function homeIdeas(list){
   for(const g of list){ if(out.length>=3) break; if(!out.some(o=>o.g===g) && g!==list[HOME.idx%Math.max(1,list.length)]) out.push({title:g.arch[1], sub:'Un\'altra idea dallo stilista', g}); }
   return out.slice(0,3);
 }
+/* miniatura di un giorno: i capi principali uno sopra l'altro (sopra, sotto, scarpe), grandi abbastanza da riconoscerli */
+function weekThumb(ids){
+  const its=(ids||[]).map(i=>S.items[i]).filter(Boolean); if(!its.length) return '';
+  const f=cats=>its.find(i=>cats.includes(i.cat));
+  const dress=f(['vestiti']); const up=dress||f(['maglieria'])||f(['top'])||f(['capispalla']); const lo=dress?null:f(['pantaloni','gonne']); const sh=f(['scarpe']);
+  let P=[up,lo,sh].filter(Boolean); if(P.length<2) P=[...new Set([...P,...its])].slice(0,3);
+  return `<span class="wfl ${dress?'dress':''}">${P.map(it=>`<span class="wp ${it.cat==='scarpe'?'sh':''}">${itemVisual(it)}</span>`).join('')}</span>`;
+}
 function weekDays(){ const t=parseYmd(todayStr()); const dow=(t.getDay()+6)%7; const mon=addDays(todayStr(),-dow); return Array.from({length:7},(_,k)=>addDays(mon,k)); }
 
 function viewHome(){
@@ -5700,16 +5778,20 @@ function viewHome(){
   }
   // settimana
   const wk=weekDays(); const names=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
-  const week=`<section class="home-sec o-week"><div class="home-sec-h"><h3>La tua settimana</h3><a href="#calendario" class="linkbtn">Calendario</a></div><div class="week">${wk.map((day,k)=>{ const l=S.logs[day]; const has=l&&(l.items||[]).length; return `<button class="wday ${day===t?'today':''} ${has?'has':''}" data-day="${day}" aria-label="${esc(fmtDateLong(day))}"><span class="wd">${names[k]}</span><span class="wn num">${+day.slice(8)}</span><span class="wimg">${has?collage(l.items,'mini'):(day<=t?'<i>+</i>':'')}</span></button>`; }).join('')}</div></section>`;
+  const week=`<section class="home-sec o-week"><div class="home-sec-h"><h3>La tua settimana</h3><a href="#calendario" class="linkbtn">Calendario</a></div><div class="week">${wk.map((day,k)=>{ const l=S.logs[day]; const has=l&&(l.items||[]).length; return `<button class="wday ${day===t?'today':''} ${has?'has':''}" data-day="${day}" aria-label="${esc(fmtDateLong(day))}"><span class="wd">${names[k]}</span><span class="wn num">${+day.slice(8)}</span><span class="wimg">${has?weekThumb(l.items):(day<=t?'<i>+</i>':'')}</span>${has?`<span class="wcount">${l.items.length} ${l.items.length===1?'capo':'capi'}</span>`:''}</button>`; }).join('')}</div></section>`;
   // idee per te
   const ideas=homeIdeas(list);
   const ideasH=ideas.length?`<section class="home-sec o-ideas"><div class="home-sec-h"><h3>Idee per te</h3><a href="#vestimi" class="linkbtn" data-sty-mode="stilista">Tutte le proposte</a></div><div class="ideas">${ideas.map((x,k)=>`<button class="idea" data-idea="${k}">${collage(x.g.ids)}<b>${esc(x.title)}</b><span class="muted small">${esc(x.sub)}</span></button>`).join('')}</div></section>`:'';
   HOME.ideas=ideas;
   // in breve
   const W=wearIndex(); const used30=act.filter(i=>{ const w=W[i.id]; return w&&w.last&&daysBetween(w.last,t)<=30; }).length;
-  const cp=(typeof cpPlan==='function' && act.length>=5) ? cpPlan().top[0] : null;
-  const brief=`<section class="home-sec home-brief o-brief"><a class="brief" href="#armadio"><b class="num">${act.length}</b><span>capi nel guardaroba</span></a><a class="brief" href="#outfit"><b class="num">${Object.keys(S.outfits).length}</b><span>outfit salvati</span></a><a class="brief" href="#statistiche"><b class="num">${act.length?Math.round(used30/act.length*100):0}%</b><span>capi messi negli ultimi 30 giorni</span></a>${cp?`<a class="brief brief-cp" href="#wishlist" data-cp-go><span class="brief-ico">${silhouette(cp.cand.cat,cp.cand.colors[0])}</span><span><b>Ti manca: ${esc(cp.name)}</b><span>${esc(cp.why[0]||'Come completare il tuo armadio')}</span></span></a>`:''}</section>`;
-  return `<div class="home">${head}<div class="home-grid"><div class="home-col home-main">${today}${styHomeHTML()}${ideasH}</div><div class="home-col home-side">${wx}${week}${brief}</div></div></div>`;
+  const brief=`<section class="home-sec home-brief o-brief"><a class="brief" href="#armadio"><b class="num">${act.length}</b><span>capi nel guardaroba</span></a><a class="brief" href="#outfit"><b class="num">${Object.keys(S.outfits).length}</b><span>outfit salvati</span></a><a class="brief" href="#statistiche"><b class="num">${act.length?Math.round(used30/act.length*100):0}%</b><span>capi messi negli ultimi 30 giorni</span></a></section>`;
+  // ti manca: un riquadro a parte, con le foto realistiche dei capi consigliati
+  const plan=(typeof cpPlan==='function' && act.length>=5) ? cpPlan() : null; if(plan) CP_LAST=plan;
+  const miss=plan && plan.top.length ? `<section class="home-card home-miss o-miss" id="hm-root"><div class="home-sec-h"><h3>Ti manca</h3><a href="#wishlist" class="linkbtn" data-cp-go>Tutti i consigli</a></div>
+    <div class="miss-list">${plan.top.map(r=>`<article class="miss" data-cp="${esc(r.key)}"><div class="miss-img cpick-img" data-cpimg="${esc(CPIMG.key(r.cand))}">${cpPhotoPH()}</div><div class="miss-b"><b>${esc(r.name)}</b>${r.outfits?`<span class="small muted num">${r.outfits>99?'oltre 99':'+'+r.outfits} outfit nuovi</span>`:''}${r.why[0]?`<span class="small">${esc(r.why[0])}</span>`:''}<div class="row"><button type="button" class="btn sm" data-cp-add="${esc(r.key)}">${ico('plus')}In wishlist</button><a class="btn sm" href="${esc(cpGoogleURL(r))}" target="_blank" rel="noopener">${ico('search')}Altri modelli ↗</a><a class="btn sm ghost" href="${esc(cpPinURL(r))}" target="_blank" rel="noopener">Pinterest ↗</a></div></div></article>`).join('')}</div>
+    ${GEMINI.on()?'':`<p class="small muted" style="margin:12px 0 0">Le foto realistiche le crea Gemini con la tua chiave. <button type="button" class="linkbtn" data-cp-gemsetup>Attivalo</button></p>`}</section>` : '';
+  return `<div class="home">${head}<div class="home-grid"><div class="home-col home-main">${today}${week}${ideasH}</div><div class="home-col home-side">${wx}${styHomeHTML()}${brief}${miss}</div></div></div>`;
 }
 function bindHome(v){
   if(WX.loc() && !WX.cached() && !WX.loading){ WX.get().then(d=>{ if(currentView()==='home'){ HOME_CACHE=null; render(); } }); }
@@ -5722,7 +5804,12 @@ function bindHome(v){
   const Pv=v.querySelector('[data-home="preview"]'); if(Pv) Pv.onclick=()=>{ const P=homePicks(); openOutfitPreview(P.list[HOME.idx%P.list.length]); };
   v.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{ const x=(HOME.ideas||[])[+b.dataset.idea]; if(x) openOutfitPreview(x.g); });
   bindStyHome(v);
+  const wk=v.querySelector('.week'), td=wk&&wk.querySelector('.wday.today'); if(wk && td && wk.scrollWidth>wk.clientWidth+4) wk.scrollLeft=Math.max(0, td.offsetLeft-wk.offsetLeft-(wk.clientWidth-td.offsetWidth)/2);
   const cg=v.querySelector('[data-cp-go]'); if(cg) cg.addEventListener('click',()=>lsSet('armadio-wish-tab','completa'));
+  const hm=v.querySelector('#hm-root'); if(hm){
+    CPIMG.fill(hm).then(()=>{ if(GEMINI.on()) CPIMG.generateAll(hm, true); });
+    hm.addEventListener('click', e=>{ const a=e.target.closest('[data-cp-add]'); if(a){ cpAddToWish(a.dataset.cpAdd); return; }
+      if(e.target.closest('[data-cp-gemsetup]')) geminiSetup('Le foto realistiche dei capi che ti mancano le crea Gemini.', ()=>render()); }); }
 }
 function openCityPicker(){
   const m=openModal(`<h3>Dove sei?</h3><p class="muted" style="margin-top:-6px">Scrivi la tua città: la uso solo per il meteo.</p>
@@ -5971,12 +6058,15 @@ async function stySend(text){
   await styThink(async()=>{
     if(GEMINI.on()){
       try{ const m=await darioGemini(text); if(quick && !m.actions.includes(quick)) m.actions.push(quick); STY.push(m); return; }
-      catch(e){ var note=GEMINI.explain(e).replace(/analizzare la foto/,'rispondere')+' Intanto ti rispondo senza AI.'; }
+      catch(e){ var note=GEMINI.explain(e).replace(/Gemini non è riuscito ad analizzare la foto/,'Gemini non è riuscito a rispondere')+' Intanto ti rispondo senza AI:'; }
     }
+    const retry=note?text:undefined;
     const f=darioLocalAnswer(text);
-    if(f && !q.lock && !q.date){ STY.push({role:'st', by:'app', text:(note?note+'\n\n':'')+f.text, nav:f.nav||[], actions:f.actions||[]}); return; }
+    if(f && !q.lock && !q.date){ STY.push({role:'st', by:'app', text:(note?note+'\n\n':'')+f.text, nav:f.nav||[], actions:f.actions||[], retry}); return; }
+    const wantsOutfit = q.date||q.occasion||q.style||q.lock||q.lockMiss||q.exColors.length||q.exTypes.length||quick||/outfit|mett|vest|indoss|\blook\b|abbin|porto|abbigliament|cosa uso|che uso/.test(styNorm(text));
+    if(!wantsOutfit){ STY.push({role:'st', by:'app', text:(note?note+'\n\n':'')+`Senza AI non ho capito bene la domanda. Posso prepararti un outfit (prova «cosa metto domani?» o «cena con i jeans»), dirti come si usa una funzione dell'app (es. «come faccio il backup?») o i numeri del tuo armadio (es. «quanto ho speso?»).`, actions:['palette','rate'], nav:GEMINI.on()?[]:['gemini'], retry}); return; }
     const r=await styLocalAnswer(q);
-    STY.push({role:'st', by:'app', text:(note?note+'\n\n':'')+r.text, outfits:r.outfits, date:r.date, season:r.season, actions:quick?[quick]:[]});
+    STY.push({role:'st', by:'app', text:(note?note+'\n\n':'')+r.text, outfits:r.outfits, date:r.date, season:r.season, actions:quick?[quick]:[], retry});
   });
 }
 const STY_THINK=['Apro le ante dell\'armadio…','Guardo che tempo farà…','Provo qualche abbinamento…','Scarto il terzo maglione grigio…','Controllo i colori vicino al viso…','Cerco le scarpe giuste…','Ripasso cosa hai messo di recente…','Un ultimo sguardo allo specchio…'];
@@ -6243,6 +6333,7 @@ function styMsgHTML(m, i){
     ${m.missing?`<div class="sty-miss"><span class="eyebrow">Ti manca</span><p style="margin:2px 0 0"><b>${esc(m.missing.name)}</b>${m.missing.why?' · '+esc(m.missing.why):''}</p></div>`:''}
     ${m.card?styCardHTML(m,i):''}
     ${(()=>{ const acts=[...new Set([...(m.actions||[]), ...(m.action&&!m.card?[m.action]:[])])]; const nav=(m.nav||[]).filter(k=>DARIO_NAV[k]&&!(k==='gemini'&&GEMINI.on())); return acts.length||nav.length?`<div class="row sty-btns">${acts.map(a=>`<button class="btn sm accent" data-sq="${a}">${esc(ACTL[a]||'Vai')}</button>`).join('')}${nav.map(k=>`<button class="btn sm" data-nav="${k}">${esc(DARIO_NAV[k][0])} →</button>`).join('')}</div>`:''; })()}
+    ${m.retry&&GEMINI.on()?`<div class="row sty-btns"><button class="btn sm" data-ask="${esc(m.retry)}">${ico('undo')}Riprova con l'AI</button></div>`:''}
     ${m.remembered?`<p class="sty-mem small">${ico('check')}Me lo ricordo: ${esc(m.remembered)}</p>`:''}
   </div></div>`;
 }
@@ -6446,6 +6537,20 @@ function darioStats(){
   ].join('\n');
 }
 
+/* ---------- Se un modello è sovraccarico ("high demand") provo gli altri ---------- */
+GEMINI.FALLBACK=['gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite'];
+GEMINI.busy = e => !!e && (e.status===503 || e.status===500 || e.status===429 || /high demand|overloaded|unavailable|resource.?exhausted/i.test(String(e.message||'')+String(e.reason||'')));
+GEMINI.tryModels = async function(call){
+  const list=[...new Set([this.model(), ...this.FALLBACK])]; let last, tried404=false;
+  for(let k=0;k<list.length;k++){ const m=list[k];
+    try{ return await call(m); }
+    catch(e){ last=e;
+      if(e.status===404){ if(!tried404){ tried404=true; lsSet('armadio-gemini-model-auto',''); try{ const p=await this.pickModel(); if(p && !list.includes(p)) list.splice(k+1,0,p); }catch(_){} } continue; }
+      if(this.busy(e)){ if(k===0 && e.status===503) await new Promise(r=>setTimeout(r,1200)); continue; }
+      throw e; } }
+  throw last;
+};
+
 /* ---------- Gemini in streaming: il testo arriva un pezzo alla volta ---------- */
 GEMINI.stream = async function(body, onText, timeout=120000){
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),timeout);
@@ -6453,7 +6558,7 @@ GEMINI.stream = async function(body, onText, timeout=120000){
     if(!r.ok){ let j=null; try{ j=await r.json(); }catch(e){} const err=new Error((j&&j.error&&j.error.message)||('HTTP '+r.status)); err.status=r.status; err.reason=j&&j.error&&((j.error.details||[]).map(d=>d.reason).filter(Boolean)[0]||j.error.status); throw err; }
     return r; };
   try{
-    let r; try{ r=await go(this.model()); }catch(e){ if(e.status===404){ lsSet('armadio-gemini-model-auto',''); const m=await this.pickModel(); if(!m) throw e; r=await go(m); } else throw e; }
+    const r=await this.tryModels(go);
     let full='', buf='';
     const eat=line=>{ line=line.trim(); if(!line.startsWith('data:')) return; try{ const j=JSON.parse(line.slice(5)); const d=(((j.candidates||[])[0]||{}).content?.parts||[]).map(x=>x.thought?'':(x.text||'')).join(''); if(d){ full+=d; onText(full); } }catch(e){} };
     if(r.body && r.body.getReader){ const rd=r.body.getReader(), dec=new TextDecoder();
@@ -6549,7 +6654,7 @@ async function darioGemini(text){
   const live=t=>{ const b=document.querySelector('#sty-typing .sty-bub'); if(!b) return; const c=darioClean(t,true); if(!c) return; b.innerHTML=styFmt(c)+'<span class="sty-caret" aria-hidden="true"></span>'; b.closest('.sty-msg').classList.add('live'); darioFollow(); };
   let raw;
   try{ raw=await GEMINI.stream(body, live); }
-  catch(e){ if(e && e.status) throw e; const j=await GEMINI.req('models/'+GEMINI.model()+':generateContent', body, 90000); raw=(((j.candidates||[])[0]||{}).content?.parts||[]).map(p=>p.thought?'':(p.text||'')).join(''); if(!raw.trim()) throw e; }
+  catch(e){ if(e && e.status) throw e; const j=await GEMINI.tryModels(m=>GEMINI.req('models/'+m+':generateContent', body, 90000)); raw=(((j.candidates||[])[0]||{}).content?.parts||[]).map(p=>p.thought?'':(p.text||'')).join(''); if(!raw.trim()) throw e; }
   const r=darioParse(raw);
   const date=r.date||todayStr(); const wx=r.date?await styDayWeather(r.date):null;
   const out={role:'st', by:'gemini', raw:raw.slice(0,6000), text:r.text, outfits:r.outfits, date, season:WX.season(wx)||currentSeason(parseYmd(date)), nav:r.nav, actions:r.actions, missing:r.missing};
@@ -6594,7 +6699,7 @@ const APP_FAQ = [
 ];
 function darioLocalAnswer(text){
   const s=styNorm(text);
-  if(/^(ciao|salve|buongiorno|buonasera|hey|ehi)\b/.test(s) && s.length<40) return {text:`Ciao! Sono ${DARIO}. Chiedimi un outfit, un consiglio di stile o come si fa qualcosa nell'app.`};
+  if(/^(cia+o+|salve|buongiorno|buonasera|buon pomeriggio|hey|ehi|ehila|hola|hello|hi)\b/.test(s) && s.length<40) return {text:`Ciao! Sono ${DARIO}. Chiedimi un outfit, un consiglio di stile o come si fa qualcosa nell'app.`};
   if(/chi sei|come ti chiami|cosa sai fare|cosa puoi fare|aiuto\b/.test(s)) return {text:`Sono ${DARIO}, il tuo stilista e la tua guida all'app. Ti preparo outfit con i tuoi capi e il meteo, scopro i tuoi colori, do un voto al tuo look, ti dico se un capo vale l'acquisto e ti spiego come funziona qualunque cosa qui dentro. Con Gemini attivo possiamo parlare davvero di tutto.`, actions:['palette','rate']};
   if(/^(grazie|grazie mille|perfetto|ok|va bene|top|ottimo)\b/.test(s) && s.length<30) return {text:styPick(['Figurati! Quando vuoi, sono qui.','È un piacere. Fammi sapere com\'è andata!','Prego! Il guardaroba è in buone mani.'])};
   // numeri dell'armadio
@@ -6640,7 +6745,7 @@ function viewCalendario(){
   <div class="cal">${DOW.map(d=>`<div class="dow">${d}</div>`).join('')}
   ${cells.map(ds=>{ if(!ds) return '<div></div>'; const l=S.logs[ds]; const fut=ds>t;
     let th='<div class="th none"></div>';
-    if(l){ const s=imgSrc(l.selfie); th = s ? `<div class="th"><img src="${esc(s)}" alt=""></div>` : `<div class="th">${collage((l.items||[]).slice(0,4))}</div>`; }
+    if(l){ const s=imgSrc(l.selfie); th = s ? `<div class="th"><img src="${esc(s)}" alt=""></div>` : `<div class="th">${collage((l.items||[]).slice(0,4),'th-col')}${weekThumb(l.items)}</div>`; }
     return `<button class="day ${ds===t?'today':''} ${l&&fut?'plan':''}" data-day="${ds}" aria-label="${esc(fmtDateLong(ds))}${l?(fut?', pianificato':', registrato'):''}"><span class="dn">${+ds.slice(8)}</span>${th}${l&&fut?'<span class="pl pill accent">piano</span>':''}</button>`; }).join('')}</div>`;
 }
 function bindCalendario(v){
@@ -6860,6 +6965,11 @@ function viewImpostazioni(){
     <div class="panel stack"><div class="flabel">Prova</div><p style="margin:0" class="small">${isDemo()?'Stai usando l\'armadio di esempio.':'Mostra un armadio di esempio senza toccare i tuoi dati (solo se il tuo è vuoto).'}</p><div class="row">${isDemo()?'<button class="btn" data-act="exit-demo">Esci dalla prova</button>':`<button class="btn" data-act="enter-demo" ${hasReal()?'disabled':''}>Guarda l'esempio</button>`}</div></div>
   
     <div class="panel stack" id="smart-panel"><div class="flabel">Riconoscimento automatico</div>${smartSettingsHTML()}</div>
+    <div class="panel stack" id="pack-panel"><div class="flabel">Foto dei capi consigliati</div>
+      <p class="small" style="margin:0">Le foto realistiche di “Ti manca” e “Come completare il tuo armadio”. Puoi crearle tutte una volta sola con Gemini e poi metterle sul sito: da lì sono <b>già pronte su ogni dispositivo</b>, anche senza Gemini.</p>
+      <p class="small muted" id="pack-st" style="margin:0">Controllo…</p>
+      <div class="row"><button class="btn" id="pack-make" type="button">${ico('sparkles')}Crea quelle che mancano</button><button class="btn" id="pack-zip" type="button">Scarica il pacchetto (.zip)</button></div>
+      <details class="small"><summary>Come metterle sul sito GitHub</summary><ol class="cp-steps" style="margin:8px 0 0"><li>Premi <b>Scarica il pacchetto</b> e apri lo zip: dentro c'è la cartella <b>foto-consigli</b>.</li><li>Nel repository su GitHub premi <b>Add file → Upload files</b> e trascina la <b>cartella</b> intera (accanto a index.html).</li><li>Premi <b>Commit changes</b>. Dopo un paio di minuti le foto compaiono da sole sull'app, su tutti i dispositivi.</li></ol></details></div>
     <div class="panel stack"><div class="flabel">Ritaglio preciso (AI)</div><p style="margin:0" class="small muted">Se il ritaglio preciso non parte, premi qui: provo il ritaglio su una foto di esempio e ti mostro cosa succede.</p>
       <div class="row"><button class="btn" id="ai-test" type="button">Verifica il ritaglio preciso</button></div><pre id="ai-log" class="small" style="white-space:pre-wrap;margin:0;max-height:260px;overflow:auto;${AI.log.length?'':'display:none'}">${esc(AI.log.join('\n'))}</pre></div>
     <div class="panel stack"><div class="flabel">Versione</div><p style="margin:0"><b>Diario dell'Armadio ${APP_VERSION}</b> <span class="muted small">· ${APP_DATE}</span></p>
@@ -6901,6 +7011,12 @@ function bindImpostazioni(v){
     const ok=await saveFile(name, new Blob([data],{type:'application/json'}), lost?`Backup salvato con le foto (${lost} non recuperate)`:'Backup salvato, con tutte le foto');
     if(!ok){ const o=$('#set-out',v); o.value=data; o.classList.remove('hidden'); }
   };
+  if($('#pack-panel',v)){ const st=$('#pack-st',v), mk=$('#pack-make',v), zp=$('#pack-zip',v);
+    const upd=async()=>{ const s=await CPIMG.packStatus(); st.innerHTML=`Pronte <b class="num">${s.have}</b> foto su <b class="num">${s.total}</b> (stile ${G()==='uomo'?'uomo':G()==='donna'?'donna':'neutro'})${s.site?` · <b class="num">${s.site}</b> già sul sito`:''}.${CPIMG.blocked?' '+esc(CPIMG.blocked):''}`; zp.disabled=!s.local; mk.disabled=s.have>=s.total&&!CPIMG.busy; if(s.have>=s.total) mk.innerHTML=ico('check')+'Tutte pronte'; };
+    upd();
+    mk.onclick=()=>{ if(CPIMG.busy){ CPIMG.stopPack=true; mk.disabled=true; return; } needGemini('Le foto realistiche le crea Gemini con la tua chiave.', async()=>{ CPIMG.blocked=''; mk.innerHTML='Interrompi'; const r=await CPIMG.packFill(async n=>{ st.textContent=`Creo le foto… ${n} fatte`; }); mk.innerHTML=ico('sparkles')+'Crea quelle che mancano'; await upd(); toast(r.err?CPIMG.explain(r.err):r.ok?`${r.ok} foto create`:'Nessuna foto nuova da creare'); }); };
+    zp.onclick=async()=>{ zp.disabled=true; const {blob,n}=await CPIMG.packZip(); zp.disabled=false; if(!n){ toast('Non ci sono ancora foto da scaricare'); return; } await saveFile('foto-consigli.zip', blob, `Pacchetto con ${n} foto salvato`); };
+  }
   $('#set-imp',v).onclick=()=>$('#set-file',v).click();
   $('#set-file',v).onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
     try{ const j=JSON.parse(await f.text()); const d=j.data||j; let n=0, ph=0;
