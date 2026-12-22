@@ -1091,6 +1091,7 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
   .today-side .row .btn{flex:1 1 auto}
 }
 
+.btn.saved{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,var(--line))}.btn.saved .ico{fill:currentColor}
 /* ---- Lo stilista AI ---- */
 .dario-av{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:0;background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--accent2)));box-shadow:0 0 0 2px var(--paper),0 0 0 3px color-mix(in srgb,var(--accent2) 60%,transparent)}
 .sty-list{margin:0 0 8px;padding-left:20px;line-height:1.5}.sty-list li{margin:2px 0}.sty-bub>.sty-list:last-child{margin-bottom:0}
@@ -1216,9 +1217,10 @@ nav.tabs a.tabs-gear{padding:0 10px}nav.tabs a.tabs-gear span{display:none}
 "use strict";
 try{ const g0=localStorage.getItem('armadio-g'); if(g0) document.documentElement.dataset.g=g0; }catch(e){}
 /* ================= VERSIONE ================= */
-const APP_VERSION='4.9.6';
+const APP_VERSION='4.10';
 const APP_DATE='1 dicembre 2026';
 const CHANGELOG=[
+  ['4.10','Proposte dello stilista sempre diverse: ogni volta che le apri (o con “↻ Nuove proposte”) lo stilista mescola gli abbinamenti migliori e mette in fondo quelli che hai già visto nei giorni scorsi, senza rinunciare alla qualità. Il cuore “Salva” mette la proposta tra i tuoi outfit preferiti (Outfit → ♥ Preferiti) e diventa “Salvato”, senza cambiare le proposte che stai guardando'],
   ['4.9.6','Foto dei capi consigliati “a fogli”: in Impostazioni → Foto dei capi consigliati → “A fogli da 9” copi il testo di un foglio, lo incolli in ChatGPT o nell\'app Gemini e carichi l\'immagine che ti crea: l\'app la divide da sola in 9 foto separate, già al posto giusto. Per tutti gli 86 capi bastano 10 immagini; i primi fogli sono quelli dei capi che ti consiglio adesso'],
   ['4.9.5','La tua settimana e il calendario mostrano tutti i capi del giorno: sopra, sotto e scarpe grandi a sinistra, giacca, maglia sotto, borsa e accessori in una colonna accanto (oltre 7 capi compare “+N”). Vale sul telefono e sul computer'],
   ['4.9.4','Foto dei capi che ti mancano anche gratis: Google ha reso a pagamento le immagini di Gemini via chiave, quindi ora tocchi il riquadro della foto, copi la descrizione, la crei con l\'app ChatGPT o Gemini e la carichi qui. In Impostazioni → Foto dei capi consigliati “Creale gratis con ChatGPT o Gemini” ti porta da un capo all\'altro; poi il pacchetto per GitHub le mette su tutti i dispositivi. Con la chiave gratuita l\'app non riprova più a crearle da sola e lo spiega chiaramente'],
@@ -4385,6 +4387,14 @@ function prioBonus(it, prio){
   if(prio==='spesso') return u==='spesso'?1.1 : u==='qualche'?0.35 : 0;
   return 0;
 }
+/* Proposte sempre diverse: a ogni visita (o con “Nuove proposte”) un nuovo giro mescola un po' gli abbinamenti buoni
+   e mette in fondo quelli che hai già visto nei giorni scorsi. La qualità resta: entrano solo abbinamenti vicini ai migliori. */
+const PROP_SEEN='armadio-proposte-viste';
+const hash01 = s => { let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return ((h>>>0)%100000)/100000; };
+function propSeen(){ try{ return JSON.parse(lsGet(PROP_SEEN)||'{}')||{}; }catch(e){ return {}; } }
+function propMarkSeen(keys){ if(isDemo()||!keys.length) return; const m=propSeen(), t=Date.now(); for(const k of keys) if(!m[k]) m[k]=t; const ent=Object.entries(m).filter(([,v])=>t-v<14*864e5).sort((a,b)=>b[1]-a[1]).slice(0,400); lsSet(PROP_SEEN, JSON.stringify(Object.fromEntries(ent))); }
+function newPropRound(){ const d=UI.dress; d.seed=Math.floor(Math.random()*1e9)+1; d.seedAt=Date.now(); d.page=0; }
+window.addEventListener('hashchange', ()=>{ if(location.hash==='#vestimi') UI.dress.seed=0; });
 function curate(){
   const d=UI.dress, base=dressCtx(); const W=wearIndex(); const RU=SEASON_RULES[base.season];
   const ctx=Object.assign({}, base, {target: base.occasion? OCC_FORM[base.occasion] : (d.style==='sera'?2.6: d.style==='classico'?2.1 : d.style==='casual'?1.1 : null)});
@@ -4409,6 +4419,10 @@ function curate(){
   const evalSet = items => { const sc=styleScore(items,ctx,W); const ar=archetypeOf(items,sc); let s=sc.s; if(d.style && ar[0]===d.style) s+=2.5; if(prio) s+=items.reduce((a,i)=>a+prioBonus(i,prio),0)/Math.max(1,items.length)*1.6; return {s,sc,ar}; };
   const keyOf=items=>items.filter(i=>['top','maglieria','pantaloni','gonne','vestiti'].includes(i.cat)).map(i=>i.id).sort().join('|');
   const scored=cores.map(items=>({items, ...evalSet(items), key:keyOf(items)}));
+  const seed=d.seed||0, SEEN=seed?propSeen():{}, now=Date.now();
+  const seenPen=k=>{ const t=SEEN[k]; return t && t<(d.seedAt||0) ? 2.4*Math.max(0,1-(now-t)/(5*864e5)) : 0; };
+  const vary=k=>seed ? (hash01(k+'|'+seed)-0.5)*2.6 - seenPen(k) : 0;
+  const varyItem=id=>seed ? (hash01(id+'#'+seed)-0.5)*0.9 : 0;
   if(!scored.length){ d._cov=null; return []; }
   const topS=Math.max(...scored.map(c=>c.s));
   const bestFor={}; for(const c of scored) for(const i of c.items) bestFor[i.id]=Math.max(bestFor[i.id]??-1e9, c.s);
@@ -4423,7 +4437,7 @@ function curate(){
     if(c.items.some(i=>SLOTS.find(s=>s.id===slotId).cats.includes(i.cat))) return c;
     if(locked(slotId)) md='required';
     let best=null, bestK=-1e9;
-    for(const it of pool){ const items=[...c.items,it]; const r=evalSet(items); const k=r.s+bonus(it); if(k>bestK){ bestK=k; best={...c, items,...r}; } }
+    for(const it of pool){ const items=[...c.items,it]; const r=evalSet(items); const k=r.s+bonus(it)+varyItem(it.id); if(k>bestK){ bestK=k; best={...c, items,...r}; } }
     if(md==='required') return best;
     const tolerance = slotId==='borsa'?(G()==='uomo'?-0.1:0.35) : slotId==='capispalla'?0.2 : slotId==='top'?0.1 : -0.25;
     return bestK >= c.s - tolerance ? best : c;
@@ -4447,10 +4461,10 @@ function curate(){
   while(out.length<MAXN){
     if(out.length>=12 && covered()) break;
     let pick=null, pk=-1e9;
-    for(const c of scored){ if(usedKeys.has(c.key) || !eligible(c)) continue; const k=c.s + c.items.reduce((a,i)=>a+bonus(i),0)/c.items.length*2; if(k>pk){ pk=k; pick=c; } }
+    for(const c of scored){ if(usedKeys.has(c.key) || !eligible(c)) continue; const k=c.s + vary(c.key) + c.items.reduce((a,i)=>a+bonus(i),0)/c.items.length*2; if(k>pk){ pk=k; pick=c; } }
     if(!pick) break;
     usedKeys.add(pick.key);
-    const x=complete(pick);
+    const x=complete(pick); x.vj=vary(pick.key);
     const ids=new Set(x.items.map(i=>i.id));
     const tooClose=out.some(o=>{ const sh=o.items.filter(i=>ids.has(i.id)).length; return sh>=Math.max(o.items.length,ids.size)-1 && sh>=3; });
     const bringsNew=x.items.some(i=>!U[i.id] && want.has(i.id));
@@ -4475,10 +4489,10 @@ function curate(){
   }
   // armadio piccolo: qualche proposta in più, se è ancora valida
   if(out.length<8){ for(const c of scored.slice().sort((a,b)=>b.s-a.s)){ if(out.length>=8) break; if(usedKeys.has(c.key) || c.s<topS-4.5) continue; usedKeys.add(c.key); const x=complete(c); const ids=new Set(x.items.map(i=>i.id)); if(out.some(o=>{ const sh=o.items.filter(i=>ids.has(i.id)).length; return sh>=Math.max(o.items.length,ids.size)-1 && sh>=3; })) continue; out.push(x); } }
-  out.sort((a,b)=>b.s-a.s);
+  out.sort((a,b)=>(b.s+(b.vj||0))-(a.s+(a.vj||0)));
   const missing=[...want].filter(id=>!U[id]).map(id=>S.items[id]);
   d._cov={total:want.size, used:want.size-missing.length, missing};
-  return out.map(c=>({ ids:sortByCat(c.items.map(i=>i.id)), score:c.s, why:[...new Set(c.sc.why)].slice(0,4), arch:c.ar, fresh:c.sc.fresh, pin:pinterestURL(c.items,c.ar) }));
+  return out.map(c=>({ key:c.key, ids:sortByCat(c.items.map(i=>i.id)), score:c.s, why:[...new Set(c.sc.why)].slice(0,4), arch:c.ar, fresh:c.sc.fresh, pin:pinterestURL(c.items,c.ar) }));
 }
 function starsFor(s){ const n=Math.max(1,Math.min(5,Math.round(s/1.75))); return '●'.repeat(n)+'○'.repeat(5-n); }
 
@@ -4505,22 +4519,23 @@ function covLine(){
   if(!c.missing.length) return `<p class="small muted" style="margin:14px 0 0;text-align:center">Queste proposte usano tutti i tuoi <b class="num">${c.total}</b> capi adatti ${sn==='primavera'?'alla primavera':'all\''+sn}${UI.dress.occasion?' e all\'occasione scelta':''}: sfoglia le pagine per vederli tutti.</p>`;
   return `<p class="small muted" style="margin:14px 0 0;text-align:center">Usati <b class="num">${c.used}</b> capi su <b class="num">${c.total}</b>. Non trovo un abbinamento sensato per: ${c.missing.slice(0,6).map(i=>`<a href="#" data-iid-open="${esc(i.id)}">${esc(i.name)}</a>`).join(', ')}${c.missing.length>6?'…':''}. Controlla stagioni e occasioni nella loro scheda, o abbinali tu da “Abbinalo”.</p>`;
 }
+function savedOutfitFor(ids){ const k=[...ids].sort().join('|'); return Object.values(S.outfits).find(o=>[...(o.items||[])].sort().join('|')===k)||null; }
 function stylistBody(){
-  const d=UI.dress; const sugs=curate(); d._sugs=sugs;
+  const d=UI.dress; if(!d.seed) newPropRound(); const sugs=curate(); d._sugs=sugs;
   const per=4, pages=Math.max(1,Math.ceil(sugs.length/per)); d.page=(d.page||0)%pages;
-  const shown=sugs.slice(d.page*per, d.page*per+per);
+  const shown=sugs.slice(d.page*per, d.page*per+per); propMarkSeen(shown.map(g=>g.key).filter(Boolean));
   const cards = shown.length ? shown.map((g,k)=>`<article class="sug">
       <div class="sug-img" data-sugview="${d.page*per+k}">${collage(g.ids)}</div>
       <div class="sug-body">
         <div class="sug-top"><h4>${esc(g.arch[1])}</h4><span class="stars" title="Qualità dell'abbinamento">${starsFor(g.score)}</span></div>
         <ul class="why">${g.why.map(w=>`<li>${esc(w)}</li>`).join('')}${g.fresh?`<li>Rimette in gioco: ${esc(g.fresh.name.toLowerCase())}</li>`:''}</ul>
-        <div class="row"><button class="btn sm accent" data-sug="${d.page*per+k}" data-do="wear">Lo indosso oggi</button><button class="btn sm" data-sug="${d.page*per+k}" data-do="plan">Pianifica</button><button class="btn sm" data-sug="${d.page*per+k}" data-do="save">Salva</button><button class="btn sm ghost" data-sug="${d.page*per+k}" data-do="tweak">Ritocca</button><button class="btn sm" data-sug="${d.page*per+k}" data-do="try">Provalo addosso</button></div>
+        <div class="row"><button class="btn sm accent" data-sug="${d.page*per+k}" data-do="wear">Lo indosso oggi</button><button class="btn sm" data-sug="${d.page*per+k}" data-do="plan">Pianifica</button>${(()=>{ const sv=savedOutfitFor(g.ids); return `<button class="btn sm ${sv?'saved':''}" data-sug="${d.page*per+k}" data-do="save" aria-pressed="${!!sv}">${ico('heart')}${sv?'Salvato':'Salva'}</button>`; })()}<button class="btn sm ghost" data-sug="${d.page*per+k}" data-do="tweak">Ritocca</button><button class="btn sm" data-sug="${d.page*per+k}" data-do="try">Provalo addosso</button></div>
         <a class="pin" href="${esc(g.pin)}" target="_blank" rel="noopener noreferrer">Ispirazione su Pinterest ↗</a>
       </div></article>`).join('')
     : `<div class="empty"><h3>Nessun outfit per ${esc(SEASONS.find(x=>x[0]===dressCtx().season)[1].toLowerCase())}</h3><p>${esc(SEASON_RULES[dressCtx().season].hint)} Nel tuo armadio mancano alcuni di questi capi per la stagione scelta: aggiungili, oppure indica le stagioni giuste nella scheda dei capi che hai.</p></div>`;
   return `<div class="dress"><div>${lockedChips()}<div class="sugs">${cards}</div>
     ${covLine()}
-    ${sugs.length>per?`<div class="row" style="justify-content:center;margin-top:16px"><span class="small muted num">${d.page+1} di ${pages}</span><button class="btn" id="dm-more">Altre proposte →</button></div>`:''}</div>
+    <div class="row" style="justify-content:center;margin-top:16px">${sugs.length>per?`<span class="small muted num">${d.page+1} di ${pages}</span><button class="btn" id="dm-more">Altre proposte →</button>`:''}<button class="btn accent" id="dm-new">↻ Nuove proposte</button></div></div>
     <div class="stack">${vestimiFilters('stilista')}<p class="small muted" style="margin:0">Lo stilista compone l'outfit secondo la stagione (strati, giacca, scarpe adatte) e valuta armonia dei colori, palette stagionale, livello di eleganza, scarpe e borsa coordinate e cosa hai indossato negli ultimi giorni. Le formule sono quelle più amate nelle bacheche outfit di Pinterest.</p></div></div>`;
 }
 function mescolaBody(){
@@ -4590,6 +4605,7 @@ function bindVestimi(v){
   if(mode==='stilista'){
     $('#dm-style',v).onchange=e=>{ d.style=e.target.value; refresh(); };
     $('#dm-date',v).onchange=e=>{ d.planDate=e.target.value; };
+    if($('#dm-new',v)) $('#dm-new',v).onclick=()=>{ Loader.run('outfit', async()=>{ newPropRound(); render(); window.scrollTo({top:$('#view').offsetTop-60,behavior:'smooth'}); }); };
     if($('#dm-more',v)) $('#dm-more',v).onclick=()=>{ Loader.run('outfit', async()=>{ d.page=(d.page||0)+1; render(); window.scrollTo({top:$('#view').offsetTop-60,behavior:'smooth'}); }); };
     $$('[data-unlock]',v).forEach(b=>b.onclick=()=>{ delete d.locks[b.dataset.unlock]; d.page=0; render(); });
     $$('[data-iid-open]',v).forEach(a=>a.onclick=e=>{ e.preventDefault(); openItem(a.dataset.iidOpen); });
@@ -4598,7 +4614,7 @@ function bindVestimi(v){
       if(a==='try'){ openTryOn(g.ids, g.arch[1]); return; }
       if(a==='wear'){ const o=saveAsOutfit(g.ids,nm); logOutfit(todayStr(),o); toast('Registrato per oggi e salvato tra gli outfit'); }
       else if(a==='plan'){ const dt=$('#dm-date',v).value||addDays(todayStr(),1); const o=saveAsOutfit(g.ids,nm); logOutfit(dt,o); toast('Pianificato per '+fmtDate(dt)); }
-      else if(a==='save'){ saveAsOutfit(g.ids,nm); render(); toast('Salvato tra gli outfit'); }
+      else if(a==='save'){ const sv=savedOutfitFor(g.ids); if(sv){ if(!sv.fav){ sv.fav=true; Store.put('outfit',sv); } toast('È già tra i tuoi outfit preferiti'); } else { const o=saveAsOutfit(g.ids,nm); o.fav=true; Store.put('outfit',o); toast('Salvato tra gli outfit preferiti ♥'); } b.classList.add('saved'); b.setAttribute('aria-pressed','true'); b.innerHTML=ico('heart')+'Salvato'; }
       else if(a==='tweak'){ d.slots={}; d.locks={}; for(const id of g.ids){ const sl=SLOTS.find(s=>s.cats.includes(S.items[id].cat)); if(sl && !d.slots[sl.id]){ d.slots[sl.id]=id; d.locks[sl.id]=true; } } d.mode='caso'; render(); toast('Sblocca e cambia i capi che vuoi'); }
     });
     return;
